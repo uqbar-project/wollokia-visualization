@@ -14,6 +14,11 @@
     .avatar { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 50%; background: #d9fdd3; color: #075e54; font-weight: 750; }
     header h1 { margin: 0; font-size: 17px; font-weight: 650; }
     header p { margin: 2px 0 0; color: #d6efeb; font-size: 12px; }
+    .header-title { min-width: 0; }
+    .header-links { display: flex; gap: 8px; margin-left: auto; }
+    .header-links a { padding: 6px 10px; border: 1px solid #ffffff55; border-radius: 8px; color: white; font-size: 12px; font-weight: 650; text-decoration: none; white-space: nowrap; }
+    .header-links a:hover, .header-links a:focus-visible { background: #ffffff18; }
+    .header-links a:focus-visible { outline: 2px solid white; outline-offset: 2px; }
     main { padding: 22px clamp(12px, 4vw, 36px) 48px; background-image: radial-gradient(#8d81751a .8px, transparent .8px); background-size: 18px 18px; }
     .notice, .date-divider { width: fit-content; margin: 0 auto 20px; padding: 7px 13px; border-radius: 9px; background: #fff8c6; color: #5e5640; box-shadow: 0 1px 2px #0001; font-size: 12px; text-align: center; }
     .date-divider { margin: 24px auto; background: #d9fdd3; color: #38564d; font-weight: 650; }
@@ -37,13 +42,21 @@
     pre { max-height: 440px; margin: 0; padding: 14px; overflow: auto; tab-size: 2; white-space: pre; }
     pre code { color: #e6edf3; font: 12.5px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
     footer { padding: 14px 18px; border-top: 1px solid #d5d0c8; color: var(--muted); font-size: 11px; text-align: center; }
-    @media (max-width: 560px) { header { padding: 12px 14px; } main { padding: 16px 10px 30px; } .message { max-width: 94%; } .code-message { width: 100%; } pre { font-size: 11px; } }
+    @media (max-width: 560px) { header { align-items: flex-start; flex-wrap: wrap; padding: 12px 14px; } .header-links { width: 100%; margin-left: 56px; } main { padding: 16px 10px 30px; } .message { max-width: 94%; } .code-message { width: 100%; } pre { font-size: 11px; } }
     @media print { header { position: static; } .app { box-shadow: none; } body, main { background: white; } .turn { break-inside: avoid; } }
   </style>
 </head>
 <body>
   <div class="app">
-    <header><div class="avatar" aria-hidden="true">IA</div><div><h1>Estudiante ↔ Agente</h1><p>Registro de conversación · prueba-ia-pdep</p></div></header>
+    <header>
+      <div class="avatar" aria-hidden="true">IA</div>
+      <div class="header-title"><h1>Estudiante ↔ Agente</h1><p>Registro de conversación · prueba-ia-pdep</p></div>
+      <nav class="header-links" aria-label="Archivos del proyecto">
+        <a href="estudiante-1/enunciado.md">Enunciado</a>
+        <a href="estudiante-1/solucion.wlk">Solución</a>
+        <a href="estudiante-1/testSolucion.wtest">Tests</a>
+      </nav>
+    </header>
     <main>
       <div class="notice">La hora corresponde al turno registrado; el archivo no incluye horarios separados para cada mensaje.</div>
       <div class="date-divider">19 de noviembre de 2026</div>
