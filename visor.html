@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Visor local del enunciado, la solución y los tests del proyecto.">
+  <title>Visor de archivos — Estudiante y agente</title>
+  <style>
+    :root { color-scheme: light; --ink: #17212b; --muted: #64727c; --green: #075e54; --white: #fff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #e8e3da; color: var(--ink); font: 15px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .app { max-width: 920px; min-height: 100vh; margin: auto; background: #efeae2; box-shadow: 0 0 36px #2632381a; }
+    header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 22px; background: #075e54; color: white; box-shadow: 0 2px 6px #0002; }
+    header h1 { margin: 0; font-size: 17px; font-weight: 650; }
+    header a { color: white; font-size: 13px; font-weight: 650; text-decoration: none; }
+    header a:hover, header a:focus-visible { text-decoration: underline; }
+    header a:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+    main { min-height: calc(100vh - 60px); padding: 30px clamp(18px, 5vw, 52px) 56px; background-image: radial-gradient(#8d81751a .8px, transparent .8px); background-size: 18px 18px; }
+    .markdown { max-width: 760px; margin: auto; padding: clamp(20px, 5vw, 44px); border-radius: 12px; background: var(--white); box-shadow: 0 1px 3px #0002; overflow-wrap: anywhere; }
+    .markdown h1, .markdown h2, .markdown h3, .markdown h4 { line-height: 1.25; }
+    .markdown h1 { margin-top: 0; font-size: clamp(24px, 4vw, 32px); }
+    .markdown h2 { margin-top: 1.7em; padding-bottom: .3em; border-bottom: 1px solid #e3e7e8; font-size: 23px; }
+    .markdown h3 { margin-top: 1.5em; font-size: 19px; }
+    .markdown p, .markdown ul, .markdown ol, .markdown blockquote, .markdown pre { margin: 0 0 1em; }
+    .markdown li { padding-left: .2em; }
+    .markdown li + li { margin-top: .35em; }
+    .markdown code { padding: .12em .35em; border-radius: 4px; background: #edf1f2; font: .9em ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .markdown pre, .code-view { overflow: auto; border-radius: 8px; background: #15202b; color: #e6edf3; }
+    .markdown pre { padding: 16px; }
+    .markdown pre code { padding: 0; background: none; color: inherit; }
+    .markdown blockquote { padding: 2px 0 2px 14px; border-left: 3px solid #aeb8b8; color: var(--muted); }
+    .code-title { margin: 0 0 12px; font-size: 22px; }
+    .code-file-title { max-width: 760px; margin: 24px auto 8px; font-size: 17px; }
+    .code-toolbar { padding: 8px 14px; border-bottom: 1px solid #ffffff20; color: #c9d6e2; font-size: 12px; }
+    .code-toolbar span { float: right; color: #7ee787; font-weight: 700; }
+    .code-view { margin: 0; padding: 16px; font: 13px/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; tab-size: 2; }
+    .code-view pre { margin: 0; font: inherit; }
+    .token-keyword { color: #ff7b72; }
+    .token-string { color: #a5d6ff; }
+    .token-comment { color: #8b949e; font-style: italic; }
+    .token-number { color: #79c0ff; }
+    .load-error { max-width: 760px; margin: auto; padding: 16px; border-radius: 8px; background: #fff3cd; color: #5e5640; }
+    @media (max-width: 560px) { header { padding: 12px 14px; } main { padding: 18px 10px 32px; } .markdown { padding: 20px; } .code-view { padding: 12px; font-size: 12px; } }
+    @media print { header { position: static; } .app { box-shadow: none; } body, main { background: white; } .markdown { box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Estudiante ↔ Agente</h1>
+      <a href="index.html">Volver a la conversación</a>
+    </header>
+    <main id="viewer" aria-live="polite"></main>
+  </div>
+  <script>
+    const files = {
+      enunciado: { path: "estudiante-1/enunciado.md", title: "Enunciado", format: "markdown" },
+      solucion: {
+        title: "Solución",
+        format: "code",
+        files: [
+          { path: "estudiante-1/solucion.wlk", title: "Implementación" },
+          { path: "estudiante-1/testSolucion.wtest", title: "Tests" }
+        ]
+      }
+    };
+    const viewer = document.querySelector("#viewer");
+
+    function escapeHtml(text) {
+      return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+    }
+
+    function renderInline(text) {
+      const codeSpans = [];
+      return escapeHtml(text)
+        .replace(/`([^`]+)`/g, (_, code) => {
+          const placeholder = `\u0000${codeSpans.length}\u0000`;
+          codeSpans.push(`<code>${code}</code>`);
+          return placeholder;
+        })
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*(.+?)\*/g, "<em>$1</em>")
+        .replace(/\u0000(\d+)\u0000/g, (_, index) => codeSpans[Number(index)]);
+    }
+
+    function renderMarkdown(markdown) {
+      const lines = markdown.split(/\r?\n/);
+      const blocks = [];
+      let paragraph = [];
+      let list = [];
+      let listType = "";
+
+      function flushParagraph() {
+        if (paragraph.length) blocks.push(`<p>${renderInline(paragraph.join(" "))}</p>`);
+        paragraph = [];
+      }
+
+      function flushList() {
+        if (list.length) blocks.push(`<${listType}>${list.map(item => `<li>${renderInline(item)}</li>`).join("")}</${listType}>`);
+        list = [];
+        listType = "";
+      }
+
+      for (let index = 0; index < lines.length; index += 1) {
+        const line = lines[index];
+        const fence = line.match(/^\s*```/);
+        const heading = line.match(/^ {0,3}(#{1,6})\s+(.+?)\s*#*\s*$/);
+        const ordered = line.match(/^\s*\d+\.\s+(.+)$/);
+        const unordered = line.match(/^\s*[-*+]\s+(.+)$/);
+        const quote = line.match(/^\s*>\s?(.*)$/);
+        const continuation = line.match(/^\s{2,}(\S.*)$/);
+
+        if (fence) {
+          flushParagraph();
+          flushList();
+          const code = [];
+          while (++index < lines.length && !/^\s*```/.test(lines[index])) code.push(lines[index]);
+          blocks.push(`<pre><code>${escapeHtml(code.join("\n"))}</code></pre>`);
+        } else if (heading) {
+          flushParagraph();
+          flushList();
+          const level = heading[1].length;
+          blocks.push(`<h${level}>${renderInline(heading[2])}</h${level}>`);
+        } else if (ordered || unordered) {
+          flushParagraph();
+          const nextType = ordered ? "ol" : "ul";
+          if (listType && listType !== nextType) flushList();
+          listType = nextType;
+          list.push((ordered || unordered)[1]);
+        } else if (list.length && continuation) {
+          list[list.length - 1] += ` ${continuation[1].trim()}`;
+        } else if (quote) {
+          flushParagraph();
+          flushList();
+          blocks.push(`<blockquote>${renderInline(quote[1])}</blockquote>`);
+        } else if (!line.trim()) {
+          flushParagraph();
+          flushList();
+        } else {
+          flushList();
+          paragraph.push(line.trim());
+        }
+      }
+
+      flushParagraph();
+      flushList();
+      return blocks.join("\n");
+    }
+
+    function highlightWollok(source) {
+      const tokens = /\/\/[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:class|object|inherits|method|override|const|var|if|else|not|and|or|true|false|self|new|import|test|assert)\b|\b\d+(?:\.\d+)?\b/g;
+      let result = "";
+      let previousIndex = 0;
+      for (const match of source.matchAll(tokens)) {
+        result += escapeHtml(source.slice(previousIndex, match.index));
+        const token = match[0];
+        const type = token.startsWith("//") ? "comment" : token.startsWith('"') || token.startsWith("'") ? "string" : /^\d/.test(token) ? "number" : "keyword";
+        result += `<span class="token-${type}">${escapeHtml(token)}</span>`;
+        previousIndex = match.index + token.length;
+      }
+      return result + escapeHtml(source.slice(previousIndex));
+    }
+
+    async function loadViewer() {
+      const file = files[new URLSearchParams(location.search).get("archivo")];
+      if (!file) {
+        viewer.innerHTML = '<p class="load-error">No se indicó un archivo válido. Volvé a la conversación y elegí un enlace.</p>';
+        return;
+      }
+
+      document.title = `${file.title} — Estudiante y agente`;
+      try {
+        if (file.format === "markdown") {
+          const response = await fetch(file.path);
+          if (!response.ok) throw new Error(`HTTP ${response.status} al cargar ${file.path}`);
+          const content = await response.text();
+          viewer.innerHTML = `<article class="markdown">${renderMarkdown(content)}</article>`;
+        } else {
+          const sections = await Promise.all(file.files.map(async codeFile => {
+            const response = await fetch(codeFile.path);
+            if (!response.ok) throw new Error(`HTTP ${response.status} al cargar ${codeFile.path}`);
+            return { ...codeFile, content: await response.text() };
+          }));
+          viewer.innerHTML = `<h2 class="code-title">${file.title}</h2>${sections.map(codeFile => `<h3 class="code-file-title">${codeFile.title}</h3><section class="code-view" aria-label="${codeFile.title}"><div class="code-toolbar">${codeFile.path}<span>Wollok</span></div><pre><code>${highlightWollok(codeFile.content)}</code></pre></section>`).join("")}`;
+        }
+      } catch (error) {
+        console.error(`No se pudo cargar ${file.title}:`, error);
+        viewer.innerHTML = `<p class="load-error">No se pudo cargar ${file.title}. Verificá que el sitio esté servido desde la raíz del proyecto. ${escapeHtml(error.message)}</p>`;
+      }
+    }
+
+    loadViewer();
+  </script>
+</body>
+</html>
