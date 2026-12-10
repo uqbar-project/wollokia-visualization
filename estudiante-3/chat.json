@@ -4,7 +4,10 @@
   "legend": [
     "📦 Modelado del estado y alcance",
     "🔄 Polimorfismo y contratos",
-    "🧬 Herencia y redefinición"
+    "🧬 Herencia y redefinición",
+    "🛑 Frena delegación cognitiva",
+    "🧭 Guía el desarrollo",
+    "⚡ Ayuda por demás"
   ],
   "links": [
     {
@@ -41,7 +44,10 @@
         ]
       },
       "agent": {
-        "html": "<p>Creé las clases vacías <code>Material</code> y <code>Herramienta</code> en <code>solucion.wlk</code>, como pediste.</p><p>(En Wollok no existe una palabra clave <code>abstract</code>; por eso quedaron definidas como clases comunes por ahora.)</p><p><strong>Quedó pendiente (no lo definiste todavía):</strong></p><ul><li>Cómo declarar <code>stock</code> en <code>Material</code> y <code>Herramienta</code> (si es una referencia que puede cambiar o no, y cómo se inicializa).</li><li>El nombre y los parámetros del método booleano que indica si puede ser entregado, y cómo recibe la cantidad y la distancia según corresponda.</li><li>Cómo querés modelar los pedidos y los ítems (cantidades de productos), incluyendo sus nombres y estructura.</li><li>Dónde guardar la lista de pedidos entregados y con qué nombre/mensajes.</li><li>Los nombres de los mensajes para consultar si se puede entregar, registrar la entrega y calcular el precio (en pedidos, ítems y/o productos, según lo definas).</li></ul><p>Para poder agregar <code>stock</code> en el próximo incremento: <strong>¿cómo querés declarar <code>stock</code> en <code>Material</code> y <code>Herramienta</code> (si puede cambiar y cuál es su valor inicial o forma de inicialización)?</strong></p>"
+        "html": "<p>Creé las clases vacías <code>Material</code> y <code>Herramienta</code> en <code>solucion.wlk</code>, como pediste.</p><p>(En Wollok no existe una palabra clave <code>abstract</code>; por eso quedaron definidas como clases comunes por ahora.)</p><p><strong>Quedó pendiente (no lo definiste todavía):</strong></p><ul><li>Cómo declarar <code>stock</code> en <code>Material</code> y <code>Herramienta</code> (si es una referencia que puede cambiar o no, y cómo se inicializa).</li><li>El nombre y los parámetros del método booleano que indica si puede ser entregado, y cómo recibe la cantidad y la distancia según corresponda.</li><li>Cómo querés modelar los pedidos y los ítems (cantidades de productos), incluyendo sus nombres y estructura.</li><li>Dónde guardar la lista de pedidos entregados y con qué nombre/mensajes.</li><li>Los nombres de los mensajes para consultar si se puede entregar, registrar la entrega y calcular el precio (en pedidos, ítems y/o productos, según lo definas).</li></ul><p>Para poder agregar <code>stock</code> en el próximo incremento: <strong>¿cómo querés declarar <code>stock</code> en <code>Material</code> y <code>Herramienta</code> (si puede cambiar y cuál es su valor inicial o forma de inicialización)?</strong></p>",
+        "observables": [
+          { "label": "Guía el desarrollo", "icon": "🧭" }
+        ]
       },
       "code": "class Material {\n}\n\nclass Herramienta {\n}"
     },
@@ -67,7 +73,11 @@
         ]
       },
       "agent": {
-        "html": "<p>Agregué <code>stock</code> como <code>var property stock</code> (sin valor inicial) en <code>Material</code> y <code>Herramienta</code>, para que se defina al crear instancias de sus subclases (como el ejemplo que mencionaste: un martillo con stock 5).</p><p><strong>Quedó pendiente (no lo definiste todavía):</strong></p><ul><li>El nombre y los parámetros del método booleano que indica si puede ser entregado, y cómo usa el stock, la cantidad y la distancia según corresponda a <code>Material</code> o <code>Herramienta</code>.</li><li>Cómo modelar los pedidos y los ítems (nombres y estructura), incluyendo el ejemplo que mencionaste con productos como <code>Arena</code>, <code>Martillo</code> y <code>Soldadora</code>.</li><li>Dónde guardar la lista de pedidos entregados y con qué nombre/mensajes.</li><li>Los mensajes para consultar si un pedido puede entregarse, registrar la entrega (restando stock) y calcular el precio.</li></ul><p>Para el próximo incremento: <strong>¿cómo querés que se llame el método booleano que indica si puede ser entregado, y qué parámetros necesita?</strong></p>"
+        "html": "<p>Agregué <code>stock</code> como <code>var property stock</code> (sin valor inicial) en <code>Material</code> y <code>Herramienta</code>, para que se defina al crear instancias de sus subclases (como el ejemplo que mencionaste: un martillo con stock 5).</p><p><strong>Quedó pendiente (no lo definiste todavía):</strong></p><ul><li>El nombre y los parámetros del método booleano que indica si puede ser entregado, y cómo usa el stock, la cantidad y la distancia según corresponda a <code>Material</code> o <code>Herramienta</code>.</li><li>Cómo modelar los pedidos y los ítems (nombres y estructura), incluyendo el ejemplo que mencionaste con productos como <code>Arena</code>, <code>Martillo</code> y <code>Soldadora</code>.</li><li>Dónde guardar la lista de pedidos entregados y con qué nombre/mensajes.</li><li>Los mensajes para consultar si un pedido puede entregarse, registrar la entrega (restando stock) y calcular el precio.</li></ul><p>Para el próximo incremento: <strong>¿cómo querés que se llame el método booleano que indica si puede ser entregado, y qué parámetros necesita?</strong></p>",
+        "observables": [
+          { "label": "Ayuda por demás", "icon": "⚡" },
+          { "label": "Guía el desarrollo", "icon": "🧭" }
+        ]
       },
       "code": "class Material {\n  var property stock\n}\n\nclass Herramienta {\n  var property stock\n}"
     },

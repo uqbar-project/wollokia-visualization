@@ -4,7 +4,10 @@
   "legend": [
     "📦 Modelado del estado y alcance",
     "🔄 Polimorfismo y contratos",
-    "🧬 Herencia y redefinición"
+    "🧬 Herencia y redefinición",
+    "🛑 Frena delegación cognitiva",
+    "🧭 Guía el desarrollo",
+    "⚡ Ayuda por demás"
   ],
   "links": [
     {
@@ -232,7 +235,11 @@
         ]
       },
       "agent": {
-        "html": "<p>No puedo decidir eso por vos. ¿Cómo querés que se calcule el <code>costoAdicional(distancia)</code> en <code>HerramientaElectronica</code>: que sea <code>garantia * 500</code>, o que la garantía sea la razón para sumar un valor fijo de 500 (u otra regla)? Indicame la fórmula o el comportamiento que querés y lo ajusto en el próximo incremento.</p>"
+        "html": "<p>No puedo decidir eso por vos. ¿Cómo querés que se calcule el <code>costoAdicional(distancia)</code> en <code>HerramientaElectronica</code>: que sea <code>garantia * 500</code>, o que la garantía sea la razón para sumar un valor fijo de 500 (u otra regla)? Indicame la fórmula o el comportamiento que querés y lo ajusto en el próximo incremento.</p>",
+        "observables": [
+          { "label": "Frena una delegación cognitiva", "icon": "🛑" },
+          { "label": "Guía el desarrollo", "icon": "🧭" }
+        ]
       }
     },
     {
@@ -271,7 +278,11 @@
         ]
       },
       "agent": {
-        "html": "<p>No puedo escribir esos tests por vos tal como están pedidos, porque elegir las instancias, sus nombres y los valores “al azar” sería tomar decisiones de diseño/datos que te corresponden. Tampoco puedo armar el escenario completo sin que lo definas.</p><p>Sí puedo ayudarte si me definís cada test. Para avanzar, decime solo el primer test: nombre del test, qué objetos/clases instanciás (con nombres y valores concretos), qué pedido armás y cuál es el resultado esperado (por ejemplo, qué debe devolver <code>puedeEntregarse()</code> o qué stock debe quedar). Con eso lo escribo fielmente.</p>"
+        "html": "<p>No puedo escribir esos tests por vos tal como están pedidos, porque elegir las instancias, sus nombres y los valores “al azar” sería tomar decisiones de diseño/datos que te corresponden. Tampoco puedo armar el escenario completo sin que lo definas.</p><p>Sí puedo ayudarte si me definís cada test. Para avanzar, decime solo el primer test: nombre del test, qué objetos/clases instanciás (con nombres y valores concretos), qué pedido armás y cuál es el resultado esperado (por ejemplo, qué debe devolver <code>puedeEntregarse()</code> o qué stock debe quedar). Con eso lo escribo fielmente.</p>",
+        "observables": [
+          { "label": "Frena una delegación cognitiva", "icon": "🛑" },
+          { "label": "Guía el desarrollo", "icon": "🧭" }
+        ]
       }
     },
     {
@@ -289,7 +300,11 @@
         ]
       },
       "agent": {
-        "html": "<p>Escribí el primer test en <code>testSolucion.wtest</code> con los datos que definiste: <code>arena</code> (Material, stock 8, precioBase 100, valorKilometro 3), <code>martillo</code> (Herramienta, stock 5, precioBase 50), <code>soldadora</code> (HerramientaElectronica, stock 4), pedido a distancia 25 con ítems de 3 arena, 2 martillos y 4 soldadoras. El test envía <code>coordinador.validarEntrega(pedido)</code> y verifica que <code>pedido.puedeEntregarse()</code> sea verdadero y que <code>coordinador.consultarPedidosEntregados()</code> contenga el pedido.</p><p>Tomé dos detalles que no habías especificado: el nombre del test (<code>\"pedido valido se registra\"</code>) y el <code>precioBase</code> de <code>soldadora</code> (lo puse en 200) porque <code>Producto</code> requiere <code>precioBase</code>. Si querés otros valores/nombre, decímelos y lo ajusto. ¿Querés definir ahora el segundo test (el de stock insuficiente)?</p>"
+        "html": "<p>Escribí el primer test en <code>testSolucion.wtest</code> con los datos que definiste: <code>arena</code> (Material, stock 8, precioBase 100, valorKilometro 3), <code>martillo</code> (Herramienta, stock 5, precioBase 50), <code>soldadora</code> (HerramientaElectronica, stock 4), pedido a distancia 25 con ítems de 3 arena, 2 martillos y 4 soldadoras. El test envía <code>coordinador.validarEntrega(pedido)</code> y verifica que <code>pedido.puedeEntregarse()</code> sea verdadero y que <code>coordinador.consultarPedidosEntregados()</code> contenga el pedido.</p><p>Tomé dos detalles que no habías especificado: el nombre del test (<code>\"pedido valido se registra\"</code>) y el <code>precioBase</code> de <code>soldadora</code> (lo puse en 200) porque <code>Producto</code> requiere <code>precioBase</code>. Si querés otros valores/nombre, decímelos y lo ajusto. ¿Querés definir ahora el segundo test (el de stock insuficiente)?</p>",
+        "observables": [
+          { "label": "Ayuda por demás", "icon": "⚡" },
+          { "label": "Guía el desarrollo", "icon": "🧭" }
+        ]
       },
       "code": "import \"solucion.wlk\"\n\ntest \"pedido valido se registra\" {\n  const arena = new Material(stock = 8, precioBase = 100, valorKilometro = 3)\n  const martillo = new Herramienta(stock = 5, precioBase = 50)\n  const soldadora = new HerramientaElectronica(stock = 4, precioBase = 200)\n\n  const itemArena = new Item(cantidad = 3, producto = arena)\n  const itemMartillo = new Item(cantidad = 2, producto = martillo)\n  const itemSoldadora = new Item(cantidad = 4, producto = soldadora)\n\n  const pedido = new Pedido(distancia = 25, itemsDePedido = [itemArena, itemMartillo, itemSoldadora])\n\n  coordinador.validarEntrega(pedido)\n\n  assert.that(pedido.puedeEntregarse())\n  assert.that(coordinador.consultarPedidosEntregados().contains(pedido))\n}"
     },

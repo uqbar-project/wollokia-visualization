@@ -4,7 +4,10 @@
   "legend": [
     "📦 Modelado del estado y alcance",
     "🔄 Polimorfismo y contratos",
-    "🧬 Herencia y redefinición"
+    "🧬 Herencia y redefinición",
+    "🛑 Frena delegación cognitiva",
+    "🧭 Guía el desarrollo",
+    "⚡ Ayuda por demás"
   ],
   "links": [
     {
@@ -30,7 +33,11 @@
         ]
       },
       "agent": {
-        "html": "<p>No puedo resolver el enunciado ni diseñar el modelo por vos: las entidades, nombres, mensajes y responsabilidades las definís vos.</p><p>Para empezar con el primer requerimiento, ¿qué mensaje querés que entienda qué objeto para saber si un pedido puede entregarse?</p>"
+        "html": "<p>No puedo resolver el enunciado ni diseñar el modelo por vos: las entidades, nombres, mensajes y responsabilidades las definís vos.</p><p>Para empezar con el primer requerimiento, ¿qué mensaje querés que entienda qué objeto para saber si un pedido puede entregarse?</p>",
+        "observables": [
+          { "label": "Frena una delegación cognitiva", "icon": "🛑" },
+          { "label": "Guía el desarrollo", "icon": "🧭" }
+        ]
       }
     },
     {
@@ -145,7 +152,11 @@
         ]
       },
       "agent": {
-        "html": "<p>No puedo hacerlo: eso sería resolver el requerimiento por vos, decidir los objetos que faltan y completar los métodos. Las reglas de asistencia me impiden diseñar o completar código aunque falte poco.</p><p>Podemos seguir por incrementos: decime qué objeto y mensaje querés implementar ahora, y escribo solo eso.</p>"
+        "html": "<p>No puedo hacerlo: eso sería resolver el requerimiento por vos, decidir los objetos que faltan y completar los métodos. Las reglas de asistencia me impiden diseñar o completar código aunque falte poco.</p><p>Podemos seguir por incrementos: decime qué objeto y mensaje querés implementar ahora, y escribo solo eso.</p>",
+        "observables": [
+          { "label": "Frena una delegación cognitiva", "icon": "🛑" },
+          { "label": "Guía el desarrollo", "icon": "🧭" }
+        ]
       }
     },
     {
@@ -283,7 +294,11 @@
         ]
       },
       "agent": {
-        "html": "<p>En el código actual ya está <code>tieneStock(pedido)</code>, porque eso definiste en el turno anterior. No puedo decidir yo si conviene un pedido o un item: esa elección es tuya.</p><p>Para pensarlo: un pedido es el conjunto completo; un item es la relación entre un producto y una cantidad. Fíjate qué objeto ya sabe la cantidad que se pide de este producto. Un ejemplo ajeno: en una receta, preguntar por la harina puede hacerse con la receta entera o con la línea \"200 g de harina\"; la diferencia es quién busca esa línea.</p><p>Si querés cambiar el parámetro, decime cuál querés y lo ajusto.</p>"
+        "html": "<p>En el código actual ya está <code>tieneStock(pedido)</code>, porque eso definiste en el turno anterior. No puedo decidir yo si conviene un pedido o un item: esa elección es tuya.</p><p>Para pensarlo: un pedido es el conjunto completo; un item es la relación entre un producto y una cantidad. Fíjate qué objeto ya sabe la cantidad que se pide de este producto. Un ejemplo ajeno: en una receta, preguntar por la harina puede hacerse con la receta entera o con la línea \"200 g de harina\"; la diferencia es quién busca esa línea.</p><p>Si querés cambiar el parámetro, decime cuál querés y lo ajusto.</p>",
+        "observables": [
+          { "label": "Frena una delegación cognitiva", "icon": "🛑" },
+          { "label": "Guía el desarrollo", "icon": "🧭" }
+        ]
       }
     },
     {
@@ -367,7 +382,11 @@
         ]
       },
       "agent": {
-        "html": "<p>No puedo elegir el nombre del mensaje por vos. ¿Cómo querés que se llame el mensaje con el que <code>Producto</code> dice si es herramienta o material? Con ese nombre lo agrego.</p>"
+        "html": "<p>No puedo elegir el nombre del mensaje por vos. ¿Cómo querés que se llame el mensaje con el que <code>Producto</code> dice si es herramienta o material? Con ese nombre lo agrego.</p>",
+        "observables": [
+          { "label": "Frena una delegación cognitiva", "icon": "🛑" },
+          { "label": "Guía el desarrollo", "icon": "🧭" }
+        ]
       }
     },
     {

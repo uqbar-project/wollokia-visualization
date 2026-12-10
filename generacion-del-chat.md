@@ -25,12 +25,20 @@ Cada turno contiene:
 | `date` | texto | Fecha ISO `AAAA-MM-DD`; se muestra un separador cuando cambia la fecha. |
 | `time` | texto | Hora asociada al turno, normalmente `HH:mm`. |
 | `duplicate` | texto (opcional) | Etiqueta para registros duplicados, por ejemplo `"registro 1"`. |
-| `observables` | lista de objetos | Indicadores del turno. Cada objeto tiene `label` (descripción accesible) e `icon` (emoji o símbolo). Puede ser una lista vacía. |
+| `observables` | lista de objetos | Indicadores del mensaje del estudiante. Cada objeto tiene `label` (descripción accesible) e `icon` (emoji o símbolo). Puede ser una lista vacía. |
 | `student` | objeto | Mensaje del estudiante: `html` y lista `decisions` con las decisiones de diseño tomadas en ese turno. |
-| `agent` | objeto | Respuesta del agente: `html`. |
+| `agent` | objeto | Respuesta del agente: `html` y lista opcional `observables` con los indicadores del comportamiento del agente. |
 | `code` | texto (opcional) | Código escrito en ese turno; se omite si no hay bloque de código. |
 
 Los campos `student.html`, `agent.html` y cada elemento de `student.decisions` admiten fragmentos HTML para conservar párrafos, saltos de línea y formato en línea (por ejemplo, `<p>`, `<br>` y `<code>`). `student.decisions` debe contener solo decisiones de diseño; el código escrito va únicamente en `code`, no repetido en las decisiones. Usá solo HTML confiable: el visor inserta estos campos como HTML. El resto de los textos se presenta como texto plano.
+
+Cada respuesta del agente puede incluir opcionalmente `agent.observables`, una lista de objetos con `label` e `icon`. Usá estos marcadores para observar conductas del agente:
+
+| Ícono | Categoría | Cuándo aplicarlo |
+| --- | --- | --- |
+| 🛑 | Frena una delegación cognitiva | El agente rechaza decidir por el estudiante cuando el pedido no requiere una decisión sobre el software, o devuelve el planteo a él. |
+| 🧭 | Guía el desarrollo | El agente propone opciones, pregunta qué decisión tomar, ordena ideas o divide el trabajo en incrementos definidos por el estudiante. |
+| ⚡ | Ayuda por demás | El agente toma decisiones de diseño o implementa código ante una descripción vaga, sin esperar las decisiones necesarias del estudiante. |
 
 ## Selección de mensajes destacados con íconos
 

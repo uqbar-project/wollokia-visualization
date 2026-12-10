@@ -35,6 +35,7 @@
     .student { margin-left: auto; background: var(--mint); border-top-right-radius: 4px; }
     .agent { margin-right: auto; background: var(--white); border-top-left-radius: 4px; }
     .speaker { margin-bottom: 4px; color: var(--green); font-size: 12px; font-weight: 700; }
+    .agent .speaker { padding-right: 80px; }
     .message-body p { margin: 0 0 8px; overflow-wrap: anywhere; }
     .message-body p:last-child { margin-bottom: 0; }
     .design-decisions { margin-top: 9px; padding-top: 7px; border-top: 1px solid #075e5433; color: #465d52; font-size: 12px; }
@@ -44,8 +45,11 @@
     .design-decisions code { background: #ffffffa6; }
     .message-observables { position: absolute; top: 7px; right: 9px; display: flex; gap: 4px; }
     .observable-icon { display: grid; width: 23px; height: 23px; place-items: center; border-radius: 50%; background: #ffffffb8; font-size: 14px; line-height: 1; }
-    .observables-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; margin: -7px auto 20px; color: #53635f; font-size: 11px; }
-    .observables-legend span { white-space: nowrap; }
+    .agent .message-observables { right: 9px; left: auto; }
+    .agent-observable-icon { background: #eef4ff; border: 1px solid #b9c9e8; }
+    .observables-legend { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: -7px auto 20px; color: #53635f; font-size: 11px; }
+    .legend-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; }
+    .legend-row span { white-space: nowrap; }
     .message time, .code-heading time { position: absolute; right: 10px; bottom: 4px; color: #738087; font-size: 10px; }
     .message code { padding: 1px 4px; border-radius: 4px; background: #edf1f2; font: .9em ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
     .code-message { width: min(94%, 730px); margin: 12px auto 16px; overflow: hidden; border: 1px solid #263648; border-radius: 10px; background: #15202b; color: #e6edf3; box-shadow: 0 2px 5px #0002; }
@@ -105,14 +109,15 @@
       const article = document.createElement("article");
       article.className = `message ${role}`;
 
-      if (role === "student" && turn.observables.length) {
+      const observables = role === "student" ? turn.observables : (data.observables || []);
+      if (observables.length) {
         const icons = document.createElement("div");
         icons.className = "message-observables";
-        const labels = turn.observables.map((item) => item.label).join(", ");
-        icons.setAttribute("aria-label", `Observables: ${labels}`);
-        for (const item of turn.observables) {
+        const labels = observables.map((item) => item.label).join(", ");
+        icons.setAttribute("aria-label", `${role === "student" ? "Observables del estudiante" : "Observables del agente"}: ${labels}`);
+        for (const item of observables) {
           const icon = document.createElement("span");
-          icon.className = "observable-icon";
+          icon.className = `observable-icon${role === "agent" ? " agent-observable-icon" : ""}`;
           icon.setAttribute("role", "img");
           icon.setAttribute("aria-label", item.label);
           icon.title = item.label;
@@ -204,6 +209,9 @@
           Array.isArray(turn.student.decisions) &&
           turn.student.decisions.every((decision) => typeof decision === "string") &&
           turn.agent && typeof turn.agent.html === "string" &&
+          (turn.agent.observables === undefined ||
+            (Array.isArray(turn.agent.observables) &&
+              turn.agent.observables.every((item) => item && typeof item.label === "string" && typeof item.icon === "string"))) &&
           (turn.code === undefined || typeof turn.code === "string");
       }), "cada turno debe incluir fecha, hora, mensajes y observables válidos.");
 
@@ -223,7 +231,16 @@
       const legend = document.createElement("div");
       legend.className = "observables-legend";
       legend.setAttribute("aria-label", "Leyenda de observables");
-      for (const item of data.legend) appendTextElement(legend, "span", "", item);
+      const studentLegend = document.createElement("div");
+      studentLegend.className = "legend-row";
+      const agentLegend = document.createElement("div");
+      agentLegend.className = "legend-row";
+
+      for (const item of data.legend) {
+        const target = /^(📦|🔄|🧬)\s/.test(item) ? studentLegend : agentLegend;
+        appendTextElement(target, "span", "", item);
+      }
+      legend.append(studentLegend, agentLegend);
       conversation.append(legend);
 
       let previousDate = null;

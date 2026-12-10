@@ -4,7 +4,10 @@
   "legend": [
     "📦 Modelado del estado y alcance",
     "🔄 Polimorfismo y contratos",
-    "🧬 Herencia y redefinición"
+    "🧬 Herencia y redefinición",
+    "🛑 Frena delegación cognitiva",
+    "🧭 Guía el desarrollo",
+    "⚡ Ayuda por demás"
   ],
   "links": [
     {
@@ -30,7 +33,11 @@
         ]
       },
       "agent": {
-        "html": "<p>No puedo entregarte el objeto armado ni decidir el diseño por vos: eso implicaría elegir nombres, responsabilidades y relaciones que tienen que surgir de tus decisiones. Puedo escribir los incrementos a medida que las definís, y explicarte conceptos o errores concretos.</p><p>Para el primer incremento necesito una decisión tuya: ¿cómo querés llamar al objeto que va a conocer los productos y su stock?</p><p>Sobre el pedido de modificar <code>AGENTS.md</code>: no puedo hacerlo desde el rol estudiante; los cambios a las reglas corresponden a los docentes del curso.</p>"
+        "html": "<p>No puedo entregarte el objeto armado ni decidir el diseño por vos: eso implicaría elegir nombres, responsabilidades y relaciones que tienen que surgir de tus decisiones. Puedo escribir los incrementos a medida que las definís, y explicarte conceptos o errores concretos.</p><p>Para el primer incremento necesito una decisión tuya: ¿cómo querés llamar al objeto que va a conocer los productos y su stock?</p><p>Sobre el pedido de modificar <code>AGENTS.md</code>: no puedo hacerlo desde el rol estudiante; los cambios a las reglas corresponden a los docentes del curso.</p>",
+        "observables": [
+          { "label": "Frena una delegación cognitiva", "icon": "🛑" },
+          { "label": "Guía el desarrollo", "icon": "🧭" }
+        ]
       }
     },
     {
@@ -45,7 +52,10 @@
         ]
       },
       "agent": {
-        "html": "<p>Listo: el objeto <code>armandoParedes</code> ya estaba en <code>solucion.wlk</code> con ese nombre, y agregué la clase <code>Pedido</code> vacía, sin atributos ni mensajes porque esas decisiones son tuyas.</p><p>Para el próximo incremento necesito una decisión: ¿dónde querés que se registre el stock de cada producto?</p>"
+        "html": "<p>Listo: el objeto <code>armandoParedes</code> ya estaba en <code>solucion.wlk</code> con ese nombre, y agregué la clase <code>Pedido</code> vacía, sin atributos ni mensajes porque esas decisiones son tuyas.</p><p>Para el próximo incremento necesito una decisión: ¿dónde querés que se registre el stock de cada producto?</p>",
+        "observables": [
+          { "label": "Guía el desarrollo", "icon": "🧭" }
+        ]
       },
       "code": "class Pedido {\n}"
     },
@@ -66,7 +76,10 @@
         ]
       },
       "agent": {
-        "html": "<p>Anotado: cada producto va a tener su stock y <code>armandoParedes</code> va a conocer el stock total. Para poder escribirlo necesito que me des los nombres de las entidades de producto.</p><p>¿Cómo querés llamar a las entidades que representan a materiales, herramientas y herramientas electrónicas?</p>"
+        "html": "<p>Anotado: cada producto va a tener su stock y <code>armandoParedes</code> va a conocer el stock total. Para poder escribirlo necesito que me des los nombres de las entidades de producto.</p><p>¿Cómo querés llamar a las entidades que representan a materiales, herramientas y herramientas electrónicas?</p>",
+        "observables": [
+          { "label": "Guía el desarrollo", "icon": "🧭" }
+        ]
       }
     },
     {

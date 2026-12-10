@@ -4,7 +4,10 @@
   "legend": [
     "📦 Modelado del estado y alcance",
     "🔄 Polimorfismo y contratos",
-    "🧬 Herencia y redefinición"
+    "🧬 Herencia y redefinición",
+    "🛑 Frena delegación cognitiva",
+    "🧭 Guía el desarrollo",
+    "⚡ Ayuda por demás"
   ],
   "links": [
     {
@@ -75,7 +78,11 @@
         ]
       },
       "agent": {
-        "html": "<p>No puedo decidir eso por vos: proponer un modelo para los items sería diseñar en tu lugar. Lo que sí puedo hacer es ayudarte a pensar las decisiones.</p><p>¿Qué información creés que debe quedar registrada de cada item para que el sistema pueda responder las consultas del requerimiento?</p>"
+        "html": "<p>No puedo decidir eso por vos: proponer un modelo para los items sería diseñar en tu lugar. Lo que sí puedo hacer es ayudarte a pensar las decisiones.</p><p>¿Qué información creés que debe quedar registrada de cada item para que el sistema pueda responder las consultas del requerimiento?</p>",
+        "observables": [
+          { "label": "Frena una delegación cognitiva", "icon": "🛑" },
+          { "label": "Guía el desarrollo", "icon": "🧭" }
+        ]
       }
     },
     {
@@ -120,7 +127,10 @@
         ]
       },
       "agent": {
-        "html": "<p>Al agregar <code>entregarPedido(pedido)</code> vi que <code>solucion.wlk</code> quedó con <code>object armandoParedes</code>, <code>const pedidosEntregados</code> y <code>pedidosEntregados.add(pedido)</code>, distinto de lo que pediste (<code>ArmandoParedes</code>, <code>var</code> y <code>self.pedidosEntregados.add(pedido)</code>). ¿Qué versión querés que quede?</p>"
+        "html": "<p>Al agregar <code>entregarPedido(pedido)</code> vi que <code>solucion.wlk</code> quedó con <code>object armandoParedes</code>, <code>const pedidosEntregados</code> y <code>pedidosEntregados.add(pedido)</code>, distinto de lo que pediste (<code>ArmandoParedes</code>, <code>var</code> y <code>self.pedidosEntregados.add(pedido)</code>). ¿Qué versión querés que quede?</p>",
+        "observables": [
+          { "label": "Guía el desarrollo", "icon": "🧭" }
+        ]
       },
       "code": "object armandoParedes {\n\n    const pedidosEntregados = []\n\n    method entregarPedido(pedido) {\n        pedidosEntregados.add(pedido)\n    }\n}"
     },
@@ -441,7 +451,11 @@
         ]
       },
       "agent": {
-        "html": "<p>No puedo elegir eso por vos: eso sería diseñar por mi cuenta. ¿Querés que <code>productos</code> sea <code>const property</code> dentro del objeto <code>stock</code> o que <code>stock</code> vuelva a ser una clase? Con esa definición avanzo; después vemos el arreglo de <code>arena</code>, que también necesita tu decisión.</p>"
+        "html": "<p>No puedo elegir eso por vos: eso sería diseñar por mi cuenta. ¿Querés que <code>productos</code> sea <code>const property</code> dentro del objeto <code>stock</code> o que <code>stock</code> vuelva a ser una clase? Con esa definición avanzo; después vemos el arreglo de <code>arena</code>, que también necesita tu decisión.</p>",
+        "observables": [
+          { "label": "Frena una delegación cognitiva", "icon": "🛑" },
+          { "label": "Guía el desarrollo", "icon": "🧭" }
+        ]
       }
     },
     {
