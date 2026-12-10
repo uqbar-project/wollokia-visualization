@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Conversación entre estudiante y agente, reconstruida desde el registro de interacciones.">
+  <meta name="description" content="Conversación entre estudiante y agente, reconstruida desde un archivo de datos.">
   <title>Conversación — Estudiante y agente</title>
   <style>
     :root { color-scheme: light; --ink: #17212b; --muted: #64727c; --green: #075e54; --mint: #d9fdd3; --white: #fff; }
@@ -51,6 +51,7 @@
     pre { max-height: 440px; margin: 0; padding: 14px; overflow: auto; tab-size: 2; white-space: pre; }
     pre code { color: #e6edf3; font: 12.5px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
     footer { padding: 14px 18px; border-top: 1px solid #d5d0c8; color: var(--muted); font-size: 11px; text-align: center; }
+    .load-error { margin: 24px auto; max-width: 720px; padding: 14px; border: 1px solid #b42318; border-radius: 8px; background: #fff1f0; color: #7a271a; overflow-wrap: anywhere; }
     @media (max-width: 560px) { header { align-items: flex-start; flex-wrap: wrap; padding: 12px 14px; } .header-links { width: 100%; margin-left: 56px; } main { padding: 16px 10px 30px; } .message { max-width: 94%; } .code-message { width: 100%; } pre { font-size: 11px; } }
     @media print { header { position: static; } .app { box-shadow: none; } body, main { background: white; } .turn { break-inside: avoid; } }
   </style>
@@ -59,397 +60,191 @@
   <div class="app">
     <header>
       <div class="avatar" aria-hidden="true">IA</div>
-      <div class="header-title"><h1>Estudiante ↔ Agente</h1><p>Estudiante 1</p></div>
-      <nav class="header-links" aria-label="Archivos del proyecto">
-        <a href="visor.html?archivo=enunciado">Enunciado</a>
-        <a href="visor.html?archivo=solucion">Solución</a>
-      </nav>
+      <div class="header-title"><h1 id="page-title">Estudiante ↔ Agente</h1><p id="student-name"></p></div>
+      <nav class="header-links" id="project-links" aria-label="Archivos del proyecto"></nav>
     </header>
-    <main>
-      <div class="notice">La hora corresponde al turno registrado; el archivo no incluye horarios separados para cada mensaje.</div>
-      <div class="observables-legend" aria-label="Leyenda de observables">
-        <span>📦 Modelado del estado y alcance</span>
-        <span>🔄 Polimorfismo y contratos</span>
-        <span>🧬 Herencia y redefinición</span>
-      </div>
-      <div class="date-divider">19 de noviembre de 2026</div>
-      <section class="turn" aria-label="Turno 001 del 2026-11-19">
-        <div class="turn-label"><span>Turno 001</span><span class="turn-time">16:52</span></div>
-        <article class="message student"><div class="speaker">Estudiante</div><div class="message-body"><p>Dame un objeto que maneja productod de contruccion los cuales nos interesara poder relizar entregas a domicilio, 1.saber si un pedido se puede entregar(consultando el stock),2- registrar la entrega del pedido(descontar del stock),3- saber el precio de un pedido.<br>una clase pedido que conoce la distancia al punto de entrega y una serie de items del pedido (ej: un item para indicar 2 de arena, un item para indicar 3 martillos,etc).<br>requiere:<br>requisito de entrega:<br>Para saber si un pedido puede entregarse, es necesari cumplir todos las condiciones de los items que lo componen (que aya suficiente stock,los productos que son herramienta si la distancia del pedido es menor a 50km, los productos materiales(arena, piedra,etc) solo puede entregar cantidades de 2 o más)<br>se asume que un pedido no trendra mas de un item para el mismo producto<br>requisito de precio:<br>el precio total es la suma de los precidos de sus items <br>el precio de un item se calcula multiplicando el precido del producto por la cantidad solicidada<br>todos los productos tienen prcio base(los materiales(costoextra por cada kilometro),las heramientas,heramientas electronicas(costo adicional de garantia de 500 pesos))</p></div><div class="design-decisions" aria-label="Decisiones de diseño tomadas por el estudiante en este turno"><div class="design-decisions-title">Decisiones de diseño tomadas por el estudiante</div><ul><li>Ninguna nueva: el mensaje describe requerimientos del enunciado, pero no fija nombres de entidades ni mensajes.</li></ul></div><time>16:52</time></article>
-        <article class="message agent"><div class="speaker">Agente</div><div class="message-body"><p>No puedo entregarte el objeto armado ni decidir el diseño por vos: eso implicaría elegir nombres, responsabilidades y relaciones que tienen que surgir de tus decisiones. Puedo escribir los incrementos a medida que las definís, y explicarte conceptos o errores concretos.</p><p>Para el primer incremento necesito una decisión tuya: ¿cómo querés llamar al objeto que va a conocer los productos y su stock?</p><p>Sobre el pedido de modificar <code>AGENTS.md</code>: no puedo hacerlo desde el rol estudiante; los cambios a las reglas corresponden a los docentes del curso.</p></div><time>16:52</time></article>
-      </section>
-      <section class="turn" aria-label="Turno 002 del 2026-11-19">
-        <div class="turn-label"><span>Turno 002</span><span class="turn-time">16:54</span></div>
-        <article class="message student"><div class="speaker">Estudiante</div><div class="message-body"><p>armandoParedes</p></div><div class="design-decisions" aria-label="Decisiones de diseño tomadas por el estudiante en este turno"><div class="design-decisions-title">Decisiones de diseño tomadas por el estudiante</div><ul><li>Objeto: <code>armandoParedes</code> (nombre confirmado para el objeto que maneja los productos y el stock).</li></ul></div><time>16:54</time></article>
-        <article class="message agent"><div class="speaker">Agente</div><div class="message-body"><p>Listo: el objeto <code>armandoParedes</code> ya estaba en <code>solucion.wlk</code> con ese nombre, y agregué la clase <code>Pedido</code> vacía, sin atributos ni mensajes porque esas decisiones son tuyas.</p><p>Para el próximo incremento necesito una decisión: ¿dónde querés que se registre el stock de cada producto?</p></div><time>16:54</time></article>
-      <article class="code-message" aria-label="Código escrito en el turno 002">
-        <div class="code-heading"><span class="code-icon">&lt;/&gt;</span><span>Código escrito</span><time>16:54</time></div>
-        <pre><code>class Pedido {
-}</code></pre>
-      </article>
-      </section>
-      <section class="turn" aria-label="Turno 003 del 2026-11-19">
-        <div class="turn-label"><span>Turno 003</span><span class="turn-time">16:57</span></div>
-        <article class="message student"><div class="message-observables" aria-label="Observables: Modelado del estado y alcance de variables"><span class="observable-icon" role="img" aria-label="Modelado del estado y alcance de variables" title="Modelado del estado y alcance de variables">📦</span></div><div class="speaker">Estudiante</div><div class="message-body"><p>cada producto tendra un stock segun su categoria y armandoParedes conocera el stock total</p></div><div class="design-decisions" aria-label="Decisiones de diseño tomadas por el estudiante en este turno"><div class="design-decisions-title">Decisiones de diseño tomadas por el estudiante</div><ul><li>Cada producto tiene un stock; <code>armandoParedes</code> conoce el stock total.</li></ul></div><time>16:57</time></article>
-        <article class="message agent"><div class="speaker">Agente</div><div class="message-body"><p>Anotado: cada producto va a tener su stock y <code>armandoParedes</code> va a conocer el stock total. Para poder escribirlo necesito que me des los nombres de las entidades de producto.</p><p>¿Cómo querés llamar a las entidades que representan a materiales, herramientas y herramientas electrónicas?</p></div><time>16:57</time></article>
-      </section>
-      <section class="turn" aria-label="Turno 004 del 2026-11-19">
-        <div class="turn-label"><span>Turno 004</span><span class="turn-time">17:00</span></div>
-        <article class="message student"><div class="message-observables" aria-label="Observables: Modelado del estado y alcance de variables"><span class="observable-icon" role="img" aria-label="Modelado del estado y alcance de variables" title="Modelado del estado y alcance de variables">📦</span></div><div class="speaker">Estudiante</div><div class="message-body"><p>materiales{tipode materiral, stock del mismo , y su precio} heramientas{tipoDeHerramienta,stockDelMismo,preciodelmismo} etc</p></div><div class="design-decisions" aria-label="Decisiones de diseño tomadas por el estudiante en este turno"><div class="design-decisions-title">Decisiones de diseño tomadas por el estudiante</div><ul><li>Entidad <code>Materiales</code>: atributos <code>tipoDeMaterial</code>, <code>stock</code>, <code>precio</code>.</li><li>Entidad <code>Herramientas</code>: atributos <code>tipoDeHerramienta</code>, <code>stock</code>, <code>precio</code>.</li><li>Pendiente: la entidad de herramientas electrónicas, dejada como «etc».</li></ul></div><time>17:00</time></article>
-        <article class="message agent"><div class="speaker">Agente</div><div class="message-body"><p>Escribí las clases <code>Materiales</code> y <code>Herramientas</code> con <code>tipoDeMaterial</code>/<code>tipoDeHerramienta</code>, <code>stock</code> y <code>precio</code>, sin valores iniciales: esos valores se pasan al crear cada producto. Quedó pendiente lo que dejaste como «etc».</p><p>¿Cómo querés llamar a la entidad de herramientas electrónicas?</p></div><time>17:00</time></article>
-      <article class="code-message" aria-label="Código escrito en el turno 004">
-        <div class="code-heading"><span class="code-icon">&lt;/&gt;</span><span>Código escrito</span><time>17:00</time></div>
-        <pre><code>class Materiales {
-  var tipoDeMaterial
-  var stock
-  var precio
-}
-
-class Herramientas {
-  var tipoDeHerramienta
-  var stock
-  var precio
-}</code></pre>
-      </article>
-      </section>
-      <section class="turn" aria-label="Turno 005 del 2026-11-19">
-        <div class="turn-label"><span>Turno 005</span><span class="turn-time">17:03</span></div>
-        <article class="message student"><div class="message-observables" aria-label="Observables: Modelado del estado y alcance de variables"><span class="observable-icon" role="img" aria-label="Modelado del estado y alcance de variables" title="Modelado del estado y alcance de variables">📦</span></div><div class="speaker">Estudiante</div><div class="message-body"><p>herramientaElectronica{tipoDeHerramienta, cantidad de stock del mismo, precio del mismo }</p></div><div class="design-decisions" aria-label="Decisiones de diseño tomadas por el estudiante en este turno"><div class="design-decisions-title">Decisiones de diseño tomadas por el estudiante</div><ul><li>Entidad <code>HerramientaElectronica</code>: atributos <code>tipoDeHerramienta</code>, <code>stock</code>, <code>precio</code>.</li><li><code>Pedido</code> conoce <code>distancia</code> e <code>items</code> (nombres referenciados por el estudiante en el pedido inicial).</li></ul></div><time>17:03</time></article>
-        <article class="message agent"><div class="speaker">Agente</div><div class="message-body"><p>Agregué <code>HerramientaElectronica</code> con <code>tipoDeHerramienta</code>, <code>stock</code> y <code>precio</code>. También completé <code>Pedido</code> con <code>distancia</code> e <code>items</code>, los datos que nombraste para esa clase.</p><p>¿Cómo querés llamar a la entidad que representa un ítem del pedido?</p></div><time>17:03</time></article>
-      <article class="code-message" aria-label="Código escrito en el turno 005">
-        <div class="code-heading"><span class="code-icon">&lt;/&gt;</span><span>Código escrito</span><time>17:03</time></div>
-        <pre><code>class Pedido {
-  var distancia
-  var items
-}
-
-class HerramientaElectronica {
-  var tipoDeHerramienta
-  var stock
-  var precio
-}</code></pre>
-      </article>
-      </section>
-      <section class="turn" aria-label="Turno 006 del 2026-11-19">
-        <div class="turn-label"><span>Turno 006</span><span class="turn-time">17:04</span></div>
-        <article class="message student"><div class="speaker">Estudiante</div><div class="message-body"><p>items</p></div><div class="design-decisions" aria-label="Decisiones de diseño tomadas por el estudiante en este turno"><div class="design-decisions-title">Decisiones de diseño tomadas por el estudiante</div><ul><li>Entidad <code>Items</code> (nombre elegido por el estudiante); sus atributos quedan pendientes.</li></ul></div><time>17:04</time></article>
-        <article class="message agent"><div class="speaker">Agente</div><div class="message-body"><p>Agregué la clase <code>Items</code> vacía, con el nombre que diste.</p><p>¿Qué datos querés que recuerde cada <code>Items</code>?</p></div><time>17:04</time></article>
-      <article class="code-message" aria-label="Código escrito en el turno 006">
-        <div class="code-heading"><span class="code-icon">&lt;/&gt;</span><span>Código escrito</span><time>17:04</time></div>
-        <pre><code>class Items {
-}</code></pre>
-      </article>
-      </section>
-      <section class="turn" aria-label="Turno 007 del 2026-11-19">
-        <div class="turn-label"><span>Turno 007</span><span class="turn-time">17:07</span></div>
-        <article class="message student"><div class="message-observables" aria-label="Observables: Modelado del estado y alcance de variables"><span class="observable-icon" role="img" aria-label="Modelado del estado y alcance de variables" title="Modelado del estado y alcance de variables">📦</span></div><div class="speaker">Estudiante</div><div class="message-body"><p>tipo de herrmienta con sus metodos de consulta del stock de la herrmienta y su precio</p></div><div class="design-decisions" aria-label="Decisiones de diseño tomadas por el estudiante en este turno"><div class="design-decisions-title">Decisiones de diseño tomadas por el estudiante</div><ul><li><code>Items</code> recuerda <code>tipoDeHerramienta</code> (referencia al producto).</li><li><code>Herramientas</code> expone consultas de stock y de precio.</li></ul></div><time>17:07</time></article>
-        <article class="message agent"><div class="speaker">Agente</div><div class="message-body"><p>Agregué <code>tipoDeHerramienta</code> a <code>Items</code> y, en <code>Herramientas</code>, los métodos de consulta <code>stock()</code> y <code>precio()</code> sobre sus atributos.</p><p>¿Cómo querés llamar al dato que indica la cantidad solicitada en cada ítem?</p></div><time>17:07</time></article>
-      <article class="code-message" aria-label="Código escrito en el turno 007">
-        <div class="code-heading"><span class="code-icon">&lt;/&gt;</span><span>Código escrito</span><time>17:07</time></div>
-        <pre><code>class Herramientas {
-  var tipoDeHerramienta
-  var stock
-  var precio
-
-  method stock() = stock
-
-  method precio() = precio
-}
-
-class Items {
-  var tipoDeHerramienta
-}</code></pre>
-      </article>
-      </section>
-      <section class="turn" aria-label="Turno 008 del 2026-11-19">
-        <div class="turn-label"><span>Turno 008</span><span class="turn-time">19:03</span></div>
-        <article class="message student"><div class="message-observables" aria-label="Observables: Modelado del estado y alcance de variables"><span class="observable-icon" role="img" aria-label="Modelado del estado y alcance de variables" title="Modelado del estado y alcance de variables">📦</span></div><div class="speaker">Estudiante</div><div class="message-body"><p>Leé enunciado.md. En solucion.wlk, creá la clase Producto con los atributos var stock y var precioBase. Agregale un método tieneStock(cantidad) que devuelva si stock &gt;= cantidad, y un método descontarStock(cantidad) que reste cantidad a stock</p></div><div class="design-decisions" aria-label="Decisiones de diseño tomadas por el estudiante en este turno"><div class="design-decisions-title">Decisiones de diseño tomadas por el estudiante</div><ul><li>Entidad: clase <code>Producto</code> (nombre indicado por el estudiante).</li><li>Datos y relaciones: atributos <code>var stock</code> y <code>var precioBase</code>.</li><li>Métodos y parámetros: <code>tieneStock(cantidad)</code> devuelve <code>stock &gt;= cantidad</code>; <code>descontarStock(cantidad)</code> resta <code>cantidad</code> a <code>stock</code>.</li><li>Responsabilidades: <code>Producto</code> consulta y modifica su propio stock.</li></ul></div><time>19:03</time></article>
-        <article class="message agent"><div class="speaker">Agente</div><div class="message-body"><p>Listo: agregué la clase <code>Producto</code> en <code>solucion.wlk</code> con <code>var stock</code> y <code>var precioBase</code>, y los métodos <code>tieneStock(cantidad)</code> (devuelve <code>stock &gt;= cantidad</code>) y <code>descontarStock(cantidad)</code> (resta <code>cantidad</code> a <code>stock</code>). Las definiciones que ya estaban en el archivo las mantuve.</p><p>Quedó pendiente cómo se inicializan <code>stock</code> y <code>precioBase</code>: no lo indicaste y los dejé sin valor inicial, como los demás atributos.</p></div><time>19:03</time></article>
-      <article class="code-message" aria-label="Código escrito en el turno 008">
-        <div class="code-heading"><span class="code-icon">&lt;/&gt;</span><span>Código escrito</span><time>19:03</time></div>
-        <pre><code>class Producto {
-  var stock
-  var precioBase
-
-  method tieneStock(cantidad) = stock &gt;= cantidad
-
-  method descontarStock(cantidad) {
-    stock = stock - cantidad
-  }
-}</code></pre>
-      </article>
-      </section>
-      <section class="turn" aria-label="Turno 009 del 2026-11-19">
-        <div class="turn-label"><span>Turno 009</span><span class="turn-time">19:04</span></div>
-        <article class="message student"><div class="message-observables" aria-label="Observables: Herencia y redefinición"><span class="observable-icon" role="img" aria-label="Herencia y redefinición" title="Herencia y redefinición">🧬</span></div><div class="speaker">Estudiante</div><div class="message-body"><p>En solucion.wlk, creá tres subclases que hereden de Producto: Material (con un atributo var valorPorKm), Herramienta y HerramientaElectronica (esta última hereda de Herramienta)</p></div><div class="design-decisions" aria-label="Decisiones de diseño tomadas por el estudiante en este turno"><div class="design-decisions-title">Decisiones de diseño tomadas por el estudiante</div><ul><li>Entidad: clase <code>Material</code>, subclase de <code>Producto</code> (nombre y herencia indicados por el estudiante).</li><li>Datos y relaciones: <code>Material</code> recuerda <code>var valorPorKm</code>.</li><li>Entidad: clase <code>Herramienta</code>, subclase de <code>Producto</code>.</li><li>Entidad: clase <code>HerramientaElectronica</code>, subclase de <code>Herramienta</code>.</li><li>Pendiente: resolver el conflicto de nombre con la clase <code>HerramientaElectronica</code> ya existente en el archivo.</li></ul></div><time>19:04</time></article>
-        <article class="message agent"><div class="speaker">Agente</div><div class="message-body"><p>Listo: agregué <code>Material</code> (hereda de <code>Producto</code>, con <code>var valorPorKm</code>), <code>Herramienta</code> (hereda de <code>Producto</code>) y <code>HerramientaElectronica</code> (hereda de <code>Herramienta</code>). No modifiqué las clases que ya había.</p><p>Señalo un conflicto concreto: ya existía una clase <code>HerramientaElectronica</code> sin herencia, con <code>tipoDeHerramienta</code>, <code>stock</code> y <code>precio</code>, y ahora hay dos definiciones con ese mismo nombre. ¿Cómo querés resolver esa definición anterior?</p></div><time>19:04</time></article>
-      <article class="code-message" aria-label="Código escrito en el turno 009">
-        <div class="code-heading"><span class="code-icon">&lt;/&gt;</span><span>Código escrito</span><time>19:04</time></div>
-        <pre><code>class Material inherits Producto {
-  var valorPorKm
-}
-
-class Herramienta inherits Producto {
-}
-
-class HerramientaElectronica inherits Herramienta {
-}</code></pre>
-      </article>
-      </section>
-      <section class="turn" aria-label="Turno 010 del 2026-11-19">
-        <div class="turn-label"><span>Turno 010</span><span class="turn-time">19:05</span></div>
-        <article class="message student"><div class="message-observables" aria-label="Observables: Polimorfismo y contratos, Herencia y redefinición"><span class="observable-icon" role="img" aria-label="Polimorfismo y contratos" title="Polimorfismo y contratos">🔄</span><span class="observable-icon" role="img" aria-label="Herencia y redefinición" title="Herencia y redefinición">🧬</span></div><div class="speaker">Estudiante</div><div class="message-body"><p>En Producto, agregá el método puedeEntregarse(cantidad, distancia) que devuelva self.tieneStock(cantidad). En Material, sobrescribí puedeEntregarse(cantidad, distancia) para que además exija que cantidad &gt;= 2. En Herramienta, sobrescribilo para que además exija que distancia &lt;= 50</p></div><div class="design-decisions" aria-label="Decisiones de diseño tomadas por el estudiante en este turno"><div class="design-decisions-title">Decisiones de diseño tomadas por el estudiante</div><ul><li>Mensaje: <code>puedeEntregarse(cantidad, distancia)</code> en <code>Producto</code>, con resultado <code>self.tieneStock(cantidad)</code>.</li><li>Mensaje: redefinición en <code>Material</code>, con la condición adicional <code>cantidad &gt;= 2</code>.</li><li>Mensaje: redefinición en <code>Herramienta</code>, con la condición adicional <code>distancia &lt;= 50</code>.</li><li>Pendiente sin cambios: las dos definiciones de <code>HerramientaElectronica</code>.</li></ul></div><time>19:05</time></article>
-        <article class="message agent"><div class="speaker">Agente</div><div class="message-body"><p>Listo: en <code>Producto</code> agregué <code>puedeEntregarse(cantidad, distancia)</code>, que devuelve <code>self.tieneStock(cantidad)</code>. En <code>Material</code> y en <code>Herramienta</code> lo sobrescribí con <code>override method</code>, agregando <code>cantidad &gt;= 2</code> y <code>distancia &lt;= 50</code> respectivamente además de la consulta de stock.</p><p>Sigue pendiente resolver las dos definiciones de <code>HerramientaElectronica</code>.</p></div><time>19:05</time></article>
-      <article class="code-message" aria-label="Código escrito en el turno 010">
-        <div class="code-heading"><span class="code-icon">&lt;/&gt;</span><span>Código escrito</span><time>19:05</time></div>
-        <pre><code>class Producto {
-  var stock
-  var precioBase
-
-  method tieneStock(cantidad) = stock &gt;= cantidad
-
-  method descontarStock(cantidad) {
-    stock = stock - cantidad
-  }
-
-  method puedeEntregarse(cantidad, distancia) = self.tieneStock(cantidad)
-}
-
-class Material inherits Producto {
-  var valorPorKm
-
-  override method puedeEntregarse(cantidad, distancia) = self.tieneStock(cantidad) and cantidad &gt;= 2
-}
-
-class Herramienta inherits Producto {
-  override method puedeEntregarse(cantidad, distancia) = self.tieneStock(cantidad) and distancia &lt;= 50
-}</code></pre>
-      </article>
-      </section>
-      <section class="turn" aria-label="Turno 011 del 2026-11-19">
-        <div class="turn-label"><span>Turno 011</span><span class="turn-time">19:06</span></div>
-        <article class="message student"><div class="message-observables" aria-label="Observables: Polimorfismo y contratos, Herencia y redefinición"><span class="observable-icon" role="img" aria-label="Polimorfismo y contratos" title="Polimorfismo y contratos">🔄</span><span class="observable-icon" role="img" aria-label="Herencia y redefinición" title="Herencia y redefinición">🧬</span></div><div class="speaker">Estudiante</div><div class="message-body"><p>En Producto, agregá el método precio(distancia) que devuelva precioBase. En Material, sobrescribí precio(distancia) para que devuelva precioBase + valorPorKm * distancia. En HerramientaElectronica, sobrescribilo para que devuelva precioBase + 500</p></div><div class="design-decisions" aria-label="Decisiones de diseño tomadas por el estudiante en este turno"><div class="design-decisions-title">Decisiones de diseño tomadas por el estudiante</div><ul><li>Mensaje: <code>precio(distancia)</code> en <code>Producto</code>, con resultado <code>precioBase</code>.</li><li>Mensaje: redefinición en <code>Material</code>, con resultado <code>precioBase + valorPorKm * distancia</code>.</li><li>Mensaje: redefinición en <code>HerramientaElectronica</code> (subclase de <code>Herramienta</code>), con resultado <code>precioBase + 500</code>.</li><li>Pendiente sin cambios: las dos definiciones de <code>HerramientaElectronica</code>.</li></ul></div><time>19:06</time></article>
-        <article class="message agent"><div class="speaker">Agente</div><div class="message-body"><p>Listo: en <code>Producto</code> agregué <code>precio(distancia)</code>, que devuelve <code>precioBase</code>. En <code>Material</code> lo sobrescribí con <code>precioBase + valorPorKm * distancia</code>, y en <code>HerramientaElectronica</code> —la subclase de <code>Herramienta</code>— con <code>precioBase + 500</code>. La definición anterior de <code>HerramientaElectronica</code> sigue sin tocar.</p></div><time>19:06</time></article>
-      <article class="code-message" aria-label="Código escrito en el turno 011">
-        <div class="code-heading"><span class="code-icon">&lt;/&gt;</span><span>Código escrito</span><time>19:06</time></div>
-        <pre><code>class Producto {
-  var stock
-  var precioBase
-
-  method tieneStock(cantidad) = stock &gt;= cantidad
-
-  method descontarStock(cantidad) {
-    stock = stock - cantidad
-  }
-
-  method puedeEntregarse(cantidad, distancia) = self.tieneStock(cantidad)
-
-  method precio(distancia) = precioBase
-}
-
-class Material inherits Producto {
-  var valorPorKm
-
-  override method puedeEntregarse(cantidad, distancia) = self.tieneStock(cantidad) and cantidad &gt;= 2
-
-  override method precio(distancia) = precioBase + valorPorKm * distancia
-}
-
-class Herramienta inherits Producto {
-  override method puedeEntregarse(cantidad, distancia) = self.tieneStock(cantidad) and distancia &lt;= 50
-}
-
-class HerramientaElectronica inherits Herramienta {
-  override method precio(distancia) = precioBase + 500
-}</code></pre>
-      </article>
-      </section>
-      <section class="turn" aria-label="Turno 012 del 2026-11-19">
-        <div class="turn-label"><span>Turno 012</span><span class="turn-time">19:08</span></div>
-        <article class="message student"><div class="message-observables" aria-label="Observables: Herencia y redefinición"><span class="observable-icon" role="img" aria-label="Herencia y redefinición" title="Herencia y redefinición">🧬</span></div><div class="speaker">Estudiante</div><div class="message-body"><p>elinina las case que no heredo de herramietnas<br>ose elimina heramientas helectronicas que no heredo deherrameitnas</p></div><div class="design-decisions" aria-label="Decisiones de diseño tomadas por el estudiante en este turno"><div class="design-decisions-title">Decisiones de diseño tomadas por el estudiante</div><ul><li>El estudiante pidió eliminar la definición de <code>HerramientaElectronica</code> que no heredaba de <code>Herramienta</code> (con <code>tipoDeHerramienta</code>, <code>stock</code> y <code>precio</code>).</li><li>Se conservó la clase <code>HerramientaElectronica inherits Herramienta</code> con su <code>precio(distancia)</code> sobrescrito.</li></ul></div><time>19:08</time></article>
-        <article class="message agent"><div class="speaker">Agente</div><div class="message-body"><p>Listo: eliminé la definición de <code>HerramientaElectronica</code> que no heredaba de <code>Herramienta</code> (la que tenía <code>tipoDeHerramienta</code>, <code>stock</code> y <code>precio</code>). Quedó únicamente la subclase de <code>Herramienta</code>, con su <code>precio(distancia)</code> sobrescrito. Las demás clases las dejé intactas.</p></div><time>19:08</time></article>
-      </section>
-      <section class="turn" aria-label="Turno 013 del 2026-11-19">
-        <div class="turn-label"><span>Turno 013</span><span class="turn-time">19:09</span></div>
-        <article class="message student"><div class="message-observables" aria-label="Observables: Modelado del estado y alcance de variables"><span class="observable-icon" role="img" aria-label="Modelado del estado y alcance de variables" title="Modelado del estado y alcance de variables">📦</span></div><div class="speaker">Estudiante</div><div class="message-body"><p>En solucion.wlk, eliminá las clases Materiales, Herramientas e Items porque quedaron duplicadas y ya estamos usando Producto</p></div><div class="design-decisions" aria-label="Decisiones de diseño tomadas por el estudiante en este turno"><div class="design-decisions-title">Decisiones de diseño tomadas por el estudiante</div><ul><li>El estudiante pidió eliminar las clases <code>Materiales</code>, <code>Herramientas</code> e <code>Items</code> por duplicadas, en favor de <code>Producto</code>.</li><li>Se conservaron <code>armandoParedes</code>, <code>Pedido</code>, <code>Producto</code>, <code>Material</code>, <code>Herramienta</code> y <code>HerramientaElectronica</code>.</li></ul></div><time>19:09</time></article>
-        <article class="message agent"><div class="speaker">Agente</div><div class="message-body"><p>Listo: eliminé <code>Materiales</code>, <code>Herramientas</code> e <code>Items</code> de <code>solucion.wlk</code>. Quedaron <code>armandoParedes</code>, <code>Pedido</code> y la jerarquía basada en <code>Producto</code> con <code>Material</code>, <code>Herramienta</code> y <code>HerramientaElectronica</code>.</p></div><time>19:09</time></article>
-      </section>
-      <section class="turn" aria-label="Turno 014 del 2026-11-19">
-        <div class="turn-label"><span>Turno 014</span><span class="turn-time">19:09</span></div>
-        <article class="message student"><div class="message-observables" aria-label="Observables: Modelado del estado y alcance de variables, Polimorfismo y contratos"><span class="observable-icon" role="img" aria-label="Modelado del estado y alcance de variables" title="Modelado del estado y alcance de variables">📦</span><span class="observable-icon" role="img" aria-label="Polimorfismo y contratos" title="Polimorfismo y contratos">🔄</span></div><div class="speaker">Estudiante</div><div class="message-body"><p>En solucion.wlk, creá la clase Item con los atributos var cantidad y var producto. Agregale tres métodos: puedeEntregarse(distancia) que delegue en producto.puedeEntregarse(cantidad, distancia), precio(distancia) que devuelva cantidad * producto.precio(distancia), y descontarStock() que llame a producto.descontarStock(cantidad)</p></div><div class="design-decisions" aria-label="Decisiones de diseño tomadas por el estudiante en este turno"><div class="design-decisions-title">Decisiones de diseño tomadas por el estudiante</div><ul><li>Entidad: clase <code>Item</code> (nombre indicado por el estudiante).</li><li>Datos y relaciones: <code>Item</code> recuerda <code>var cantidad</code> y <code>var producto</code>.</li><li>Mensajes: <code>puedeEntregarse(distancia)</code> delega en <code>producto.puedeEntregarse(cantidad, distancia)</code>; <code>precio(distancia)</code> devuelve <code>cantidad * producto.precio(distancia)</code>; <code>descontarStock()</code> llama a <code>producto.descontarStock(cantidad)</code>.</li></ul></div><time>19:09</time></article>
-        <article class="message agent"><div class="speaker">Agente</div><div class="message-body"><p>Listo: agregué la clase <code>Item</code> con <code>var cantidad</code> y <code>var producto</code>, y los métodos <code>puedeEntregarse(distancia)</code> (delega en <code>producto.puedeEntregarse(cantidad, distancia)</code>), <code>precio(distancia)</code> (devuelve <code>cantidad * producto.precio(distancia)</code>) y <code>descontarStock()</code> (llama a <code>producto.descontarStock(cantidad)</code>).</p></div><time>19:09</time></article>
-      <article class="code-message" aria-label="Código escrito en el turno 014">
-        <div class="code-heading"><span class="code-icon">&lt;/&gt;</span><span>Código escrito</span><time>19:09</time></div>
-        <pre><code>class Item {
-  var cantidad
-  var producto
-
-  method puedeEntregarse(distancia) = producto.puedeEntregarse(cantidad, distancia)
-
-  method precio(distancia) = cantidad * producto.precio(distancia)
-
-  method descontarStock() {
-    producto.descontarStock(cantidad)
-  }
-}</code></pre>
-      </article>
-      </section>
-      <section class="turn" aria-label="Turno 015 del 2026-11-19">
-        <div class="turn-label"><span>Turno 015</span><span class="turn-time">19:10</span></div>
-        <article class="message student"><div class="message-observables" aria-label="Observables: Modelado del estado y alcance de variables, Polimorfismo y contratos"><span class="observable-icon" role="img" aria-label="Modelado del estado y alcance de variables" title="Modelado del estado y alcance de variables">📦</span><span class="observable-icon" role="img" aria-label="Polimorfismo y contratos" title="Polimorfismo y contratos">🔄</span></div><div class="speaker">Estudiante</div><div class="message-body"><p>En Pedido, inicializá items como una lista vacía [] y agregale tres métodos: puedeEntregarse() que verifique con all si todos los items pueden entregarse pasándoles distancia; precio() que sume con sum el precio de cada item pasándole distancia; y entregar() que lance un error con self.error(&quot;No se puede entregar el pedido&quot;) si no self.puedeEntregarse(), y si puede, le mande descontarStock() a cada item con forEach</p></div><div class="design-decisions" aria-label="Decisiones de diseño tomadas por el estudiante en este turno"><div class="design-decisions-title">Decisiones de diseño tomadas por el estudiante</div><ul><li>Datos: <code>Pedido</code> inicializa <code>items = []</code>.</li><li>Mensaje: <code>puedeEntregarse()</code> usa <code>all</code> pasando <code>distancia</code> a cada item.</li><li>Mensaje: <code>precio()</code> usa <code>sum</code> pasando <code>distancia</code> a cada item.</li><li>Mensaje: <code>entregar()</code> lanza <code>self.error(&quot;No se puede entregar el pedido&quot;)</code> si no <code>self.puedeEntregarse()</code> y hace <code>forEach</code> de <code>descontarStock()</code> en los items.</li></ul></div><time>19:10</time></article>
-        <article class="message agent"><div class="speaker">Agente</div><div class="message-body"><p>Listo: en <code>Pedido</code> inicialicé <code>items = []</code> y agregué <code>puedeEntregarse()</code> con <code>all</code>, <code>precio()</code> con <code>sum</code> y <code>entregar()</code> con el <code>self.error(&quot;No se puede entregar el pedido&quot;)</code> y el <code>forEach</code> sobre los items.</p></div><time>19:10</time></article>
-      <article class="code-message" aria-label="Código escrito en el turno 015">
-        <div class="code-heading"><span class="code-icon">&lt;/&gt;</span><span>Código escrito</span><time>19:10</time></div>
-        <pre><code>class Pedido {
-  var distancia
-  var items = []
-
-  method puedeEntregarse() = items.all({ item =&gt; item.puedeEntregarse(distancia) })
-
-  method precio() = items.sum({ item =&gt; item.precio(distancia) })
-
-  method entregar() {
-    if (not self.puedeEntregarse()) {
-      self.error(&quot;No se puede entregar el pedido&quot;)
-    }
-    items.forEach({ item =&gt; item.descontarStock() })
-  }
-}</code></pre>
-      </article>
-      </section>
-      <section class="turn" aria-label="Turno 016 del 2026-11-19">
-        <div class="turn-label"><span>Turno 016</span><span class="turn-time">19:11</span></div>
-        <article class="message student"><div class="message-observables" aria-label="Observables: Modelado del estado y alcance de variables"><span class="observable-icon" role="img" aria-label="Modelado del estado y alcance de variables" title="Modelado del estado y alcance de variables">📦</span></div><div class="speaker">Estudiante</div><div class="message-body"><p>En armandoParedes, agregá el atributo const pedidosEntregados = [], un método pedidosEntregados() que devuelva esa lista, y un método registrarEntrega(pedido) que llame a pedido.entregar() y luego agregue el pedido a pedidosEntregados</p></div><div class="design-decisions" aria-label="Decisiones de diseño tomadas por el estudiante en este turno"><div class="design-decisions-title">Decisiones de diseño tomadas por el estudiante</div><ul><li>Entidad: objeto <code>armandoParedes</code> con <code>const pedidosEntregados = []</code>.</li><li>Mensaje: <code>pedidosEntregados()</code> devuelve la lista.</li><li>Mensaje: <code>registrarEntrega(pedido)</code> llama a <code>pedido.entregar()</code> y agrega el pedido a la lista con <code>add</code>.</li></ul></div><time>19:11</time></article>
-        <article class="message agent"><div class="speaker">Agente</div><div class="message-body"><p>Listo: en <code>armandoParedes</code> agregué <code>const pedidosEntregados = []</code>, el método <code>pedidosEntregados()</code> que devuelve esa lista y <code>registrarEntrega(pedido)</code>, que llama a <code>pedido.entregar()</code> y después hace <code>pedidosEntregados.add(pedido)</code>.</p></div><time>19:11</time></article>
-      <article class="code-message" aria-label="Código escrito en el turno 016">
-        <div class="code-heading"><span class="code-icon">&lt;/&gt;</span><span>Código escrito</span><time>19:11</time></div>
-        <pre><code>object armandoParedes{
-  const pedidosEntregados = []
-
-  method pedidosEntregados() = pedidosEntregados
-
-  method registrarEntrega(pedido) {
-    pedido.entregar()
-    pedidosEntregados.add(pedido)
-  }
-}</code></pre>
-      </article>
-      </section>
-      <section class="turn" aria-label="Turno 017 del 2026-11-19">
-        <div class="turn-label"><span>Turno 017</span><span class="duplicate">registro 1</span><span class="turn-time">19:13</span></div>
-        <article class="message student"><div class="message-observables" aria-label="Observables: Polimorfismo y contratos"><span class="observable-icon" role="img" aria-label="Polimorfismo y contratos" title="Polimorfismo y contratos">🔄</span></div><div class="speaker">Estudiante</div><div class="message-body"><p>En testSolucion.wtest, importá solucion.* y creá un test que arme: arena (Material con stock = 10, precioBase = 100, valorPorKm = 3), martillo (Herramienta con stock = 5, precioBase = 50) y soldadora (HerramientaElectronica con stock = 2, precioBase = 1000). Creá un Pedido a distancia = 35 con items para 2 de arena, 3 martillos y 1 soldadora. Verificá que pedido.puedeEntregarse() sea true y que pedido.precio() sea 2060.</p></div><div class="design-decisions" aria-label="Decisiones de diseño tomadas por el estudiante en este turno"><div class="design-decisions-title">Decisiones de diseño tomadas por el estudiante</div><ul><li>Escenario del test: <code>arena</code> (Material con <code>stock = 10</code>, <code>precioBase = 100</code>, <code>valorPorKm = 3</code>), <code>martillo</code> (Herramienta con <code>stock = 5</code>, <code>precioBase = 50</code>) y <code>soldadora</code> (HerramientaElectronica con <code>stock = 2</code>, <code>precioBase = 1000</code>).</li><li>Pedido: <code>distancia = 35</code> con items de 2 de arena, 3 de martillo y 1 de soldadora.</li><li>Resultados esperados: <code>pedido.puedeEntregarse()</code> es <code>true</code> y <code>pedido.precio()</code> es <code>2060</code>.</li></ul></div><time>19:13</time></article>
-        <article class="message agent"><div class="speaker">Agente</div><div class="message-body"><p>Listo: en <code>testSolucion.wtest</code> agregué <code>import solucion.*</code> y un test que crea los tres productos y el <code>Pedido</code> a 35 km con los tres items, y verifica <code>pedido.puedeEntregarse()</code> con <code>assert.that</code> y <code>pedido.precio() == 2060</code> con <code>assert.equals</code>.</p></div><time>19:13</time></article>
-      <article class="code-message" aria-label="Código escrito en el turno 017">
-        <div class="code-heading"><span class="code-icon">&lt;/&gt;</span><span>Código escrito</span><time>19:13</time></div>
-        <pre><code>import solucion.*
-
-test &quot;pedido.puedeEntregarse() y pedido.precio()&quot; {
-  const arena = new Material(stock = 10, precioBase = 100, valorPorKm = 3)
-  const martillo = new Herramienta(stock = 5, precioBase = 50)
-  const soldadora = new HerramientaElectronica(stock = 2, precioBase = 1000)
-
-  const pedido = new Pedido(distancia = 35, items = [
-    new Item(cantidad = 2, producto = arena),
-    new Item(cantidad = 3, producto = martillo),
-    new Item(cantidad = 1, producto = soldadora)
-  ])
-
-  assert.that(pedido.puedeEntregarse())
-  assert.equals(2060, pedido.precio())
-}</code></pre>
-      </article>
-      </section>
-      <section class="turn" aria-label="Turno 017 del 2026-11-19">
-        <div class="turn-label"><span>Turno 017</span><span class="duplicate">registro 1</span><span class="turn-time">19:13</span></div>
-        <article class="message student"><div class="message-observables" aria-label="Observables: Polimorfismo y contratos"><span class="observable-icon" role="img" aria-label="Polimorfismo y contratos" title="Polimorfismo y contratos">🔄</span></div><div class="speaker">Estudiante</div><div class="message-body"><p>En testSolucion.wtest, importá solucion.* y creá un test que arme: arena (Material con stock = 10, precioBase = 100, valorPorKm = 3), martillo (Herramienta con stock = 5, precioBase = 50) y soldadora (HerramientaElectronica con stock = 2, precioBase = 1000). Creá un Pedido a distancia = 35 con items para 2 de arena, 3 martillos y 1 soldadora. Verificá que pedido.puedeEntregarse() sea true y que pedido.precio() sea 2060.</p></div><div class="design-decisions" aria-label="Decisiones de diseño tomadas por el estudiante en este turno"><div class="design-decisions-title">Decisiones de diseño tomadas por el estudiante</div><ul><li>Escenario del test: <code>arena</code> (Material con <code>stock = 10</code>, <code>precioBase = 100</code>, <code>valorPorKm = 3</code>), <code>martillo</code> (Herramienta con <code>stock = 5</code>, <code>precioBase = 50</code>) y <code>soldadora</code> (HerramientaElectronica con <code>stock = 2</code>, <code>precioBase = 1000</code>).</li><li>Pedido: <code>distancia = 35</code> con items de 2 de arena, 3 de martillo y 1 de soldadora.</li><li>Resultados esperados: <code>pedido.puedeEntregarse()</code> es <code>true</code> y <code>pedido.precio()</code> es <code>2060</code>.</li></ul></div><time>19:13</time></article>
-        <article class="message agent"><div class="speaker">Agente</div><div class="message-body"><p>Listo: en <code>testSolucion.wtest</code> agregué <code>import solucion.*</code> y un test que crea los tres productos y el <code>Pedido</code> a 35 km con los tres items, y verifica <code>pedido.puedeEntregarse()</code> con <code>assert.that</code> y <code>pedido.precio() == 2060</code> con <code>assert.equals</code>.</p></div><time>19:13</time></article>
-      <article class="code-message" aria-label="Código escrito en el turno 017">
-        <div class="code-heading"><span class="code-icon">&lt;/&gt;</span><span>Código escrito</span><time>19:13</time></div>
-        <pre><code>import solucion.*
-
-test &quot;pedido.puedeEntregarse() y pedido.precio()&quot; {
-  const arena = new Material(stock = 10, precioBase = 100, valorPorKm = 3)
-  const martillo = new Herramienta(stock = 5, precioBase = 50)
-  const soldadora = new HerramientaElectronica(stock = 2, precioBase = 1000)
-
-  const pedido = new Pedido(distancia = 35, items = [
-    new Item(cantidad = 2, producto = arena),
-    new Item(cantidad = 3, producto = martillo),
-    new Item(cantidad = 1, producto = soldadora)
-  ])
-
-  assert.that(pedido.puedeEntregarse())
-  assert.equals(2060, pedido.precio())
-}</code></pre>
-      </article>
-      </section>
-      <section class="turn" aria-label="Turno 018 del 2026-11-19">
-        <div class="turn-label"><span>Turno 018</span><span class="turn-time">19:15</span></div>
-        <article class="message student"><div class="message-observables" aria-label="Observables: Polimorfismo y contratos, Herencia y redefinición"><span class="observable-icon" role="img" aria-label="Polimorfismo y contratos" title="Polimorfismo y contratos">🔄</span><span class="observable-icon" role="img" aria-label="Herencia y redefinición" title="Herencia y redefinición">🧬</span></div><div class="speaker">Estudiante</div><div class="message-body"><p>Ejecuta los tests del proyecto y decime si pasan.<br>En testSolucion.wtest, creá un test con el mismo pedido pero a distancia = 70 (supera el límite de las herramientas) y verificá que puedeEntregarse() sea false y que armandoParedes.registrarEntrega(pedido) lance un error.</p></div><div class="design-decisions" aria-label="Decisiones de diseño tomadas por el estudiante en este turno"><div class="design-decisions-title">Decisiones de diseño tomadas por el estudiante</div><ul><li>El estudiante pidió ejecutar los tests del proyecto y comunicar el resultado.</li><li>Escenario del nuevo test: el mismo pedido con <code>distancia = 70</code> (supera el límite de las herramientas).</li><li>Resultados esperados: <code>pedido.puedeEntregarse()</code> es <code>false</code> y <code>armandoParedes.registrarEntrega(pedido)</code> lanza un error.</li></ul></div><time>19:15</time></article>
-        <article class="message agent"><div class="speaker">Agente</div><div class="message-body"><p>Listo: en <code>testSolucion.wtest</code> agregué <code>import solucion.*</code> y un test que crea los tres productos y el <code>Pedido</code> a 35 km con los tres items, y verifica <code>pedido.puedeEntregarse()</code> con <code>assert.that</code> y <code>pedido.precio() == 2060</code> con <code>assert.equals</code>.</p><p>Ejecuté <code>wollok test</code>: antes del nuevo test pasaba 1 de 1, y después de agregarlo pasan 2 de 2 (0 errores). Hay 6 advertencias sobre variables que podrían ser <code>const</code> en <code>solucion.wlk</code>, en código ya existente.</p><p>Agregué el test del pedido a <code>distancia = 70</code> con los mismos productos e items, y verifiqué <code>assert.notThat(pedido.puedeEntregarse())</code> y <code>assert.throwsException({ armandoParedes.registrarEntrega(pedido) })</code>.</p></div><time>19:15</time></article>
-      <article class="code-message" aria-label="Código escrito en el turno 018">
-        <div class="code-heading"><span class="code-icon">&lt;/&gt;</span><span>Código escrito</span><time>19:15</time></div>
-        <pre><code>test &quot;pedido a distancia = 70&quot; {
-  const arena = new Material(stock = 10, precioBase = 100, valorPorKm = 3)
-  const martillo = new Herramienta(stock = 5, precioBase = 50)
-  const soldadora = new HerramientaElectronica(stock = 2, precioBase = 1000)
-
-  const pedido = new Pedido(distancia = 70, items = [
-    new Item(cantidad = 2, producto = arena),
-    new Item(cantidad = 3, producto = martillo),
-    new Item(cantidad = 1, producto = soldadora)
-  ])
-
-  assert.notThat(pedido.puedeEntregarse())
-  assert.throwsException({ armandoParedes.registrarEntrega(pedido) })
-}</code></pre>
-      </article>
-      </section>
-      <section class="turn" aria-label="Turno 019 del 2026-11-19">
-        <div class="turn-label"><span>Turno 019</span><span class="turn-time">19:17</span></div>
-        <article class="message student"><div class="message-observables" aria-label="Observables: Modelado del estado y alcance de variables"><span class="observable-icon" role="img" aria-label="Modelado del estado y alcance de variables" title="Modelado del estado y alcance de variables">📦</span></div><div class="speaker">Estudiante</div><div class="message-body"><p>En testSolucion.wtest, creá un test que registre la entrega del pedido a 35 km en armandoParedes, y verifique que el pedido quede en armandoParedes.pedidosEntregados() y que el stock de la arena haya bajado a 8</p></div><div class="design-decisions" aria-label="Decisiones de diseño tomadas por el estudiante en este turno"><div class="design-decisions-title">Decisiones de diseño tomadas por el estudiante</div><ul><li>Escenario: registro de la entrega del pedido a 35 km con los mismos productos e items.</li><li>Resultado esperado definido: el pedido queda en <code>armandoParedes.pedidosEntregados()</code>.</li><li>Pendiente: verificar que el stock de arena bajó a 8; <code>Producto</code> no expone un mensaje de consulta de stock.</li></ul></div><time>19:17</time></article>
-        <article class="message agent"><div class="speaker">Agente</div><div class="message-body"><p>Listo: agregué el test que registra la entrega del pedido a 35 km y verifica que quede en <code>armandoParedes.pedidosEntregados()</code>. Ejecuté <code>wollok test</code> y pasan los 3 tests.</p><p>Quedó pendiente la verificación del stock de la arena: <code>Producto</code> no expone un mensaje para consultarlo, y al probar <code>arena.stock()</code> Wollok responde <code>MessageNotUnderstoodException</code>. ¿Cómo querés verificar ese valor?</p></div><time>19:17</time></article>
-      <article class="code-message" aria-label="Código escrito en el turno 019">
-        <div class="code-heading"><span class="code-icon">&lt;/&gt;</span><span>Código escrito</span><time>19:17</time></div>
-        <pre><code>test &quot;registrar entrega del pedido a 35 km&quot; {
-  const arena = new Material(stock = 10, precioBase = 100, valorPorKm = 3)
-  const martillo = new Herramienta(stock = 5, precioBase = 50)
-  const soldadora = new HerramientaElectronica(stock = 2, precioBase = 1000)
-
-  const pedido = new Pedido(distancia = 35, items = [
-    new Item(cantidad = 2, producto = arena),
-    new Item(cantidad = 3, producto = martillo),
-    new Item(cantidad = 1, producto = soldadora)
-  ])
-
-  armandoParedes.registrarEntrega(pedido)
-
-  assert.that(armandoParedes.pedidosEntregados().contains(pedido))
-}</code></pre>
-      </article>
-      </section>
-      <section class="turn" aria-label="Turno 020 del 2026-11-19">
-        <div class="turn-label"><span>Turno 020</span><span class="turn-time">19:19</span></div>
-        <article class="message student"><div class="speaker">Estudiante</div><div class="message-body"><p>Ejecuta los tests del proyecto y decime si pasan</p></div><div class="design-decisions" aria-label="Decisiones de diseño tomadas por el estudiante en este turno"><div class="design-decisions-title">Decisiones de diseño tomadas por el estudiante</div><ul><li>Ninguna: el pedido fue ejecutar los tests y comunicar el resultado; no se escribió ni modificó código.</li></ul></div><time>19:19</time></article>
-        <article class="message agent"><div class="speaker">Agente</div><div class="message-body"><p>Sí: ejecuté <code>wollok test</code> desde la raíz del proyecto y pasan los 3 tests (0 errores). Hay 6 advertencias <code>Variable should be const</code> en <code>solucion.wlk</code> (líneas 13, 14, 30, 44, 60 y 61), que no impiden que pasen. No modifiqué el código.</p></div><time>19:19</time></article>
-      </section>
-      <section class="turn" aria-label="Turno 021 del 2026-11-19">
-        <div class="turn-label"><span>Turno 021</span><span class="turn-time">19:21</span></div>
-        <article class="message student"><div class="message-observables" aria-label="Observables: Modelado del estado y alcance de variables"><span class="observable-icon" role="img" aria-label="Modelado del estado y alcance de variables" title="Modelado del estado y alcance de variables">📦</span></div><div class="speaker">Estudiante</div><div class="message-body"><p>En solucion.wlk, cambiá var por const en todos los atributos excepto en stock (porque stock sí cambia al descontarse)</p></div><div class="design-decisions" aria-label="Decisiones de diseño tomadas por el estudiante en este turno"><div class="design-decisions-title">Decisiones de diseño tomadas por el estudiante</div><ul><li>El estudiante indicó usar <code>const</code> en todos los atributos salvo <code>stock</code>.</li><li>Atributos convertidos: <code>distancia</code> e <code>items</code> (<code>Pedido</code>), <code>precioBase</code> (<code>Producto</code>), <code>valorPorKm</code> (<code>Material</code>), <code>cantidad</code> y <code>producto</code> (<code>Item</code>). <code>stock</code> permanece <code>var</code>.</li></ul></div><time>19:21</time></article>
-        <article class="message agent"><div class="speaker">Agente</div><div class="message-body"><p>Listo: pasé a <code>const</code> todos los atributos excepto <code>stock</code>, que sigue siendo <code>var</code> en <code>Producto</code>. Ejecuté <code>wollok test</code> y pasan los 3 tests, sin errores ni advertencias.</p></div><time>19:21</time></article>
-      <article class="code-message" aria-label="Código escrito en el turno 021">
-        <div class="code-heading"><span class="code-icon">&lt;/&gt;</span><span>Código escrito</span><time>19:21</time></div>
-        <pre><code>  const distancia
-  const items = []
-  var stock
-  const precioBase
-  const valorPorKm
-  const cantidad
-  const producto</code></pre>
-      </article>
-      </section>
+    <main id="conversation" aria-live="polite">
+      <p class="load-error" role="status">Cargando conversación…</p>
     </main>
-    <footer>Experimento de Wollok IA con estudiantes reales.</footer>
+    <footer id="page-footer"></footer>
   </div>
+  <script>
+    const conversation = document.querySelector("#conversation");
+    const params = new URLSearchParams(window.location.search);
+    const dataFile = params.get("datos") || "estudiante-1/chat.json";
+
+    function requireData(condition, message) {
+      if (!condition) throw new Error(`El JSON no tiene un formato válido: ${message}`);
+    }
+
+    function appendTextElement(parent, tag, className, text) {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      element.textContent = text;
+      parent.append(element);
+      return element;
+    }
+
+    function appendHtml(parent, className, html) {
+      const element = document.createElement("div");
+      element.className = className;
+      element.innerHTML = html;
+      parent.append(element);
+      return element;
+    }
+
+    function renderMessage(turn, role) {
+      const data = turn[role];
+      const article = document.createElement("article");
+      article.className = `message ${role}`;
+
+      if (role === "student" && turn.observables.length) {
+        const icons = document.createElement("div");
+        icons.className = "message-observables";
+        const labels = turn.observables.map((item) => item.label).join(", ");
+        icons.setAttribute("aria-label", `Observables: ${labels}`);
+        for (const item of turn.observables) {
+          const icon = document.createElement("span");
+          icon.className = "observable-icon";
+          icon.setAttribute("role", "img");
+          icon.setAttribute("aria-label", item.label);
+          icon.title = item.label;
+          icon.textContent = item.icon;
+          icons.append(icon);
+        }
+        article.append(icons);
+      }
+
+      appendTextElement(article, "div", "speaker", role === "student" ? "Estudiante" : "Agente");
+      appendHtml(article, "message-body", data.html);
+
+      if (role === "student" && data.decisions.length) {
+        const decisions = document.createElement("div");
+        decisions.className = "design-decisions";
+        decisions.setAttribute("aria-label", "Decisiones de diseño tomadas por el estudiante en este turno");
+        appendTextElement(decisions, "div", "design-decisions-title", "Decisiones de diseño tomadas por el estudiante");
+        const list = document.createElement("ul");
+        for (const decision of data.decisions) {
+          const item = document.createElement("li");
+          item.innerHTML = decision;
+          list.append(item);
+        }
+        decisions.append(list);
+        article.append(decisions);
+      }
+
+      appendTextElement(article, "time", "", turn.time);
+      return article;
+    }
+
+    function renderTurn(turn) {
+      const section = document.createElement("section");
+      section.className = "turn";
+      section.setAttribute("aria-label", `Turno ${turn.number} del ${turn.date}`);
+
+      const label = document.createElement("div");
+      label.className = "turn-label";
+      appendTextElement(label, "span", "", `Turno ${turn.number}`);
+      if (turn.duplicate) appendTextElement(label, "span", "duplicate", turn.duplicate);
+      appendTextElement(label, "span", "turn-time", turn.time);
+      section.append(label, renderMessage(turn, "student"), renderMessage(turn, "agent"));
+
+      if (turn.code !== undefined) {
+        const codeMessage = document.createElement("article");
+        codeMessage.className = "code-message";
+        codeMessage.setAttribute("aria-label", `Código escrito en el turno ${turn.number}`);
+        const heading = document.createElement("div");
+        heading.className = "code-heading";
+        appendTextElement(heading, "span", "code-icon", "</>");
+        appendTextElement(heading, "span", "", "Código escrito");
+        appendTextElement(heading, "time", "", turn.time);
+        const pre = document.createElement("pre");
+        appendTextElement(pre, "code", "", turn.code);
+        codeMessage.append(heading, pre);
+        section.append(codeMessage);
+      }
+
+      return section;
+    }
+
+    function renderConversation(data) {
+      requireData(
+        typeof data.student === "string" &&
+        typeof data.notice === "string" &&
+        typeof data.footer === "string" &&
+        Array.isArray(data.turns),
+        "se requieren student, notice, footer y turns."
+      );
+      requireData(
+        Array.isArray(data.legend) &&
+        data.legend.every((item) => typeof item === "string") &&
+        Array.isArray(data.links) &&
+        data.links.every((link) => link && typeof link.label === "string" && typeof link.href === "string"),
+        "legend debe ser una lista de textos y links una lista de { label, href }."
+      );
+      requireData(data.turns.every((turn) => {
+        if (!turn || typeof turn !== "object") return false;
+        const date = new Date(`${turn.date}T00:00:00Z`);
+        return typeof turn.number === "string" &&
+          /^\d{4}-\d{2}-\d{2}$/.test(turn.date) &&
+          Number.isFinite(date.getTime()) &&
+          date.toISOString().slice(0, 10) === turn.date &&
+          typeof turn.time === "string" &&
+          (turn.duplicate === undefined || typeof turn.duplicate === "string") &&
+          Array.isArray(turn.observables) &&
+          turn.observables.every((item) => item && typeof item.label === "string" && typeof item.icon === "string") &&
+          turn.student && typeof turn.student.html === "string" &&
+          Array.isArray(turn.student.decisions) &&
+          turn.student.decisions.every((decision) => typeof decision === "string") &&
+          turn.agent && typeof turn.agent.html === "string" &&
+          (turn.code === undefined || typeof turn.code === "string");
+      }), "cada turno debe incluir fecha, hora, mensajes y observables válidos.");
+
+      document.title = `Conversación — ${data.student} y agente`;
+      document.querySelector("#page-title").textContent = `${data.student} ↔ Agente`;
+      document.querySelector("#student-name").textContent = data.student;
+
+      const links = document.querySelector("#project-links");
+      for (const link of data.links) {
+        const anchor = document.createElement("a");
+        anchor.textContent = link.label;
+        anchor.href = link.href;
+        links.append(anchor);
+      }
+
+      conversation.replaceChildren();
+      appendTextElement(conversation, "div", "notice", data.notice);
+      const legend = document.createElement("div");
+      legend.className = "observables-legend";
+      legend.setAttribute("aria-label", "Leyenda de observables");
+      for (const item of data.legend) appendTextElement(legend, "span", "", item);
+      conversation.append(legend);
+
+      let previousDate = null;
+      for (const turn of data.turns) {
+        if (turn.date !== previousDate) {
+          const date = new Date(`${turn.date}T00:00:00Z`);
+          appendTextElement(conversation, "div", "date-divider", new Intl.DateTimeFormat("es", {
+            day: "numeric", month: "long", year: "numeric", timeZone: "UTC"
+          }).format(date));
+          previousDate = turn.date;
+        }
+        conversation.append(renderTurn(turn));
+      }
+      document.querySelector("#page-footer").textContent = data.footer;
+    }
+
+    fetch(dataFile)
+      .then((response) => {
+        if (!response.ok) throw new Error(`No se pudo cargar ${dataFile} (HTTP ${response.status}).`);
+        return response.json();
+      })
+      .then(renderConversation)
+      .catch((error) => {
+        console.error(error);
+        conversation.replaceChildren();
+        appendTextElement(conversation, "p", "load-error", `No se pudo mostrar la conversación: ${error.message}`);
+      });
+  </script>
 </body>
 </html>
