@@ -1,47 +1,68 @@
 import solucion.*
 
-test "pedido.puedeEntregarse() y pedido.precio()" {
-  const arena = new Material(stock = 10, precioBase = 100, valorPorKm = 3)
-  const martillo = new Herramienta(stock = 5, precioBase = 50)
-  const soldadora = new HerramientaElectronica(stock = 2, precioBase = 1000)
+test "Entregar a 35 km" {
+    stock.productos().add(arena)
+    stock.productos().add(arena)
+    stock.productos().add(martillo)
+    stock.productos().add(martillo)
+    stock.productos().add(martillo)
+    stock.productos().add(soldadora)
 
-  const pedido = new Pedido(distancia = 35, items = [
-    new Item(cantidad = 2, producto = arena),
-    new Item(cantidad = 3, producto = martillo),
-    new Item(cantidad = 1, producto = soldadora)
-  ])
+    const pedido = new Pedido(
+        km = 35,
+        listaDeItems = [
+            new Item(producto = arena, cantidad = 2),
+            new Item(producto = martillo, cantidad = 3),
+            new Item(producto = soldadora, cantidad = 1)
+        ]
+    )
 
-  assert.that(pedido.puedeEntregarse())
-  assert.equals(2060, pedido.precio())
+    assert.that(pedido.puedeEntregarPedido())
 }
 
-test "pedido a distancia = 70" {
-  const arena = new Material(stock = 10, precioBase = 100, valorPorKm = 3)
-  const martillo = new Herramienta(stock = 5, precioBase = 50)
-  const soldadora = new HerramientaElectronica(stock = 2, precioBase = 1000)
+test "No entregar a 35 km con 2 martillos" {
+    stock.productos().clear()
+    stock.productos().add(arena)
+    stock.productos().add(arena)
+    stock.productos().add(martillo)
+    stock.productos().add(martillo)
+    stock.productos().add(soldadora)
 
-  const pedido = new Pedido(distancia = 70, items = [
-    new Item(cantidad = 2, producto = arena),
-    new Item(cantidad = 3, producto = martillo),
-    new Item(cantidad = 1, producto = soldadora)
-  ])
+    const pedido = new Pedido(
+        km = 35,
+        listaDeItems = [
+            new Item(producto = arena, cantidad = 2),
+            new Item(producto = martillo, cantidad = 3),
+            new Item(producto = soldadora, cantidad = 1)
+        ]
+    )
 
-  assert.notThat(pedido.puedeEntregarse())
-  assert.throwsException({ armandoParedes.registrarEntrega(pedido) })
+    assert.notThat(pedido.puedeEntregarPedido())
+
+    armandoParedes.entregarPedido(pedido)
+
+    assert.that(armandoParedes.pedidosEntregados().occurrencesOf(pedido) == 0)
 }
 
-test "registrar entrega del pedido a 35 km" {
-  const arena = new Material(stock = 10, precioBase = 100, valorPorKm = 3)
-  const martillo = new Herramienta(stock = 5, precioBase = 50)
-  const soldadora = new HerramientaElectronica(stock = 2, precioBase = 1000)
+test "Envio exitoso agrega el pedido a pedidosEntregados" {
+    stock.productos().clear()
+    stock.productos().add(arena)
+    stock.productos().add(arena)
+    stock.productos().add(martillo)
+    stock.productos().add(martillo)
+    stock.productos().add(martillo)
+    stock.productos().add(soldadora)
 
-  const pedido = new Pedido(distancia = 35, items = [
-    new Item(cantidad = 2, producto = arena),
-    new Item(cantidad = 3, producto = martillo),
-    new Item(cantidad = 1, producto = soldadora)
-  ])
+    const pedido = new Pedido(
+        km = 35,
+        listaDeItems = [
+            new Item(producto = arena, cantidad = 2),
+            new Item(producto = martillo, cantidad = 3),
+            new Item(producto = soldadora, cantidad = 1)
+        ]
+    )
 
-  armandoParedes.registrarEntrega(pedido)
+    armandoParedes.entregarPedido(pedido)
 
-  assert.that(armandoParedes.pedidosEntregados().contains(pedido))
+    assert.that(armandoParedes.pedidosEntregados().occurrencesOf(pedido) >= 1)
 }

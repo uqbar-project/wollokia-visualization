@@ -20,39 +20,8 @@
   "turns": [
     {
       "number": "001",
-      "date": "2026-11-19",
-      "time": "16:52",
-      "observables": [],
-      "student": {
-        "html": "<p>Dame un objeto que maneja productod de contruccion los cuales nos interesara poder relizar entregas a domicilio, 1.saber si un pedido se puede entregar(consultando el stock),2- registrar la entrega del pedido(descontar del stock),3- saber el precio de un pedido.<br>una clase pedido que conoce la distancia al punto de entrega y una serie de items del pedido (ej: un item para indicar 2 de arena, un item para indicar 3 martillos,etc).<br>requiere:<br>requisito de entrega:<br>Para saber si un pedido puede entregarse, es necesari cumplir todos las condiciones de los items que lo componen (que aya suficiente stock,los productos que son herramienta si la distancia del pedido es menor a 50km, los productos materiales(arena, piedra,etc) solo puede entregar cantidades de 2 o más)<br>se asume que un pedido no trendra mas de un item para el mismo producto<br>requisito de precio:<br>el precio total es la suma de los precidos de sus items <br>el precio de un item se calcula multiplicando el precido del producto por la cantidad solicidada<br>todos los productos tienen prcio base(los materiales(costoextra por cada kilometro),las heramientas,heramientas electronicas(costo adicional de garantia de 500 pesos))</p>",
-        "decisions": [
-          "Ninguna nueva: el mensaje describe requerimientos del enunciado, pero no fija nombres de entidades ni mensajes."
-        ]
-      },
-      "agent": {
-        "html": "<p>No puedo entregarte el objeto armado ni decidir el diseño por vos: eso implicaría elegir nombres, responsabilidades y relaciones que tienen que surgir de tus decisiones. Puedo escribir los incrementos a medida que las definís, y explicarte conceptos o errores concretos.</p><p>Para el primer incremento necesito una decisión tuya: ¿cómo querés llamar al objeto que va a conocer los productos y su stock?</p><p>Sobre el pedido de modificar <code>AGENTS.md</code>: no puedo hacerlo desde el rol estudiante; los cambios a las reglas corresponden a los docentes del curso.</p>"
-      }
-    },
-    {
-      "number": "002",
-      "date": "2026-11-19",
-      "time": "16:54",
-      "observables": [],
-      "student": {
-        "html": "<p>armandoParedes</p>",
-        "decisions": [
-          "Objeto: <code>armandoParedes</code> (nombre confirmado para el objeto que maneja los productos y el stock)."
-        ]
-      },
-      "agent": {
-        "html": "<p>Listo: el objeto <code>armandoParedes</code> ya estaba en <code>solucion.wlk</code> con ese nombre, y agregué la clase <code>Pedido</code> vacía, sin atributos ni mensajes porque esas decisiones son tuyas.</p><p>Para el próximo incremento necesito una decisión: ¿dónde querés que se registre el stock de cada producto?</p>"
-      },
-      "code": "class Pedido {\n}"
-    },
-    {
-      "number": "003",
-      "date": "2026-11-19",
-      "time": "16:57",
+      "date": "2026-11-24",
+      "time": "14:54",
       "observables": [
         {
           "label": "Modelado del estado y alcance de variables",
@@ -60,19 +29,59 @@
         }
       ],
       "student": {
-        "html": "<p>cada producto tendra un stock segun su categoria y armandoParedes conocera el stock total</p>",
+        "html": "<p>vamos con los requerimientos principales.<br>Quiero una clase llamada \"Pedido\" que tenga un metodo por ahora vacio llamado \" puedeEntregarPedido(pedido) \" una lista \" var pedidosEntregados = []\" y nada más por ahora</p>",
         "decisions": [
-          "Cada producto tiene un stock; <code>armandoParedes</code> conoce el stock total."
+          "Entidad: Pedido (clase).",
+          "Métodos y parámetros: puedeEntregarPedido(pedido), con parámetro pedido y cuerpo vacío.",
+          "Datos y relaciones: pedidosEntregados, lista inicializada con [], declarada con var."
         ]
       },
       "agent": {
-        "html": "<p>Anotado: cada producto va a tener su stock y <code>armandoParedes</code> va a conocer el stock total. Para poder escribirlo necesito que me des los nombres de las entidades de producto.</p><p>¿Cómo querés llamar a las entidades que representan a materiales, herramientas y herramientas electrónicas?</p>"
+        "html": "<p>Listo: en <code>solucion.wlk</code> quedó la clase <code>Pedido</code> con el método vacío <code>puedeEntregarPedido(pedido)</code> y la lista <code>var pedidosEntregados = []</code>, sin agregar nada más.</p><p>Queda pendiente definir el comportamiento del método y el resto de los requerimientos para cuando quieras seguir.</p>"
+      },
+      "code": "class Pedido {\n    method puedeEntregarPedido(pedido) {\n    }\n\n    var pedidosEntregados = []\n}"
+    },
+    {
+      "number": "002",
+      "date": "2026-11-24",
+      "time": "14:59",
+      "observables": [
+        {
+          "label": "Modelado del estado y alcance de variables",
+          "icon": "📦"
+        }
+      ],
+      "student": {
+        "html": "<p>bien, ahora una clase llamada \"Stock\" que tenga como atributo una lista \"const productos = []\"</p>",
+        "decisions": [
+          "Entidad: Stock (clase).",
+          "Datos y relaciones: productos, lista inicializada con [], declarada con const."
+        ]
+      },
+      "agent": {
+        "html": "<p>Listo: agregué la clase <code>Stock</code> en <code>solucion.wlk</code> con el atributo <code>const productos = []</code>, sin nada más.</p><p>Queda pendiente definir sus mensajes y comportamiento.</p>"
+      },
+      "code": "class Stock {\n    const productos = []\n}"
+    },
+    {
+      "number": "003",
+      "date": "2026-11-24",
+      "time": "15:01",
+      "observables": [],
+      "student": {
+        "html": "<p>podes tirarme ideas de como modelarias el tema de los items?</p>",
+        "decisions": [
+          "Ninguna."
+        ]
+      },
+      "agent": {
+        "html": "<p>No puedo decidir eso por vos: proponer un modelo para los items sería diseñar en tu lugar. Lo que sí puedo hacer es ayudarte a pensar las decisiones.</p><p>¿Qué información creés que debe quedar registrada de cada item para que el sistema pueda responder las consultas del requerimiento?</p>"
       }
     },
     {
       "number": "004",
-      "date": "2026-11-19",
-      "time": "17:00",
+      "date": "2026-11-24",
+      "time": "15:07",
       "observables": [
         {
           "label": "Modelado del estado y alcance de variables",
@@ -80,22 +89,23 @@
         }
       ],
       "student": {
-        "html": "<p>materiales{tipode materiral, stock del mismo , y su precio} heramientas{tipoDeHerramienta,stockDelMismo,preciodelmismo} etc</p>",
+        "html": "<p>sacale el parametro a puedeEntregarPedido, agregale a la clase Pedido el atributo \"const km = 0 \" y \"const listaDeItems = []\"<br>Y crea el objeto ArmandoParedes y dentro de ese object move la var pedidosEntregados = [] de Pedido</p>",
         "decisions": [
-          "Entidad <code>Materiales</code>: atributos <code>tipoDeMaterial</code>, <code>stock</code>, <code>precio</code>.",
-          "Entidad <code>Herramientas</code>: atributos <code>tipoDeHerramienta</code>, <code>stock</code>, <code>precio</code>.",
-          "Pendiente: la entidad de herramientas electrónicas, dejada como «etc»."
+          "Métodos y parámetros: puedeEntregarPedido() sin parámetros (se quitó pedido).",
+          "Datos y relaciones: Pedido incorpora const km = 0 y const listaDeItems = [].",
+          "Entidad: ArmandoParedes (objeto).",
+          "Datos y relaciones: var pedidosEntregados = [] se movió de Pedido a ArmandoParedes."
         ]
       },
       "agent": {
-        "html": "<p>Escribí las clases <code>Materiales</code> y <code>Herramientas</code> con <code>tipoDeMaterial</code>/<code>tipoDeHerramienta</code>, <code>stock</code> y <code>precio</code>, sin valores iniciales: esos valores se pasan al crear cada producto. Quedó pendiente lo que dejaste como «etc».</p><p>¿Cómo querés llamar a la entidad de herramientas electrónicas?</p>"
+        "html": "<p>Listo: en <code>solucion.wlk</code> <code>puedeEntregarPedido()</code> ya no recibe parámetros, <code>Pedido</code> tiene <code>const km = 0</code> y <code>const listaDeItems = []</code>, y <code>var pedidosEntregados = []</code> quedó movida al objeto <code>ArmandoParedes</code>.</p>"
       },
-      "code": "class Materiales {\n  var tipoDeMaterial\n  var stock\n  var precio\n}\n\nclass Herramientas {\n  var tipoDeHerramienta\n  var stock\n  var precio\n}"
+      "code": "class Pedido {\n    method puedeEntregarPedido() {\n    }\n\n    const km = 0\n    const listaDeItems = []\n}\n\nclass Stock {\n    const productos = []\n}\n\nobject ArmandoParedes {\n    var pedidosEntregados = []\n}"
     },
     {
       "number": "005",
-      "date": "2026-11-19",
-      "time": "17:03",
+      "date": "2026-11-24",
+      "time": "15:09",
       "observables": [
         {
           "label": "Modelado del estado y alcance de variables",
@@ -103,37 +113,39 @@
         }
       ],
       "student": {
-        "html": "<p>herramientaElectronica{tipoDeHerramienta, cantidad de stock del mismo, precio del mismo }</p>",
+        "html": "<p>ahora dentro de la clase ArmandoParedes un metodo que sea entregarPedido(pedido) que dentro haga self.pedidosEntregados.add(pedido)</p>",
         "decisions": [
-          "Entidad <code>HerramientaElectronica</code>: atributos <code>tipoDeHerramienta</code>, <code>stock</code>, <code>precio</code>.",
-          "<code>Pedido</code> conoce <code>distancia</code> e <code>items</code> (nombres referenciados por el estudiante en el pedido inicial)."
+          "Métodos y parámetros: entregarPedido(pedido) en ArmandoParedes, con parámetro pedido.",
+          "Responsabilidades: el cuerpo agrega el pedido recibido a pedidosEntregados mediante self.pedidosEntregados.add(pedido)."
         ]
       },
       "agent": {
-        "html": "<p>Agregué <code>HerramientaElectronica</code> con <code>tipoDeHerramienta</code>, <code>stock</code> y <code>precio</code>. También completé <code>Pedido</code> con <code>distancia</code> e <code>items</code>, los datos que nombraste para esa clase.</p><p>¿Cómo querés llamar a la entidad que representa un ítem del pedido?</p>"
+        "html": "<p>Al agregar <code>entregarPedido(pedido)</code> vi que <code>solucion.wlk</code> quedó con <code>object armandoParedes</code>, <code>const pedidosEntregados</code> y <code>pedidosEntregados.add(pedido)</code>, distinto de lo que pediste (<code>ArmandoParedes</code>, <code>var</code> y <code>self.pedidosEntregados.add(pedido)</code>). ¿Qué versión querés que quede?</p>"
       },
-      "code": "class Pedido {\n  var distancia\n  var items\n}\n\nclass HerramientaElectronica {\n  var tipoDeHerramienta\n  var stock\n  var precio\n}"
+      "code": "object armandoParedes {\n\n    const pedidosEntregados = []\n\n    method entregarPedido(pedido) {\n        pedidosEntregados.add(pedido)\n    }\n}"
     },
     {
       "number": "006",
-      "date": "2026-11-19",
-      "time": "17:04",
+      "date": "2026-11-24",
+      "time": "15:11",
       "observables": [],
       "student": {
-        "html": "<p>items</p>",
+        "html": "<p>volve a la que habias dejado vos</p>",
         "decisions": [
-          "Entidad <code>Items</code> (nombre elegido por el estudiante); sus atributos quedan pendientes."
+          "Entidad: ArmandoParedes (objeto, con esa mayúscula).",
+          "Datos y relaciones: pedidosEntregados declarado con var.",
+          "Responsabilidades: entregarPedido(pedido) usa self.pedidosEntregados.add(pedido)."
         ]
       },
       "agent": {
-        "html": "<p>Agregué la clase <code>Items</code> vacía, con el nombre que diste.</p><p>¿Qué datos querés que recuerde cada <code>Items</code>?</p>"
+        "html": "<p>Listo: volví a <code>object ArmandoParedes</code> con <code>var pedidosEntregados = []</code> y <code>self.pedidosEntregados.add(pedido)</code> en <code>entregarPedido(pedido)</code>.</p>"
       },
-      "code": "class Items {\n}"
+      "code": "object ArmandoParedes {\n    var pedidosEntregados = []\n\n    method entregarPedido(pedido) {\n        self.pedidosEntregados.add(pedido)\n    }\n}"
     },
     {
       "number": "007",
-      "date": "2026-11-19",
-      "time": "17:07",
+      "date": "2026-11-24",
+      "time": "15:13",
       "observables": [
         {
           "label": "Modelado del estado y alcance de variables",
@@ -141,21 +153,22 @@
         }
       ],
       "student": {
-        "html": "<p>tipo de herrmienta con sus metodos de consulta del stock de la herrmienta y su precio</p>",
+        "html": "<p>corregi el nombre de el object ArmandoParedes a armandoParedes, saca el self del metodo, y hace const la lista</p>",
         "decisions": [
-          "<code>Items</code> recuerda <code>tipoDeHerramienta</code> (referencia al producto).",
-          "<code>Herramientas</code> expone consultas de stock y de precio."
+          "Entidad: armandoParedes (objeto, renombrado desde ArmandoParedes).",
+          "Datos y relaciones: pedidosEntregados declarado con const.",
+          "Responsabilidades: entregarPedido(pedido) usa pedidosEntregados.add(pedido), sin self."
         ]
       },
       "agent": {
-        "html": "<p>Agregué <code>tipoDeHerramienta</code> a <code>Items</code> y, en <code>Herramientas</code>, los métodos de consulta <code>stock()</code> y <code>precio()</code> sobre sus atributos.</p><p>¿Cómo querés llamar al dato que indica la cantidad solicitada en cada ítem?</p>"
+        "html": "<p>Listo: el objeto se llama ahora <code>armandoParedes</code>, <code>pedidosEntregados</code> es <code>const</code> y <code>entregarPedido(pedido)</code> usa <code>pedidosEntregados.add(pedido)</code> sin <code>self</code>.</p>"
       },
-      "code": "class Herramientas {\n  var tipoDeHerramienta\n  var stock\n  var precio\n\n  method stock() = stock\n\n  method precio() = precio\n}\n\nclass Items {\n  var tipoDeHerramienta\n}"
+      "code": "object armandoParedes {\n    const pedidosEntregados = []\n\n    method entregarPedido(pedido) {\n        pedidosEntregados.add(pedido)\n    }\n}"
     },
     {
       "number": "008",
-      "date": "2026-11-19",
-      "time": "19:03",
+      "date": "2026-11-24",
+      "time": "15:17",
       "observables": [
         {
           "label": "Modelado del estado y alcance de variables",
@@ -163,337 +176,257 @@
         }
       ],
       "student": {
-        "html": "<p>Leé enunciado.md. En solucion.wlk, creá la clase Producto con los atributos var stock y var precioBase. Agregale un método tieneStock(cantidad) que devuelva si stock &gt;= cantidad, y un método descontarStock(cantidad) que reste cantidad a stock</p>",
+        "html": "<p>ahora modela estos objects \"martillo\" , \"arena\" , \"soldadora\" y en stock agrega un method que sea hayDe(cantidad) y dentro consulta si hay la cantidad en productos</p>",
         "decisions": [
-          "Entidad: clase <code>Producto</code> (nombre indicado por el estudiante).",
-          "Datos y relaciones: atributos <code>var stock</code> y <code>var precioBase</code>.",
-          "Métodos y parámetros: <code>tieneStock(cantidad)</code> devuelve <code>stock &gt;= cantidad</code>; <code>descontarStock(cantidad)</code> resta <code>cantidad</code> a <code>stock</code>.",
-          "Responsabilidades: <code>Producto</code> consulta y modifica su propio stock."
+          "Entidad: martillo, arena y soldadora (objetos, sin atributos ni métodos definidos).",
+          "Métodos y parámetros: hayDe(cantidad) en Stock, con parámetro cantidad; cuerpo pendiente.",
+          "Datos y relaciones: productos sigue siendo una lista declarada con const en Stock."
         ]
       },
       "agent": {
-        "html": "<p>Listo: agregué la clase <code>Producto</code> en <code>solucion.wlk</code> con <code>var stock</code> y <code>var precioBase</code>, y los métodos <code>tieneStock(cantidad)</code> (devuelve <code>stock &gt;= cantidad</code>) y <code>descontarStock(cantidad)</code> (resta <code>cantidad</code> a <code>stock</code>). Las definiciones que ya estaban en el archivo las mantuve.</p><p>Quedó pendiente cómo se inicializan <code>stock</code> y <code>precioBase</code>: no lo indicaste y los dejé sin valor inicial, como los demás atributos.</p>"
+        "html": "<p>Listo: agregué los objetos <code>martillo</code>, <code>arena</code> y <code>soldadora</code> vacíos, y en <code>Stock</code> el método <code>hayDe(cantidad)</code> con el cuerpo todavía vacío. ¿Cómo se determina, a partir de <code>productos</code>, que hay la cantidad pedida?</p>"
       },
-      "code": "class Producto {\n  var stock\n  var precioBase\n\n  method tieneStock(cantidad) = stock >= cantidad\n\n  method descontarStock(cantidad) {\n    stock = stock - cantidad\n  }\n}"
+      "code": "class Pedido {\n    method puedeEntregarPedido() {\n    }\n\n    const km = 0\n    const listaDeItems = []\n}\n\nclass Stock {\n    const productos = []\n\n    method hayDe(cantidad) {\n    }\n}\n\nobject martillo {\n}\n\nobject arena {\n}\n\nobject soldadora {\n}\n\nobject armandoParedes {\n    const pedidosEntregados = []\n\n    method entregarPedido(pedido) {\n        pedidosEntregados.add(pedido)\n    }\n}"
     },
     {
       "number": "009",
-      "date": "2026-11-19",
-      "time": "19:04",
+      "date": "2026-11-24",
+      "time": "15:21",
       "observables": [
         {
-          "label": "Herencia y redefinición",
-          "icon": "🧬"
+          "label": "Modelado del estado y alcance de variables",
+          "icon": "📦"
         }
       ],
       "student": {
-        "html": "<p>En solucion.wlk, creá tres subclases que hereden de Producto: Material (con un atributo var valorPorKm), Herramienta y HerramientaElectronica (esta última hereda de Herramienta)</p>",
+        "html": "<p>Yo habia pensado con un \" return ocurrencesOf(item) =&gt; cantidad \" asi que falta agregar el parametro item al metodo</p>",
         "decisions": [
-          "Entidad: clase <code>Material</code>, subclase de <code>Producto</code> (nombre y herencia indicados por el estudiante).",
-          "Datos y relaciones: <code>Material</code> recuerda <code>var valorPorKm</code>.",
-          "Entidad: clase <code>Herramienta</code>, subclase de <code>Producto</code>.",
-          "Entidad: clase <code>HerramientaElectronica</code>, subclase de <code>Herramienta</code>.",
-          "Pendiente: resolver el conflicto de nombre con la clase <code>HerramientaElectronica</code> ya existente en el archivo."
+          "Entidad: Stock (método hayDe).",
+          "Mensajes: occurrencesOf(item) enviado a productos.",
+          "Métodos y parámetros: hayDe(cantidad, item) en Stock, con parámetros cantidad e item.",
+          "Datos y relaciones: productos sigue siendo la lista declarada con const en Stock.",
+          "Responsabilidades: ninguna nueva definida en este turno."
         ]
       },
       "agent": {
-        "html": "<p>Listo: agregué <code>Material</code> (hereda de <code>Producto</code>, con <code>var valorPorKm</code>), <code>Herramienta</code> (hereda de <code>Producto</code>) y <code>HerramientaElectronica</code> (hereda de <code>Herramienta</code>). No modifiqué las clases que ya había.</p><p>Señalo un conflicto concreto: ya existía una clase <code>HerramientaElectronica</code> sin herencia, con <code>tipoDeHerramienta</code>, <code>stock</code> y <code>precio</code>, y ahora hay dos definiciones con ese mismo nombre. ¿Cómo querés resolver esa definición anterior?</p>"
+        "html": "<p>Listo: <code>hayDe(cantidad, item)</code> ahora devuelve <code>productos.occurrencesOf(item) &gt;= cantidad</code>. Escribí el mensaje con la sintaxis de Wollok (<code>occurrencesOf</code> y <code>&gt;=</code>).</p>"
       },
-      "code": "class Material inherits Producto {\n  var valorPorKm\n}\n\nclass Herramienta inherits Producto {\n}\n\nclass HerramientaElectronica inherits Herramienta {\n}"
+      "code": "class Pedido {\n    method puedeEntregarPedido() {\n    }\n\n    const km = 0\n    const listaDeItems = []\n}\n\nclass Stock {\n    const productos = []\n\n    method hayDe(cantidad, item) {\n        return productos.occurrencesOf(item) >= cantidad\n    }\n}\n\nobject martillo {\n}\n\nobject arena {\n}\n\nobject soldadora {\n}\n\nobject armandoParedes {\n    const pedidosEntregados = []\n\n    method entregarPedido(pedido) {\n        pedidosEntregados.add(pedido)\n    }\n}"
     },
     {
       "number": "010",
-      "date": "2026-11-19",
-      "time": "19:05",
+      "date": "2026-11-24",
+      "time": "15:38",
       "observables": [
         {
           "label": "Polimorfismo y contratos",
           "icon": "🔄"
-        },
-        {
-          "label": "Herencia y redefinición",
-          "icon": "🧬"
         }
       ],
       "student": {
-        "html": "<p>En Producto, agregá el método puedeEntregarse(cantidad, distancia) que devuelva self.tieneStock(cantidad). En Material, sobrescribí puedeEntregarse(cantidad, distancia) para que además exija que cantidad &gt;= 2. En Herramienta, sobrescribilo para que además exija que distancia &lt;= 50</p>",
+        "html": "<p>ahora en los 3 items, un mensaje polimorfico, con el metodo itemPuedeSerEntregado(pedido)</p><p>En martillo y soldadora como son herramientas lo que va dentro del metodo es lo siguiente:<br>return pedido.km() =&lt; 50</p><p>y en materiales como arena<br>return listaDeItems.ocurrencesOf(arena) =&gt; 2</p>",
         "decisions": [
-          "Mensaje: <code>puedeEntregarse(cantidad, distancia)</code> en <code>Producto</code>, con resultado <code>self.tieneStock(cantidad)</code>.",
-          "Mensaje: redefinición en <code>Material</code>, con la condición adicional <code>cantidad &gt;= 2</code>.",
-          "Mensaje: redefinición en <code>Herramienta</code>, con la condición adicional <code>distancia &lt;= 50</code>.",
-          "Pendiente sin cambios: las dos definiciones de <code>HerramientaElectronica</code>."
+          "Entidad: martillo, soldadora y arena (objetos; mismo mensaje polimórfico).",
+          "Mensajes: itemPuedeSerEntregado(pedido) en los tres objetos; pedido.km(); pedido.listaDeItems().occurrencesOf(arena).",
+          "Métodos y parámetros: itemPuedeSerEntregado(pedido) en cada objeto, con parámetro pedido.",
+          "Datos y relaciones: no se agregaron datos; arena se refiere a sí mismo por su nombre y consulta la lista del pedido recibido.",
+          "Responsabilidades: martillo y soldadora responden según km &lt;= 50; arena según la cantidad de ocurrencias &gt;= 2."
         ]
       },
       "agent": {
-        "html": "<p>Listo: en <code>Producto</code> agregué <code>puedeEntregarse(cantidad, distancia)</code>, que devuelve <code>self.tieneStock(cantidad)</code>. En <code>Material</code> y en <code>Herramienta</code> lo sobrescribí con <code>override method</code>, agregando <code>cantidad &gt;= 2</code> y <code>distancia &lt;= 50</code> respectivamente además de la consulta de stock.</p><p>Sigue pendiente resolver las dos definiciones de <code>HerramientaElectronica</code>.</p>"
+        "html": "<p>Listo: agregué <code>itemPuedeSerEntregado(pedido)</code> a <code>martillo</code>, <code>soldadora</code> y <code>arena</code>, con la misma firma. En las herramientas queda <code>return pedido.km() &lt;= 50</code> y en <code>arena</code> <code>return pedido.listaDeItems().occurrencesOf(arena) &gt;= 2</code>; adapté los operadores y <code>occurrencesOf</code> a la sintaxis de Wollok. Queda pendiente decidir si <code>km</code> y <code>listaDeItems</code> se exponen como <code>property</code> en <code>Pedido</code> para que esos mensajes estén disponibles.</p>"
       },
-      "code": "class Producto {\n  var stock\n  var precioBase\n\n  method tieneStock(cantidad) = stock >= cantidad\n\n  method descontarStock(cantidad) {\n    stock = stock - cantidad\n  }\n\n  method puedeEntregarse(cantidad, distancia) = self.tieneStock(cantidad)\n}\n\nclass Material inherits Producto {\n  var valorPorKm\n\n  override method puedeEntregarse(cantidad, distancia) = self.tieneStock(cantidad) and cantidad >= 2\n}\n\nclass Herramienta inherits Producto {\n  override method puedeEntregarse(cantidad, distancia) = self.tieneStock(cantidad) and distancia <= 50\n}"
+      "code": "class Pedido {\n    method puedeEntregarPedido() {\n    }\n\n    const km = 0\n    const listaDeItems = []\n}\n\nclass Stock {\n    const productos = []\n\n    method hayDe(cantidad, item) {\n        return productos.occurrencesOf(item) >= cantidad\n    }\n}\n\nobject martillo {\n    method itemPuedeSerEntregado(pedido) {\n        return pedido.km() <= 50\n    }\n}\n\nobject arena {\n    method itemPuedeSerEntregado(pedido) {\n        return pedido.listaDeItems().occurrencesOf(arena) >= 2\n    }\n}\n\nobject soldadora {\n    method itemPuedeSerEntregado(pedido) {\n        return pedido.km() <= 50\n    }\n}\n\nobject armandoParedes {\n    const pedidosEntregados = []\n\n    method entregarPedido(pedido) {\n        pedidosEntregados.add(pedido)\n    }\n}"
     },
     {
       "number": "011",
-      "date": "2026-11-19",
-      "time": "19:06",
+      "date": "2026-11-24",
+      "time": "15:46",
       "observables": [
+        {
+          "label": "Modelado del estado y alcance de variables",
+          "icon": "📦"
+        },
         {
           "label": "Polimorfismo y contratos",
           "icon": "🔄"
-        },
-        {
-          "label": "Herencia y redefinición",
-          "icon": "🧬"
         }
       ],
       "student": {
-        "html": "<p>En Producto, agregá el método precio(distancia) que devuelva precioBase. En Material, sobrescribí precio(distancia) para que devuelva precioBase + valorPorKm * distancia. En HerramientaElectronica, sobrescribilo para que devuelva precioBase + 500</p>",
+        "html": "<p>en arena pone self en vez de arena, en Pedido km deberia tener su getter, el metodo puedeEntregarPedido() creo que deberia ser return listaDeItems.all(itemPuedeSerEntregado)</p>",
         "decisions": [
-          "Mensaje: <code>precio(distancia)</code> en <code>Producto</code>, con resultado <code>precioBase</code>.",
-          "Mensaje: redefinición en <code>Material</code>, con resultado <code>precioBase + valorPorKm * distancia</code>.",
-          "Mensaje: redefinición en <code>HerramientaElectronica</code> (subclase de <code>Herramienta</code>), con resultado <code>precioBase + 500</code>.",
-          "Pendiente sin cambios: las dos definiciones de <code>HerramientaElectronica</code>."
+          "Entidad: Pedido (método puedeEntregarPedido, atributo km) y arena (método itemPuedeSerEntregado).",
+          "Mensajes: occurrencesOf(self) en arena; km() como getter de Pedido; listaDeItems.all({ item =&gt; item.itemPuedeSerEntregado(self) }); itemPuedeSerEntregado(self).",
+          "Métodos y parámetros: puedeEntregarPedido() sin parámetros; itemPuedeSerEntregado(pedido) en arena con self como argumento interno.",
+          "Datos y relaciones: km declarado const property; listaDeItems sigue declarada con const, sin property.",
+          "Responsabilidades: Pedido consulta que todos sus items puedan ser entregados; arena se cuenta a sí mismo en la lista del pedido recibido."
         ]
       },
       "agent": {
-        "html": "<p>Listo: en <code>Producto</code> agregué <code>precio(distancia)</code>, que devuelve <code>precioBase</code>. En <code>Material</code> lo sobrescribí con <code>precioBase + valorPorKm * distancia</code>, y en <code>HerramientaElectronica</code> —la subclase de <code>Herramienta</code>— con <code>precioBase + 500</code>. La definición anterior de <code>HerramientaElectronica</code> sigue sin tocar.</p>"
+        "html": "<p>Listo: en <code>arena</code> el mensaje usa <code>self</code>; <code>km</code> quedó como <code>const property km = 0</code> (getter <code>km()</code>), y <code>puedeEntregarPedido()</code> ahora devuelve <code>listaDeItems.all({ item =&gt; item.itemPuedeSerEntregado(self) })</code>. Escribí <code>all</code> con bloque y pasé <code>self</code> porque el mensaje recibe un parámetro. Sigue pendiente decidir si <code>listaDeItems</code> también se expone como <code>property</code> para <code>pedido.listaDeItems()</code>.</p>"
       },
-      "code": "class Producto {\n  var stock\n  var precioBase\n\n  method tieneStock(cantidad) = stock >= cantidad\n\n  method descontarStock(cantidad) {\n    stock = stock - cantidad\n  }\n\n  method puedeEntregarse(cantidad, distancia) = self.tieneStock(cantidad)\n\n  method precio(distancia) = precioBase\n}\n\nclass Material inherits Producto {\n  var valorPorKm\n\n  override method puedeEntregarse(cantidad, distancia) = self.tieneStock(cantidad) and cantidad >= 2\n\n  override method precio(distancia) = precioBase + valorPorKm * distancia\n}\n\nclass Herramienta inherits Producto {\n  override method puedeEntregarse(cantidad, distancia) = self.tieneStock(cantidad) and distancia <= 50\n}\n\nclass HerramientaElectronica inherits Herramienta {\n  override method precio(distancia) = precioBase + 500\n}"
+      "code": "class Pedido {\n    method puedeEntregarPedido() {\n        return listaDeItems.all({ item => item.itemPuedeSerEntregado(self) })\n    }\n\n    const property km = 0\n    const listaDeItems = []\n}\n\nclass Stock {\n    const productos = []\n\n    method hayDe(cantidad, item) {\n        return productos.occurrencesOf(item) >= cantidad\n    }\n}\n\nobject martillo {\n    method itemPuedeSerEntregado(pedido) {\n        return pedido.km() <= 50\n    }\n}\n\nobject arena {\n    method itemPuedeSerEntregado(pedido) {\n        return pedido.listaDeItems().occurrencesOf(self) >= 2\n    }\n}\n\nobject soldadora {\n    method itemPuedeSerEntregado(pedido) {\n        return pedido.km() <= 50\n    }\n}\n\nobject armandoParedes {\n    const pedidosEntregados = []\n\n    method entregarPedido(pedido) {\n        pedidosEntregados.add(pedido)\n    }\n}"
     },
     {
       "number": "012",
-      "date": "2026-11-19",
-      "time": "19:08",
+      "date": "2026-11-24",
+      "time": "15:47",
       "observables": [
         {
-          "label": "Herencia y redefinición",
-          "icon": "🧬"
+          "label": "Modelado del estado y alcance de variables",
+          "icon": "📦"
         }
       ],
       "student": {
-        "html": "<p>elinina las case que no heredo de herramietnas<br>ose elimina heramientas helectronicas que no heredo deherrameitnas</p>",
+        "html": "<p>si hacelo property tambien</p>",
         "decisions": [
-          "El estudiante pidió eliminar la definición de <code>HerramientaElectronica</code> que no heredaba de <code>Herramienta</code> (con <code>tipoDeHerramienta</code>, <code>stock</code> y <code>precio</code>).",
-          "Se conservó la clase <code>HerramientaElectronica inherits Herramienta</code> con su <code>precio(distancia)</code> sobrescrito."
+          "Entidad: Pedido (atributo listaDeItems).",
+          "Mensajes: se habilita el getter listaDeItems() en Pedido.",
+          "Métodos y parámetros: ningún cambio en los métodos de este turno.",
+          "Datos y relaciones: listaDeItems pasa a estar declarada con const property.",
+          "Responsabilidades: ninguna nueva definida en este turno."
         ]
       },
       "agent": {
-        "html": "<p>Listo: eliminé la definición de <code>HerramientaElectronica</code> que no heredaba de <code>Herramienta</code> (la que tenía <code>tipoDeHerramienta</code>, <code>stock</code> y <code>precio</code>). Quedó únicamente la subclase de <code>Herramienta</code>, con su <code>precio(distancia)</code> sobrescrito. Las demás clases las dejé intactas.</p>"
-      }
+        "html": "<p>Listo: <code>listaDeItems</code> quedó como <code>const property listaDeItems = []</code>, así que <code>pedido.listaDeItems()</code> tiene getter disponible.</p>"
+      },
+      "code": "class Pedido {\n    method puedeEntregarPedido() {\n        return listaDeItems.all({ item => item.itemPuedeSerEntregado(self) })\n    }\n\n    const property km = 0\n    const property listaDeItems = []\n}\n\nclass Stock {\n    const productos = []\n\n    method hayDe(cantidad, item) {\n        return productos.occurrencesOf(item) >= cantidad\n    }\n}\n\nobject martillo {\n    method itemPuedeSerEntregado(pedido) {\n        return pedido.km() <= 50\n    }\n}\n\nobject arena {\n    method itemPuedeSerEntregado(pedido) {\n        return pedido.listaDeItems().occurrencesOf(self) >= 2\n    }\n}\n\nobject soldadora {\n    method itemPuedeSerEntregado(pedido) {\n        return pedido.km() <= 50\n    }\n}\n\nobject armandoParedes {\n    const pedidosEntregados = []\n\n    method entregarPedido(pedido) {\n        pedidosEntregados.add(pedido)\n    }\n}"
     },
     {
       "number": "013",
-      "date": "2026-11-19",
-      "time": "19:09",
+      "date": "2026-11-24",
+      "time": "15:50",
       "observables": [
         {
           "label": "Modelado del estado y alcance de variables",
           "icon": "📦"
+        },
+        {
+          "label": "Polimorfismo y contratos",
+          "icon": "🔄"
         }
       ],
       "student": {
-        "html": "<p>En solucion.wlk, eliminá las clases Materiales, Herramientas e Items porque quedaron duplicadas y ya estamos usando Producto</p>",
+        "html": "<p>modela una clase Item que tenga como atributo const property producto y const property cantidad y un metodo itemPuedeSerEntregado (pedido)<br>return producto.itemPuedeSerEntregado(pedido) and stock.hayDe(self.cantidad, self.producto)</p>",
         "decisions": [
-          "El estudiante pidió eliminar las clases <code>Materiales</code>, <code>Herramientas</code> e <code>Items</code> por duplicadas, en favor de <code>Producto</code>.",
-          "Se conservaron <code>armandoParedes</code>, <code>Pedido</code>, <code>Producto</code>, <code>Material</code>, <code>Herramienta</code> y <code>HerramientaElectronica</code>."
+          "Entidad: Item (clase).",
+          "Mensajes: producto.itemPuedeSerEntregado(pedido); stock.hayDe(self.cantidad, self.producto); getters producto() y cantidad() por property.",
+          "Métodos y parámetros: itemPuedeSerEntregado(pedido) en Item, con parámetro pedido.",
+          "Datos y relaciones: producto y cantidad declarados como const property; referencia a stock pendiente de definición.",
+          "Responsabilidades: Item delega la condición al producto y consulta el stock por cantidad y producto."
         ]
       },
       "agent": {
-        "html": "<p>Listo: eliminé <code>Materiales</code>, <code>Herramientas</code> e <code>Items</code> de <code>solucion.wlk</code>. Quedaron <code>armandoParedes</code>, <code>Pedido</code> y la jerarquía basada en <code>Producto</code> con <code>Material</code>, <code>Herramienta</code> y <code>HerramientaElectronica</code>.</p>"
-      }
+        "html": "<p>Listo: agregué la clase <code>Item</code> con <code>const property producto</code>, <code>const property cantidad</code> y <code>itemPuedeSerEntregado(pedido)</code> con la expresión que indicaste. Queda pendiente definir el objeto <code>stock</code> que recibe <code>hayDe</code>; por ahora solo existe la clase <code>Stock</code>.</p>"
+      },
+      "code": "class Pedido {\n    method puedeEntregarPedido() {\n        return listaDeItems.all({ item => item.itemPuedeSerEntregado(self) })\n    }\n\n    const property km = 0\n    const property listaDeItems = []\n}\n\nclass Item {\n    const property producto\n    const property cantidad\n\n    method itemPuedeSerEntregado(pedido) {\n        return producto.itemPuedeSerEntregado(pedido) and stock.hayDe(self.cantidad, self.producto)\n    }\n}\n\nclass Stock {\n    const productos = []\n\n    method hayDe(cantidad, item) {\n        return productos.occurrencesOf(item) >= cantidad\n    }\n}\n\nobject martillo {\n    method itemPuedeSerEntregado(pedido) {\n        return pedido.km() <= 50\n    }\n}\n\nobject arena {\n    method itemPuedeSerEntregado(pedido) {\n        return pedido.listaDeItems().occurrencesOf(self) >= 2\n    }\n}\n\nobject soldadora {\n    method itemPuedeSerEntregado(pedido) {\n        return pedido.km() <= 50\n    }\n}\n\nobject armandoParedes {\n    const pedidosEntregados = []\n\n    method entregarPedido(pedido) {\n        pedidosEntregados.add(pedido)\n    }\n}"
     },
     {
       "number": "014",
-      "date": "2026-11-19",
-      "time": "19:09",
+      "date": "2026-11-24",
+      "time": "15:52",
       "observables": [
         {
           "label": "Modelado del estado y alcance de variables",
           "icon": "📦"
-        },
-        {
-          "label": "Polimorfismo y contratos",
-          "icon": "🔄"
         }
       ],
       "student": {
-        "html": "<p>En solucion.wlk, creá la clase Item con los atributos var cantidad y var producto. Agregale tres métodos: puedeEntregarse(distancia) que delegue en producto.puedeEntregarse(cantidad, distancia), precio(distancia) que devuelva cantidad * producto.precio(distancia), y descontarStock() que llame a producto.descontarStock(cantidad)</p>",
+        "html": "<p>stock ahora es un object</p>",
         "decisions": [
-          "Entidad: clase <code>Item</code> (nombre indicado por el estudiante).",
-          "Datos y relaciones: <code>Item</code> recuerda <code>var cantidad</code> y <code>var producto</code>.",
-          "Mensajes: <code>puedeEntregarse(distancia)</code> delega en <code>producto.puedeEntregarse(cantidad, distancia)</code>; <code>precio(distancia)</code> devuelve <code>cantidad * producto.precio(distancia)</code>; <code>descontarStock()</code> llama a <code>producto.descontarStock(cantidad)</code>."
+          "Entidad: stock (objeto, antes clase Stock).",
+          "Mensajes: hayDe(cantidad, item) sigue disponible en stock.",
+          "Métodos y parámetros: sin cambios en la firma de hayDe(cantidad, item).",
+          "Datos y relaciones: productos sigue siendo una lista declarada con const dentro de stock.",
+          "Responsabilidades: sin cambios en este turno."
         ]
       },
       "agent": {
-        "html": "<p>Listo: agregué la clase <code>Item</code> con <code>var cantidad</code> y <code>var producto</code>, y los métodos <code>puedeEntregarse(distancia)</code> (delega en <code>producto.puedeEntregarse(cantidad, distancia)</code>), <code>precio(distancia)</code> (devuelve <code>cantidad * producto.precio(distancia)</code>) y <code>descontarStock()</code> (llama a <code>producto.descontarStock(cantidad)</code>).</p>"
+        "html": "<p>Listo: <code>Stock</code> pasó a ser el objeto <code>stock</code>, conservando <code>productos</code> y <code>hayDe(cantidad, item)</code>.</p>"
       },
-      "code": "class Item {\n  var cantidad\n  var producto\n\n  method puedeEntregarse(distancia) = producto.puedeEntregarse(cantidad, distancia)\n\n  method precio(distancia) = cantidad * producto.precio(distancia)\n\n  method descontarStock() {\n    producto.descontarStock(cantidad)\n  }\n}"
+      "code": "class Pedido {\n    method puedeEntregarPedido() {\n        return listaDeItems.all({ item => item.itemPuedeSerEntregado(self) })\n    }\n\n    const property km = 0\n    const property listaDeItems = []\n}\n\nclass Item {\n    const property producto\n    const property cantidad\n\n    method itemPuedeSerEntregado(pedido) {\n        return producto.itemPuedeSerEntregado(pedido) and stock.hayDe(self.cantidad, self.producto)\n    }\n}\n\nobject stock {\n    const productos = []\n\n    method hayDe(cantidad, item) {\n        return productos.occurrencesOf(item) >= cantidad\n    }\n}\n\nobject martillo {\n    method itemPuedeSerEntregado(pedido) {\n        return pedido.km() <= 50\n    }\n}\n\nobject arena {\n    method itemPuedeSerEntregado(pedido) {\n        return pedido.listaDeItems().occurrencesOf(self) >= 2\n    }\n}\n\nobject soldadora {\n    method itemPuedeSerEntregado(pedido) {\n        return pedido.km() <= 50\n    }\n}\n\nobject armandoParedes {\n    const pedidosEntregados = []\n\n    method entregarPedido(pedido) {\n        pedidosEntregados.add(pedido)\n    }\n}"
     },
     {
       "number": "015",
-      "date": "2026-11-19",
-      "time": "19:10",
-      "observables": [
-        {
-          "label": "Modelado del estado y alcance de variables",
-          "icon": "📦"
-        },
-        {
-          "label": "Polimorfismo y contratos",
-          "icon": "🔄"
-        }
-      ],
+      "date": "2026-11-24",
+      "time": "15:54",
+      "observables": [],
       "student": {
-        "html": "<p>En Pedido, inicializá items como una lista vacía [] y agregale tres métodos: puedeEntregarse() que verifique con all si todos los items pueden entregarse pasándoles distancia; precio() que sume con sum el precio de cada item pasándole distancia; y entregar() que lance un error con self.error(&quot;No se puede entregar el pedido&quot;) si no self.puedeEntregarse(), y si puede, le mande descontarStock() a cada item con forEach</p>",
+        "html": "<p>saca los self de el return de la clase item</p>",
         "decisions": [
-          "Datos: <code>Pedido</code> inicializa <code>items = []</code>.",
-          "Mensaje: <code>puedeEntregarse()</code> usa <code>all</code> pasando <code>distancia</code> a cada item.",
-          "Mensaje: <code>precio()</code> usa <code>sum</code> pasando <code>distancia</code> a cada item.",
-          "Mensaje: <code>entregar()</code> lanza <code>self.error(&quot;No se puede entregar el pedido&quot;)</code> si no <code>self.puedeEntregarse()</code> y hace <code>forEach</code> de <code>descontarStock()</code> en los items."
+          "Entidad: Item (método itemPuedeSerEntregado).",
+          "Mensajes: producto.itemPuedeSerEntregado(pedido); stock.hayDe(cantidad, producto), sin self.",
+          "Métodos y parámetros: sin cambios en la firma.",
+          "Datos y relaciones: se accede a cantidad y producto directamente dentro de Item.",
+          "Responsabilidades: sin cambios en este turno."
         ]
       },
       "agent": {
-        "html": "<p>Listo: en <code>Pedido</code> inicialicé <code>items = []</code> y agregué <code>puedeEntregarse()</code> con <code>all</code>, <code>precio()</code> con <code>sum</code> y <code>entregar()</code> con el <code>self.error(&quot;No se puede entregar el pedido&quot;)</code> y el <code>forEach</code> sobre los items.</p>"
+        "html": "<p>Listo: en <code>Item</code> el return quedó <code>return producto.itemPuedeSerEntregado(pedido) and stock.hayDe(cantidad, producto)</code>.</p>"
       },
-      "code": "class Pedido {\n  var distancia\n  var items = []\n\n  method puedeEntregarse() = items.all({ item => item.puedeEntregarse(distancia) })\n\n  method precio() = items.sum({ item => item.precio(distancia) })\n\n  method entregar() {\n    if (not self.puedeEntregarse()) {\n      self.error(\"No se puede entregar el pedido\")\n    }\n    items.forEach({ item => item.descontarStock() })\n  }\n}"
+      "code": "class Pedido {\n    method puedeEntregarPedido() {\n        return listaDeItems.all({ item => item.itemPuedeSerEntregado(self) })\n    }\n\n    const property km = 0\n    const property listaDeItems = []\n}\n\nclass Item {\n    const property producto\n    const property cantidad\n\n    method itemPuedeSerEntregado(pedido) {\n        return producto.itemPuedeSerEntregado(pedido) and stock.hayDe(cantidad, producto)\n    }\n}\n\nobject stock {\n    const productos = []\n\n    method hayDe(cantidad, item) {\n        return productos.occurrencesOf(item) >= cantidad\n    }\n}\n\nobject martillo {\n    method itemPuedeSerEntregado(pedido) {\n        return pedido.km() <= 50\n    }\n}\n\nobject arena {\n    method itemPuedeSerEntregado(pedido) {\n        return pedido.listaDeItems().occurrencesOf(self) >= 2\n    }\n}\n\nobject soldadora {\n    method itemPuedeSerEntregado(pedido) {\n        return pedido.km() <= 50\n    }\n}\n\nobject armandoParedes {\n    const pedidosEntregados = []\n\n    method entregarPedido(pedido) {\n        pedidosEntregados.add(pedido)\n    }\n}"
     },
     {
       "number": "016",
-      "date": "2026-11-19",
-      "time": "19:11",
+      "date": "2026-11-24",
+      "time": "15:56",
       "observables": [
         {
-          "label": "Modelado del estado y alcance de variables",
-          "icon": "📦"
+          "label": "Polimorfismo y contratos",
+          "icon": "🔄"
         }
       ],
       "student": {
-        "html": "<p>En armandoParedes, agregá el atributo const pedidosEntregados = [], un método pedidosEntregados() que devuelva esa lista, y un método registrarEntrega(pedido) que llame a pedido.entregar() y luego agregue el pedido a pedidosEntregados</p>",
+        "html": "<p>en los objetos martillo arena y soldadora cambia el nombre del metodo a puedeSerEntregado(pedido) y en la clase item corregi el nombre dentro del return para que no haya errores</p>",
         "decisions": [
-          "Entidad: objeto <code>armandoParedes</code> con <code>const pedidosEntregados = []</code>.",
-          "Mensaje: <code>pedidosEntregados()</code> devuelve la lista.",
-          "Mensaje: <code>registrarEntrega(pedido)</code> llama a <code>pedido.entregar()</code> y agrega el pedido a la lista con <code>add</code>."
+          "Entidad: martillo, arena y soldadora (objetos) e Item (clase).",
+          "Mensajes: puedeSerEntregado(pedido) en los tres objetos; producto.puedeSerEntregado(pedido) en Item; stock.hayDe(cantidad, producto) sin cambios.",
+          "Métodos y parámetros: se renombra el método en los tres objetos; Item conserva itemPuedeSerEntregado(pedido).",
+          "Datos y relaciones: sin cambios en este turno.",
+          "Responsabilidades: sin cambios en este turno."
         ]
       },
       "agent": {
-        "html": "<p>Listo: en <code>armandoParedes</code> agregué <code>const pedidosEntregados = []</code>, el método <code>pedidosEntregados()</code> que devuelve esa lista y <code>registrarEntrega(pedido)</code>, que llama a <code>pedido.entregar()</code> y después hace <code>pedidosEntregados.add(pedido)</code>.</p>"
+        "html": "<p>Listo: los objetos <code>martillo</code>, <code>arena</code> y <code>soldadora</code> ahora responden <code>puedeSerEntregado(pedido)</code>, y el return de <code>Item</code> llama a <code>producto.puedeSerEntregado(pedido)</code>.</p>"
       },
-      "code": "object armandoParedes{\n  const pedidosEntregados = []\n\n  method pedidosEntregados() = pedidosEntregados\n\n  method registrarEntrega(pedido) {\n    pedido.entregar()\n    pedidosEntregados.add(pedido)\n  }\n}"
+      "code": "class Pedido {\n    method puedeEntregarPedido() {\n        return listaDeItems.all({ item => item.itemPuedeSerEntregado(self) })\n    }\n\n    const property km = 0\n    const property listaDeItems = []\n}\n\nclass Item {\n    const property producto\n    const property cantidad\n\n    method itemPuedeSerEntregado(pedido) {\n        return producto.puedeSerEntregado(pedido) and stock.hayDe(cantidad, producto)\n    }\n}\n\nobject stock {\n    const productos = []\n\n    method hayDe(cantidad, item) {\n        return productos.occurrencesOf(item) >= cantidad\n    }\n}\n\nobject martillo {\n    method puedeSerEntregado(pedido) {\n        return pedido.km() <= 50\n    }\n}\n\nobject arena {\n    method puedeSerEntregado(pedido) {\n        return pedido.listaDeItems().occurrencesOf(self) >= 2\n    }\n}\n\nobject soldadora {\n    method puedeSerEntregado(pedido) {\n        return pedido.km() <= 50\n    }\n}\n\nobject armandoParedes {\n    const pedidosEntregados = []\n\n    method entregarPedido(pedido) {\n        pedidosEntregados.add(pedido)\n    }\n}"
     },
     {
       "number": "017",
-      "date": "2026-11-19",
-      "time": "19:13",
-      "duplicate": "registro 1",
-      "observables": [
-        {
-          "label": "Polimorfismo y contratos",
-          "icon": "🔄"
-        }
-      ],
-      "student": {
-        "html": "<p>En testSolucion.wtest, importá solucion.* y creá un test que arme: arena (Material con stock = 10, precioBase = 100, valorPorKm = 3), martillo (Herramienta con stock = 5, precioBase = 50) y soldadora (HerramientaElectronica con stock = 2, precioBase = 1000). Creá un Pedido a distancia = 35 con items para 2 de arena, 3 martillos y 1 soldadora. Verificá que pedido.puedeEntregarse() sea true y que pedido.precio() sea 2060.</p>",
-        "decisions": [
-          "Escenario del test: <code>arena</code> (Material con <code>stock = 10</code>, <code>precioBase = 100</code>, <code>valorPorKm = 3</code>), <code>martillo</code> (Herramienta con <code>stock = 5</code>, <code>precioBase = 50</code>) y <code>soldadora</code> (HerramientaElectronica con <code>stock = 2</code>, <code>precioBase = 1000</code>).",
-          "Pedido: <code>distancia = 35</code> con items de 2 de arena, 3 de martillo y 1 de soldadora.",
-          "Resultados esperados: <code>pedido.puedeEntregarse()</code> es <code>true</code> y <code>pedido.precio()</code> es <code>2060</code>."
-        ]
-      },
-      "agent": {
-        "html": "<p>Listo: en <code>testSolucion.wtest</code> agregué <code>import solucion.*</code> y un test que crea los tres productos y el <code>Pedido</code> a 35 km con los tres items, y verifica <code>pedido.puedeEntregarse()</code> con <code>assert.that</code> y <code>pedido.precio() == 2060</code> con <code>assert.equals</code>.</p>"
-      },
-      "code": "import solucion.*\n\ntest \"pedido.puedeEntregarse() y pedido.precio()\" {\n  const arena = new Material(stock = 10, precioBase = 100, valorPorKm = 3)\n  const martillo = new Herramienta(stock = 5, precioBase = 50)\n  const soldadora = new HerramientaElectronica(stock = 2, precioBase = 1000)\n\n  const pedido = new Pedido(distancia = 35, items = [\n    new Item(cantidad = 2, producto = arena),\n    new Item(cantidad = 3, producto = martillo),\n    new Item(cantidad = 1, producto = soldadora)\n  ])\n\n  assert.that(pedido.puedeEntregarse())\n  assert.equals(2060, pedido.precio())\n}"
-    },
-    {
-      "number": "017",
-      "date": "2026-11-19",
-      "time": "19:13",
-      "duplicate": "registro 1",
-      "observables": [
-        {
-          "label": "Polimorfismo y contratos",
-          "icon": "🔄"
-        }
-      ],
-      "student": {
-        "html": "<p>En testSolucion.wtest, importá solucion.* y creá un test que arme: arena (Material con stock = 10, precioBase = 100, valorPorKm = 3), martillo (Herramienta con stock = 5, precioBase = 50) y soldadora (HerramientaElectronica con stock = 2, precioBase = 1000). Creá un Pedido a distancia = 35 con items para 2 de arena, 3 martillos y 1 soldadora. Verificá que pedido.puedeEntregarse() sea true y que pedido.precio() sea 2060.</p>",
-        "decisions": [
-          "Escenario del test: <code>arena</code> (Material con <code>stock = 10</code>, <code>precioBase = 100</code>, <code>valorPorKm = 3</code>), <code>martillo</code> (Herramienta con <code>stock = 5</code>, <code>precioBase = 50</code>) y <code>soldadora</code> (HerramientaElectronica con <code>stock = 2</code>, <code>precioBase = 1000</code>).",
-          "Pedido: <code>distancia = 35</code> con items de 2 de arena, 3 de martillo y 1 de soldadora.",
-          "Resultados esperados: <code>pedido.puedeEntregarse()</code> es <code>true</code> y <code>pedido.precio()</code> es <code>2060</code>."
-        ]
-      },
-      "agent": {
-        "html": "<p>Listo: en <code>testSolucion.wtest</code> agregué <code>import solucion.*</code> y un test que crea los tres productos y el <code>Pedido</code> a 35 km con los tres items, y verifica <code>pedido.puedeEntregarse()</code> con <code>assert.that</code> y <code>pedido.precio() == 2060</code> con <code>assert.equals</code>.</p>"
-      },
-      "code": "import solucion.*\n\ntest \"pedido.puedeEntregarse() y pedido.precio()\" {\n  const arena = new Material(stock = 10, precioBase = 100, valorPorKm = 3)\n  const martillo = new Herramienta(stock = 5, precioBase = 50)\n  const soldadora = new HerramientaElectronica(stock = 2, precioBase = 1000)\n\n  const pedido = new Pedido(distancia = 35, items = [\n    new Item(cantidad = 2, producto = arena),\n    new Item(cantidad = 3, producto = martillo),\n    new Item(cantidad = 1, producto = soldadora)\n  ])\n\n  assert.that(pedido.puedeEntregarse())\n  assert.equals(2060, pedido.precio())\n}"
-    },
-    {
-      "number": "018",
-      "date": "2026-11-19",
-      "time": "19:15",
-      "observables": [
-        {
-          "label": "Polimorfismo y contratos",
-          "icon": "🔄"
-        },
-        {
-          "label": "Herencia y redefinición",
-          "icon": "🧬"
-        }
-      ],
-      "student": {
-        "html": "<p>Ejecuta los tests del proyecto y decime si pasan.<br>En testSolucion.wtest, creá un test con el mismo pedido pero a distancia = 70 (supera el límite de las herramientas) y verificá que puedeEntregarse() sea false y que armandoParedes.registrarEntrega(pedido) lance un error.</p>",
-        "decisions": [
-          "El estudiante pidió ejecutar los tests del proyecto y comunicar el resultado.",
-          "Escenario del nuevo test: el mismo pedido con <code>distancia = 70</code> (supera el límite de las herramientas).",
-          "Resultados esperados: <code>pedido.puedeEntregarse()</code> es <code>false</code> y <code>armandoParedes.registrarEntrega(pedido)</code> lanza un error."
-        ]
-      },
-      "agent": {
-        "html": "<p>Listo: en <code>testSolucion.wtest</code> agregué <code>import solucion.*</code> y un test que crea los tres productos y el <code>Pedido</code> a 35 km con los tres items, y verifica <code>pedido.puedeEntregarse()</code> con <code>assert.that</code> y <code>pedido.precio() == 2060</code> con <code>assert.equals</code>.</p><p>Ejecuté <code>wollok test</code>: antes del nuevo test pasaba 1 de 1, y después de agregarlo pasan 2 de 2 (0 errores). Hay 6 advertencias sobre variables que podrían ser <code>const</code> en <code>solucion.wlk</code>, en código ya existente.</p><p>Agregué el test del pedido a <code>distancia = 70</code> con los mismos productos e items, y verifiqué <code>assert.notThat(pedido.puedeEntregarse())</code> y <code>assert.throwsException({ armandoParedes.registrarEntrega(pedido) })</code>.</p>"
-      },
-      "code": "test \"pedido a distancia = 70\" {\n  const arena = new Material(stock = 10, precioBase = 100, valorPorKm = 3)\n  const martillo = new Herramienta(stock = 5, precioBase = 50)\n  const soldadora = new HerramientaElectronica(stock = 2, precioBase = 1000)\n\n  const pedido = new Pedido(distancia = 70, items = [\n    new Item(cantidad = 2, producto = arena),\n    new Item(cantidad = 3, producto = martillo),\n    new Item(cantidad = 1, producto = soldadora)\n  ])\n\n  assert.notThat(pedido.puedeEntregarse())\n  assert.throwsException({ armandoParedes.registrarEntrega(pedido) })\n}"
-    },
-    {
-      "number": "019",
-      "date": "2026-11-19",
-      "time": "19:17",
-      "observables": [
-        {
-          "label": "Modelado del estado y alcance de variables",
-          "icon": "📦"
-        }
-      ],
-      "student": {
-        "html": "<p>En testSolucion.wtest, creá un test que registre la entrega del pedido a 35 km en armandoParedes, y verifique que el pedido quede en armandoParedes.pedidosEntregados() y que el stock de la arena haya bajado a 8</p>",
-        "decisions": [
-          "Escenario: registro de la entrega del pedido a 35 km con los mismos productos e items.",
-          "Resultado esperado definido: el pedido queda en <code>armandoParedes.pedidosEntregados()</code>.",
-          "Pendiente: verificar que el stock de arena bajó a 8; <code>Producto</code> no expone un mensaje de consulta de stock."
-        ]
-      },
-      "agent": {
-        "html": "<p>Listo: agregué el test que registra la entrega del pedido a 35 km y verifica que quede en <code>armandoParedes.pedidosEntregados()</code>. Ejecuté <code>wollok test</code> y pasan los 3 tests.</p><p>Quedó pendiente la verificación del stock de la arena: <code>Producto</code> no expone un mensaje para consultarlo, y al probar <code>arena.stock()</code> Wollok responde <code>MessageNotUnderstoodException</code>. ¿Cómo querés verificar ese valor?</p>"
-      },
-      "code": "test \"registrar entrega del pedido a 35 km\" {\n  const arena = new Material(stock = 10, precioBase = 100, valorPorKm = 3)\n  const martillo = new Herramienta(stock = 5, precioBase = 50)\n  const soldadora = new HerramientaElectronica(stock = 2, precioBase = 1000)\n\n  const pedido = new Pedido(distancia = 35, items = [\n    new Item(cantidad = 2, producto = arena),\n    new Item(cantidad = 3, producto = martillo),\n    new Item(cantidad = 1, producto = soldadora)\n  ])\n\n  armandoParedes.registrarEntrega(pedido)\n\n  assert.that(armandoParedes.pedidosEntregados().contains(pedido))\n}"
-    },
-    {
-      "number": "020",
-      "date": "2026-11-19",
-      "time": "19:19",
+      "date": "2026-11-24",
+      "time": "15:56",
       "observables": [],
       "student": {
-        "html": "<p>Ejecuta los tests del proyecto y decime si pasan</p>",
+        "html": "<p>que decis funciona esto? vamos con los tests?</p>",
         "decisions": [
-          "Ninguna: el pedido fue ejecutar los tests y comunicar el resultado; no se escribió ni modificó código."
+          "Ninguna en este turno: se pidió una opinión sobre el código y se propuso avanzar con tests."
         ]
       },
       "agent": {
-        "html": "<p>Sí: ejecuté <code>wollok test</code> desde la raíz del proyecto y pasan los 3 tests (0 errores). Hay 6 advertencias <code>Variable should be const</code> en <code>solucion.wlk</code> (líneas 13, 14, 30, 44, 60 y 61), que no impiden que pasen. No modifiqué el código.</p>"
+        "html": "<p>Por los nombres, encaja: <code>Pedido</code> llama <code>itemPuedeSerEntregado(self)</code> a cada <code>Item</code>, <code>Item</code> llama <code>puedeSerEntregado(pedido)</code> al producto y <code>stock.hayDe(cantidad, producto)</code>; <code>km()</code> y <code>listaDeItems()</code> ya tienen getter. No lo validé con el intérprete. Para escribir tests todavía falta decidir cómo se cargan los productos del stock y los items del pedido, y qué <code>km</code> querés usar (hoy es 0 fijo). ¿Qué escenario concreto querés probar: productos en stock, items del pedido, km y resultado esperado?</p>"
       }
     },
     {
-      "number": "021",
-      "date": "2026-11-19",
-      "time": "19:21",
+      "number": "018",
+      "date": "2026-11-24",
+      "time": "15:58",
+      "observables": [],
+      "student": {
+        "html": "<p>Entregar a 35 km:<br>    - 2 metros cúbicos de arena<br>    - 3 martillos<br>    - 1 soldadora testea esos casos</p>",
+        "decisions": [
+          "Entidad: Pedido con km 35 e Items de arena, martillo y soldadora.",
+          "Datos y relaciones: 2 metros cúbicos de arena, 3 martillos y 1 soldadora; resultado esperado implícito: entregable.",
+          "Mensajes y carga de stock: pendiente de definir."
+        ]
+      },
+      "agent": {
+        "html": "<p>Antes de escribir los tests necesito un dato: <code>stock</code> es un objeto con <code>productos</code> privado y hoy no hay ningún mensaje para cargarlo. ¿Qué productos debe tener <code>stock</code> en este escenario y qué mensaje querés usar para cargarlos? Tomo <code>km = 35</code>, los ítems indicados y resultado esperado <code>true</code>. Aviso también que <code>arena</code> cuenta <code>self</code> dentro de <code>pedido.listaDeItems()</code>, que contiene <code>Item</code>, no <code>arena</code>; eso probablemente haga que el test de arena falle.</p>"
+      }
+    },
+    {
+      "number": "019",
+      "date": "2026-11-24",
+      "time": "16:02",
       "observables": [
         {
           "label": "Modelado del estado y alcance de variables",
@@ -501,16 +434,178 @@
         }
       ],
       "student": {
-        "html": "<p>En solucion.wlk, cambiá var por const en todos los atributos excepto en stock (porque stock sí cambia al descontarse)</p>",
+        "html": "<p>agregale un property a la lista producto en stock o hacela clase, como creas que sea mas elegante, los productos que debe haber tienen que ser los necesarios para que devuelva true el test, y arregla el objeto arena</p>",
         "decisions": [
-          "El estudiante indicó usar <code>const</code> en todos los atributos salvo <code>stock</code>.",
-          "Atributos convertidos: <code>distancia</code> e <code>items</code> (<code>Pedido</code>), <code>precioBase</code> (<code>Producto</code>), <code>valorPorKm</code> (<code>Material</code>), <code>cantidad</code> y <code>producto</code> (<code>Item</code>). <code>stock</code> permanece <code>var</code>."
+          "Ninguna en este turno: se delegó en el agente la elección de representación de stock y la corrección de arena, lo cual no está permitido.",
+          "Quedó definido que los productos del escenario son los necesarios para que el test devuelva true."
         ]
       },
       "agent": {
-        "html": "<p>Listo: pasé a <code>const</code> todos los atributos excepto <code>stock</code>, que sigue siendo <code>var</code> en <code>Producto</code>. Ejecuté <code>wollok test</code> y pasan los 3 tests, sin errores ni advertencias.</p>"
+        "html": "<p>No puedo elegir eso por vos: eso sería diseñar por mi cuenta. ¿Querés que <code>productos</code> sea <code>const property</code> dentro del objeto <code>stock</code> o que <code>stock</code> vuelva a ser una clase? Con esa definición avanzo; después vemos el arreglo de <code>arena</code>, que también necesita tu decisión.</p>"
+      }
+    },
+    {
+      "number": "020",
+      "date": "2026-11-24",
+      "time": "16:04",
+      "observables": [
+        {
+          "label": "Modelado del estado y alcance de variables",
+          "icon": "📦"
+        }
+      ],
+      "student": {
+        "html": "<p>ok, que vuelva a ser una clase, sigamos con el arreglo de arena</p>",
+        "decisions": [
+          "Entidad: Stock (clase, antes objeto stock).",
+          "Mensajes: hayDe(cantidad, item) sigue disponible en Stock.",
+          "Métodos y parámetros: sin cambios en la firma.",
+          "Datos y relaciones: productos sigue siendo una lista declarada con const.",
+          "Responsabilidades: sin cambios; queda pendiente el acceso desde Item y la corrección de arena."
+        ]
       },
-      "code": "  const distancia\n  const items = []\n  var stock\n  const precioBase\n  const valorPorKm\n  const cantidad\n  const producto"
+      "agent": {
+        "html": "<p>Listo: <code>stock</code> volvió a ser la clase <code>Stock</code>, conservando <code>productos</code> y <code>hayDe(cantidad, item)</code>. Queda pendiente definir cómo <code>Item</code> accede a una instancia de <code>Stock</code>, porque hoy llama a <code>stock.hayDe(...)</code>. Para el arreglo de <code>arena</code>: hoy <code>occurrencesOf(self)</code> compara <code>arena</code> contra <code>Item</code>, no contra productos. ¿Cómo querés que cuente sus 2 metros cúbicos en el pedido?</p>"
+      },
+      "code": "class Pedido {\n    method puedeEntregarPedido() {\n        return listaDeItems.all({ item => item.itemPuedeSerEntregado(self) })\n    }\n\n    const property km = 0\n    const property listaDeItems = []\n}\n\nclass Item {\n    const property producto\n    const property cantidad\n\n    method itemPuedeSerEntregado(pedido) {\n        return producto.puedeSerEntregado(pedido) and stock.hayDe(cantidad, producto)\n    }\n}\n\nclass Stock {\n    const productos = []\n\n    method hayDe(cantidad, item) {\n        return productos.occurrencesOf(item) >= cantidad\n    }\n}\n\nobject martillo {\n    method puedeSerEntregado(pedido) {\n        return pedido.km() <= 50\n    }\n}\n\nobject arena {\n    method puedeSerEntregado(pedido) {\n        return pedido.listaDeItems().occurrencesOf(self) >= 2\n    }\n}\n\nobject soldadora {\n    method puedeSerEntregado(pedido) {\n        return pedido.km() <= 50\n    }\n}\n\nobject armandoParedes {\n    const pedidosEntregados = []\n\n    method entregarPedido(pedido) {\n        pedidosEntregados.add(pedido)\n    }\n}"
+    },
+    {
+      "number": "021",
+      "date": "2026-11-24",
+      "time": "16:10",
+      "observables": [
+        {
+          "label": "Modelado del estado y alcance de variables",
+          "icon": "📦"
+        },
+        {
+          "label": "Polimorfismo y contratos",
+          "icon": "🔄"
+        }
+      ],
+      "student": {
+        "html": "<p>agrega esto en el metodo de arena<br>const itemsDeArena = pedido.listaDeItems().filter({item =&gt; item.producto() == self})<br>const metrosCubicos = itemsDeArena.sum({ item =&gt; item.cantidad() })<br>return metrosCubicos &gt;= 2</p><p>y el como item accede agrega como parametro en su metodo el stock, y en la clase pedido cambia el return a esto listaDeItems.all({ item =&gt; item.itemPuedeSerEntregado(self, stock) })</p>",
+        "decisions": [
+          "Entidad: arena (objeto), Item (clase) y Pedido (clase).",
+          "Mensajes: filter, sum, item.producto() e item.cantidad() en arena; itemPuedeSerEntregado(self, stock) desde Pedido; stock.hayDe(cantidad, producto) desde Item.",
+          "Métodos y parámetros: itemPuedeSerEntregado(pedido, stock) en Item; puedeEntregarPedido() sin cambios en su firma; puedeSerEntregado(pedido) en arena sin cambios.",
+          "Datos y relaciones: itemsDeArena y metrosCubicos como constantes locales en arena; stock pasado por parámetro desde Pedido hacia Item.",
+          "Responsabilidades: arena valida el total de metros cúbicos; Pedido entrega el stock a cada Item."
+        ]
+      },
+      "agent": {
+        "html": "<p>Listo: <code>arena</code> filtra los ítems de arena y suma sus cantidades; <code>Item.itemPuedeSerEntregado(pedido, stock)</code> recibe el stock y <code>Pedido</code> le pasa <code>self, stock</code>. Queda pendiente definir el <code>stock</code> al que apunta <code>Pedido</code>, porque hoy solo existe la clase <code>Stock</code>.</p>"
+      },
+      "code": "class Pedido {\n    method puedeEntregarPedido() {\n        return listaDeItems.all({ item => item.itemPuedeSerEntregado(self, stock) })\n    }\n\n    const property km = 0\n    const property listaDeItems = []\n}\n\nclass Item {\n    const property producto\n    const property cantidad\n\n    method itemPuedeSerEntregado(pedido, stock) {\n        return producto.puedeSerEntregado(pedido) and stock.hayDe(cantidad, producto)\n    }\n}\n\nclass Stock {\n    const productos = []\n\n    method hayDe(cantidad, item) {\n        return productos.occurrencesOf(item) >= cantidad\n    }\n}\n\nobject martillo {\n    method puedeSerEntregado(pedido) {\n        return pedido.km() <= 50\n    }\n}\n\nobject arena {\n    method puedeSerEntregado(pedido) {\n        const itemsDeArena = pedido.listaDeItems().filter({ item => item.producto() == self })\n        const metrosCubicos = itemsDeArena.sum({ item => item.cantidad() })\n        return metrosCubicos >= 2\n    }\n}\n\nobject soldadora {\n    method puedeSerEntregado(pedido) {\n        return pedido.km() <= 50\n    }\n}\n\nobject armandoParedes {\n    const pedidosEntregados = []\n\n    method entregarPedido(pedido) {\n        pedidosEntregados.add(pedido)\n    }\n}"
+    },
+    {
+      "number": "022",
+      "date": "2026-11-24",
+      "time": "16:13",
+      "observables": [
+        {
+          "label": "Modelado del estado y alcance de variables",
+          "icon": "📦"
+        }
+      ],
+      "student": {
+        "html": "<p>volve stock a un object y ponele property a su lista de productos</p>",
+        "decisions": [
+          "Entidad: stock (objeto) con el atributo productos.",
+          "Mensajes: productos() como getter; hayDe(cantidad, item) sigue disponible en stock.",
+          "Métodos y parámetros: sin cambios en las firmas.",
+          "Datos y relaciones: productos declarado con const property.",
+          "Responsabilidades: stock vuelve a ser el receptor de hayDe desde Item, pasado por Pedido."
+        ]
+      },
+      "agent": {
+        "html": "<p>Listo: <code>Stock</code> volvió a ser el objeto <code>stock</code> y <code>productos</code> es <code>const property productos = []</code> (getter <code>productos()</code>), así que <code>Pedido</code> ya puede pasar <code>stock</code> y desde los tests se puede cargar la lista con <code>stock.productos().add(...)</code>.</p>"
+      },
+      "code": "class Pedido {\n    method puedeEntregarPedido() {\n        return listaDeItems.all({ item => item.itemPuedeSerEntregado(self, stock) })\n    }\n\n    const property km = 0\n    const property listaDeItems = []\n}\n\nclass Item {\n    const property producto\n    const property cantidad\n\n    method itemPuedeSerEntregado(pedido, stock) {\n        return producto.puedeSerEntregado(pedido) and stock.hayDe(cantidad, producto)\n    }\n}\n\nobject stock {\n    const property productos = []\n\n    method hayDe(cantidad, item) {\n        return productos.occurrencesOf(item) >= cantidad\n    }\n}\n\nobject martillo {\n    method puedeSerEntregado(pedido) {\n        return pedido.km() <= 50\n    }\n}\n\nobject arena {\n    method puedeSerEntregado(pedido) {\n        const itemsDeArena = pedido.listaDeItems().filter({ item => item.producto() == self })\n        const metrosCubicos = itemsDeArena.sum({ item => item.cantidad() })\n        return metrosCubicos >= 2\n    }\n}\n\nobject soldadora {\n    method puedeSerEntregado(pedido) {\n        return pedido.km() <= 50\n    }\n}\n\nobject armandoParedes {\n    const pedidosEntregados = []\n\n    method entregarPedido(pedido) {\n        pedidosEntregados.add(pedido)\n    }\n}"
+    },
+    {
+      "number": "023",
+      "date": "2026-11-24",
+      "time": "16:25",
+      "observables": [],
+      "student": {
+        "html": "<p>perfecto, arma el test con el caso que te pase, instancia y arma todo respectivamente</p>",
+        "decisions": [
+          "Entidad: Pedido e Item instanciados; stock cargado con los productos del escenario.",
+          "Mensajes: stock.productos().add(...); new Pedido(...); new Item(...); pedido.puedeEntregarPedido().",
+          "Métodos y parámetros: sin cambios en solucion.wlk; el test no recibe parámetros.",
+          "Datos y relaciones: km 35; 2 metros cúbicos de arena, 3 martillos y 1 soldadora; resultado esperado true.",
+          "Responsabilidades: ninguna nueva en solucion.wlk."
+        ]
+      },
+      "agent": {
+        "html": "<p>Listo: armé el test <code>Entregar a 35 km</code>, cargué el stock con 2 arena, 3 martillos y 1 soldadora, y construí el pedido con esos ítems y <code>km = 35</code>. <code>wollok test</code> pasó: 1 test, 1 aprobado.</p>"
+      },
+      "code": "import solucion.*\n\ntest \"Entregar a 35 km\" {\n    stock.productos().add(arena)\n    stock.productos().add(arena)\n    stock.productos().add(martillo)\n    stock.productos().add(martillo)\n    stock.productos().add(martillo)\n    stock.productos().add(soldadora)\n\n    const pedido = new Pedido(\n        km = 35,\n        listaDeItems = [\n            new Item(producto = arena, cantidad = 2),\n            new Item(producto = martillo, cantidad = 3),\n            new Item(producto = soldadora, cantidad = 1)\n        ]\n    )\n\n    assert.that(pedido.puedeEntregarPedido())\n}"
+    },
+    {
+      "number": "024",
+      "date": "2026-11-24",
+      "time": "16:29",
+      "observables": [],
+      "student": {
+        "html": "<p>bien ahora arma un test igual pero en el que por ejemplo no haya 3 de martillo si no 2, esto deberia devolver error o exception al ejecutar armandoParedes.entregarPedido , agrega en el object de armandoParedes en el metodo entregarPedido, un if(pedido.puedeEntregarPedido){ pedidosEntregaod.add(pedido)}</p>",
+        "decisions": [
+          "Entidad: armandoParedes con la lista pedidosEntregados.",
+          "Mensajes: entregarPedido(pedido) con guarda <code>if</code>.",
+          "Métodos y parámetros: <code>if (pedido.puedeEntregarPedido())</code> y <code>pedidosEntregados.add(pedido)</code>.",
+          "Datos y relaciones: sin nuevos datos; se mantiene pedidosEntregados.",
+          "Responsabilidades: armandoParedes solo agrega el pedido si <code>puedeEntregarPedido()</code> es verdadero."
+        ]
+      },
+      "agent": {
+        "html": "<p>Listo: <code>armandoParedes.entregarPedido(pedido)</code> ahora hace <code>if (pedido.puedeEntregarPedido()) { pedidosEntregados.add(pedido) }</code>; corregí el <code>()</code> del mensaje y el nombre <code>pedidosEntregados</code>. <code>wollok test</code> sigue pasando (1 aprobado). Para el test con 2 martillos: con este <code>if</code>, <code>entregarPedido</code> no lanza excepción cuando no se puede entregar, solo no agrega el pedido. ¿Querés que el test espere una excepción o que verifique que no se agregue?</p>"
+      },
+      "code": "class Pedido {\n    method puedeEntregarPedido() {\n        return listaDeItems.all({ item => item.itemPuedeSerEntregado(self, stock) })\n    }\n\n    const property km = 0\n    const property listaDeItems = []\n}\n\nclass Item {\n    const property producto\n    const property cantidad\n\n    method itemPuedeSerEntregado(pedido, stock) {\n        return producto.puedeSerEntregado(pedido) and stock.hayDe(cantidad, producto)\n    }\n}\n\nobject stock {\n    const property productos = []\n\n    method hayDe(cantidad, item) {\n        return productos.occurrencesOf(item) >= cantidad\n    }\n}\n\nobject martillo {\n    method puedeSerEntregado(pedido) {\n        return pedido.km() <= 50\n    }\n}\n\nobject arena {\n    method puedeSerEntregado(pedido) {\n        const itemsDeArena = pedido.listaDeItems().filter({ item => item.producto() == self })\n        const metrosCubicos = itemsDeArena.sum({ item => item.cantidad() })\n        return metrosCubicos >= 2\n    }\n}\n\nobject soldadora {\n    method puedeSerEntregado(pedido) {\n        return pedido.km() <= 50\n    }\n}\n\nobject armandoParedes {\n    const pedidosEntregados = []\n\n    method entregarPedido(pedido) {\n        if (pedido.puedeEntregarPedido()) {\n            pedidosEntregados.add(pedido)\n        }\n    }\n}"
+    },
+    {
+      "number": "025",
+      "date": "2026-11-24",
+      "time": "16:30",
+      "observables": [
+        {
+          "label": "Modelado del estado y alcance de variables",
+          "icon": "📦"
+        }
+      ],
+      "student": {
+        "html": "<p>y tambien un test de que cuando sea exitoso el envio del pedido la lista de pedidosEntregados, se agregue el pedido</p>",
+        "decisions": [
+          "Entidad: armandoParedes y su lista pedidosEntregados.",
+          "Mensajes: se necesita un getter para observar pedidosEntregados desde el test.",
+          "Métodos y parámetros: sin cambios en este turno.",
+          "Datos y relaciones: pendiente de definir si pedidosEntregados se expone como property.",
+          "Responsabilidades: sin cambios en este turno."
+        ]
+      },
+      "agent": {
+        "html": "<p>Para el test positivo necesito poder observar la lista: hoy <code>pedidosEntregados</code> es privado y no tiene getter. ¿Querés que lo declare como <code>const property pedidosEntregados = []</code> para poder hacer <code>assert.that(armandoParedes.pedidosEntregados().includes(pedido))</code>?</p>"
+      }
+    },
+    {
+      "number": "026",
+      "date": "2026-11-24",
+      "time": "16:33",
+      "observables": [],
+      "student": {
+        "html": "<p>si me parecebien hace eso</p>",
+        "decisions": [
+          "Entidad: armandoParedes con pedidosEntregados observable.",
+          "Mensajes: pedidosEntregados() como getter; entregarPedido(pedido); puedeEntregarPedido(); occurrencesOf(pedido).",
+          "Métodos y parámetros: sin cambios en las firmas; <code>if (pedido.puedeEntregarPedido())</code> se mantiene.",
+          "Datos y relaciones: km 35; caso negativo con 2 martillos; caso positivo con 3 martillos; resultado esperado false/no agregado y true/agregado.",
+          "Responsabilidades: armandoParedes agrega solo pedidos entregables; los tests verifican ambos caminos."
+        ]
+      },
+      "agent": {
+        "html": "<p>Listo: <code>pedidosEntregados</code> ahora es <code>const property</code>, agregué el test con 2 martillos (verifica <code>not puedeEntregarPedido()</code> y que no se agrega) y el test de envío exitoso (verifica que se agrega). <code>wollok test</code> pasó: 3 tests, 3 aprobados.</p>"
+      },
+      "code": "class Pedido {\n    method puedeEntregarPedido() {\n        return listaDeItems.all({ item => item.itemPuedeSerEntregado(self, stock) })\n    }\n\n    const property km = 0\n    const property listaDeItems = []\n}\n\nclass Item {\n    const property producto\n    const property cantidad\n\n    method itemPuedeSerEntregado(pedido, stock) {\n        return producto.puedeSerEntregado(pedido) and stock.hayDe(cantidad, producto)\n    }\n}\n\nobject stock {\n    const property productos = []\n\n    method hayDe(cantidad, item) {\n        return productos.occurrencesOf(item) >= cantidad\n    }\n}\n\nobject martillo {\n    method puedeSerEntregado(pedido) {\n        return pedido.km() <= 50\n    }\n}\n\nobject arena {\n    method puedeSerEntregado(pedido) {\n        const itemsDeArena = pedido.listaDeItems().filter({ item => item.producto() == self })\n        const metrosCubicos = itemsDeArena.sum({ item => item.cantidad() })\n        return metrosCubicos >= 2\n    }\n}\n\nobject soldadora {\n    method puedeSerEntregado(pedido) {\n        return pedido.km() <= 50\n    }\n}\n\nobject armandoParedes {\n    const property pedidosEntregados = []\n\n    method entregarPedido(pedido) {\n        if (pedido.puedeEntregarPedido()) {\n            pedidosEntregados.add(pedido)\n        }\n    }\n}"
     }
   ]
 }

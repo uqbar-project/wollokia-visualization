@@ -1,0 +1,160 @@
+{
+  "student": "Estudiante 3",
+  "notice": "La hora corresponde al turno registrado; el archivo no incluye horarios separados para cada mensaje.",
+  "legend": [
+    "📦 Modelado del estado y alcance",
+    "🔄 Polimorfismo y contratos",
+    "🧬 Herencia y redefinición"
+  ],
+  "links": [
+    {
+      "label": "Enunciado",
+      "href": "visor.html?archivo=enunciado"
+    },
+    {
+      "label": "Solución",
+      "href": "visor.html?archivo=solucion"
+    }
+  ],
+  "footer": "Experimento de Wollok IA con estudiantes reales.",
+  "turns": [
+    {
+      "number": "001",
+      "date": "2026-11-19",
+      "time": "16:59",
+      "observables": [
+        {
+          "label": "Modelado del estado y alcance de variables",
+          "icon": "📦"
+        },
+        {
+          "label": "Herencia y redefinición",
+          "icon": "🧬"
+        }
+      ],
+      "student": {
+        "html": "<p>Crea una clase abstracta Material y otra abstracta que sea Herramienta, ambas tienen la propiedad \"stock\" que es un numero, un metodo que es un booleano y devuelve si puede ser entregado (las herramientas pueden ser entregadas si tienen suficiente stock, ej. si los martillos en stock son 5 no puedo entregar 7 martillos, y ademas las herramientas solo se pueden entregar si la distancia del pedido es de hasta 50 km, y materiales tiene la condicion adicional que solo se puede entregar si la cantidad es de 2 o mas), los pedidos tienen una lista de items que son las cantidades de los productos que se quieren, como por ej. [new Arena(), new Arena(), new Martillo(), new Martillo(), new Martillo(), new Soldadora()], entiende un mensaje de si puede ser entregado que consulta el stock de los productos y si pueden entregarse, si se cumple se puede registrar la entrega que lo deja en una lista de pedidos entregados ademas de restar el stock de los productos usados, y se puede saber el precio de un pedido</p>",
+        "decisions": [
+          "Entidad: clase <code>Material</code>.",
+          "Entidad: clase <code>Herramienta</code>.",
+          "Dato mencionado: ambas deben tener <code>stock</code> (declaración pendiente)."
+        ]
+      },
+      "agent": {
+        "html": "<p>Creé las clases vacías <code>Material</code> y <code>Herramienta</code> en <code>solucion.wlk</code>, como pediste.</p><p>(En Wollok no existe una palabra clave <code>abstract</code>; por eso quedaron definidas como clases comunes por ahora.)</p><p><strong>Quedó pendiente (no lo definiste todavía):</strong></p><ul><li>Cómo declarar <code>stock</code> en <code>Material</code> y <code>Herramienta</code> (si es una referencia que puede cambiar o no, y cómo se inicializa).</li><li>El nombre y los parámetros del método booleano que indica si puede ser entregado, y cómo recibe la cantidad y la distancia según corresponda.</li><li>Cómo querés modelar los pedidos y los ítems (cantidades de productos), incluyendo sus nombres y estructura.</li><li>Dónde guardar la lista de pedidos entregados y con qué nombre/mensajes.</li><li>Los nombres de los mensajes para consultar si se puede entregar, registrar la entrega y calcular el precio (en pedidos, ítems y/o productos, según lo definas).</li></ul><p>Para poder agregar <code>stock</code> en el próximo incremento: <strong>¿cómo querés declarar <code>stock</code> en <code>Material</code> y <code>Herramienta</code> (si puede cambiar y cuál es su valor inicial o forma de inicialización)?</strong></p>"
+      },
+      "code": "class Material {\n}\n\nclass Herramienta {\n}"
+    },
+    {
+      "number": "002",
+      "date": "2026-11-19",
+      "time": "17:03",
+      "observables": [
+        {
+          "label": "Modelado del estado y alcance de variables",
+          "icon": "📦"
+        },
+        {
+          "label": "Herencia y redefinición",
+          "icon": "🧬"
+        }
+      ],
+      "student": {
+        "html": "<p>stock es un numero, como es una clase abstracta puede ser un var property sin valor y que solo se de valor en sus subclases, por ejemplo que Martillo tenga un stock de 5</p>",
+        "decisions": [
+          "Dato: <code>stock</code> es un número.",
+          "Dato: <code>stock</code> se declara como <code>var property</code> sin valor inicial en <code>Material</code> y <code>Herramienta</code>, para que se le dé valor en sus subclases/instancias (ejemplo mencionado: <code>Martillo</code> con stock 5)."
+        ]
+      },
+      "agent": {
+        "html": "<p>Agregué <code>stock</code> como <code>var property stock</code> (sin valor inicial) en <code>Material</code> y <code>Herramienta</code>, para que se defina al crear instancias de sus subclases (como el ejemplo que mencionaste: un martillo con stock 5).</p><p><strong>Quedó pendiente (no lo definiste todavía):</strong></p><ul><li>El nombre y los parámetros del método booleano que indica si puede ser entregado, y cómo usa el stock, la cantidad y la distancia según corresponda a <code>Material</code> o <code>Herramienta</code>.</li><li>Cómo modelar los pedidos y los ítems (nombres y estructura), incluyendo el ejemplo que mencionaste con productos como <code>Arena</code>, <code>Martillo</code> y <code>Soldadora</code>.</li><li>Dónde guardar la lista de pedidos entregados y con qué nombre/mensajes.</li><li>Los mensajes para consultar si un pedido puede entregarse, registrar la entrega (restando stock) y calcular el precio.</li></ul><p>Para el próximo incremento: <strong>¿cómo querés que se llame el método booleano que indica si puede ser entregado, y qué parámetros necesita?</strong></p>"
+      },
+      "code": "class Material {\n  var property stock\n}\n\nclass Herramienta {\n  var property stock\n}"
+    },
+    {
+      "number": "003",
+      "date": "2026-11-19",
+      "time": "17:14",
+      "observables": [
+        {
+          "label": "Modelado del estado y alcance de variables",
+          "icon": "📦"
+        }
+      ],
+      "student": {
+        "html": "<p>Enfoquemonos primero en crear la clase Pedido, que entiende un mensaje puedeEntregarse() que consulta el stock de la lista de productos</p>",
+        "decisions": [
+          "Entidad: clase <code>Pedido</code>.",
+          "Mensaje: <code>puedeEntregarse()</code> en <code>Pedido</code> (sin parámetros indicados).",
+          "Responsabilidad indicada: <code>puedeEntregarse()</code> consulta el stock de la lista de productos (implementación pendiente)."
+        ]
+      },
+      "agent": {
+        "html": "<p>Agregué la clase <code>Pedido</code> con el mensaje <code>puedeEntregarse()</code> en <code>solucion.wlk</code>.</p><p><strong>Quedó pendiente (no lo definiste todavía):</strong></p><ul><li>Cómo representar y nombrar la lista de productos/ítems del pedido (por ejemplo, si es un atributo y cómo se inicializa).</li><li>Cómo debe <code>puedeEntregarse()</code> consultar el stock de esa lista y qué resultado booleano devolver.</li><li>Cómo se modelan los ítems (cantidades de productos) y cómo se relacionan con los productos para consultar el stock.</li></ul><p>Para poder escribir la consulta en el próximo incremento: <strong>¿cómo querés representar en <code>Pedido</code> la lista que debe consultar <code>puedeEntregarse()</code> (cómo se llama y qué contiene cada elemento)?</strong></p>"
+      },
+      "code": "class Pedido {\n  method puedeEntregarse() {\n  }\n}"
+    },
+    {
+      "number": "004",
+      "date": "2026-11-19",
+      "time": "17:23",
+      "observables": [
+        {
+          "label": "Modelado del estado y alcance de variables",
+          "icon": "📦"
+        },
+        {
+          "label": "Polimorfismo y contratos",
+          "icon": "🔄"
+        }
+      ],
+      "student": {
+        "html": "<p>Es un atributo que se inicializa como una lista vacia, hace un recorrido para verificar si por cada producto cumple su stock y puede entregarse ese producto, y los items indican la cantidadSolicitida, por ej. [new Arena(cantidad = 2), new Martillo(cantidad = 3), new Soldadora(cantidad = 1)]</p>",
+        "decisions": [
+          "Dato/relación: <code>Pedido</code> tiene un atributo que se inicializa como una lista vacía (nombre pendiente).",
+          "Responsabilidad: <code>puedeEntregarse()</code> recorre esa lista para verificar que cada elemento cumpla su stock y pueda entregarse (detalle pendiente).",
+          "Dato: los ítems indican la cantidad solicitada (ejemplo mencionado: <code>new Arena(cantidad = 2), new Martillo(cantidad = 3), new Soldadora(cantidad = 1)</code>)."
+        ]
+      },
+      "agent": {
+        "html": "<p>Tomé estas definiciones para <code>Pedido</code>:</p><ul><li>Tiene un atributo que se inicializa como una lista vacía (nombre todavía no definido).</li><li><code>puedeEntregarse()</code> debe recorrer esa lista para verificar que cada elemento cumpla su stock y pueda entregarse.</li><li>Los ítems indican la cantidad solicitada (en tu ejemplo aparece <code>cantidad = ...</code> al crear <code>Arena</code>, <code>Martillo</code> y <code>Soldadora</code>).</li></ul><p>No modifiqué <code>solucion.wlk</code> en este turno porque todavía faltan datos indispensables para escribir ese incremento sin inventar nombres ni comportamiento.</p><p><strong>Quedó pendiente:</strong></p><ul><li>El nombre del atributo/lista en <code>Pedido</code>.</li><li>Cómo debe devolver <code>puedeEntregarse()</code> el resultado del recorrido (booleano).</li><li>Qué mensaje debe enviarse a cada elemento para saber si puede entregarse y qué parámetros necesita (por ejemplo, cómo intervienen stock, cantidad solicitada y distancia).</li><li>Cómo y dónde se define la cantidad solicitada en los ítems/productos, y qué clases/estructura representan <code>Arena</code>, <code>Martillo</code> y <code>Soldadora</code>.</li></ul><p>Para poder agregar el atributo en <code>Pedido</code>: <strong>¿cómo querés que se llame la lista que se inicializa vacía?</strong></p>"
+      }
+    },
+    {
+      "number": "005",
+      "date": "2026-11-19",
+      "time": "17:26",
+      "observables": [],
+      "student": {
+        "html": "<p>items</p>",
+        "decisions": [
+          "Dato/relación: el atributo de <code>Pedido</code> se llama <code>items</code> y se inicializa como una lista vacía (mutabilidad/forma de declaración pendiente)."
+        ]
+      },
+      "agent": {
+        "html": "<p>Para agregar el atributo <code>items</code> inicializado como lista vacía en <code>Pedido</code>, necesito una decisión indispensable: <strong>¿<code>items</code> puede cambiar después de inicializarse o no?</strong></p><p><strong>Quedó pendiente:</strong></p><ul><li>Declaración completa de <code>items</code> en <code>Pedido</code> (según si puede cambiar o no).</li><li>Cómo <code>puedeEntregarse()</code> recorre <code>items</code> y qué resultado booleano devuelve.</li><li>Qué mensaje debe entender cada elemento para saber si puede entregarse y con qué parámetros (stock, cantidad solicitada, distancia).</li><li>Cómo y dónde se define la cantidad solicitada y la estructura de los ítems/productos (<code>Arena</code>, <code>Martillo</code>, <code>Soldadora</code>, etc.).</li></ul>"
+      }
+    },
+    {
+      "number": "006",
+      "date": "2026-11-19",
+      "time": "17:29",
+      "observables": [
+        {
+          "label": "Modelado del estado y alcance de variables",
+          "icon": "📦"
+        }
+      ],
+      "student": {
+        "html": "<p>No deberia poder cambiar porque se deberia elegir una sola vez la lista de items para un pedido, seria raro que cambie un pedido sobre la marcha</p>",
+        "decisions": [
+          "Dato/relación: <code>items</code> en <code>Pedido</code> no puede cambiar (se elige una sola vez) y se inicializa como una lista vacía (<code>const items = []</code>)."
+        ]
+      },
+      "agent": {
+        "html": "<p>Agregué en <code>Pedido</code> el atributo <code>const items = []</code> (no cambia su referencia y se inicializa como lista vacía), según lo que definiste.</p><p><strong>Quedó pendiente (no lo definiste todavía):</strong></p><ul><li>Cómo debe <code>puedeEntregarse()</code> recorrer <code>items</code> y qué resultado booleano devolver.</li><li>Qué mensaje debe entender cada elemento de <code>items</code> para saber si puede entregarse, y con qué parámetros (stock, cantidad solicitada, distancia).</li><li>Cómo y dónde se define la cantidad solicitada y la estructura/clases de los ítems o productos (por ejemplo <code>Arena</code>, <code>Martillo</code>, <code>Soldadora</code>).</li></ul><p>Para poder implementar el recorrido en el próximo incremento: <strong>qué mensaje querés que <code>puedeEntregarse()</code> le envíe a cada elemento de <code>items</code>, y con qué parámetros?</strong></p>"
+      },
+      "code": "class Pedido {\n  const items = []\n\n  method puedeEntregarse() {\n  }\n}"
+    }
+  ]
+}

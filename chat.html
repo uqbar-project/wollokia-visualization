@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conversación entre estudiante y agente, reconstruida desde un archivo de datos.">
+  <title>Conversación — Estudiante y agente</title>
+  <style>
+    :root { color-scheme: light; --ink: #17212b; --muted: #64727c; --green: #075e54; --mint: #d9fdd3; --white: #fff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #e8e3da; color: var(--ink); font: 15px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .app { max-width: 920px; min-height: 100vh; margin: auto; background-color: #efeae2; box-shadow: 0 0 36px #2632381a; }
+    header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 14px; padding: 14px 22px; background: #075e54; color: white; box-shadow: 0 2px 6px #0002; }
+    .back-link { display: grid; flex: 0 0 42px; width: 42px; height: 42px; place-items: center; border: 1px solid #ffffff55; border-radius: 50%; color: white; font-size: 25px; line-height: 1; text-decoration: none; }
+    .back-link:hover, .back-link:focus-visible { background: #ffffff18; }
+    .back-link:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+    .avatar { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 50%; background: #d9fdd3; color: #075e54; font-weight: 750; }
+    header h1 { margin: 0; font-size: 17px; font-weight: 650; }
+    header p { margin: 2px 0 0; color: #d6efeb; font-size: 12px; }
+    .header-title { min-width: 0; }
+    .header-links { display: flex; gap: 8px; margin-left: auto; }
+    #project-links { display: contents; }
+    .header-links a { padding: 6px 10px; border: 1px solid #ffffff55; border-radius: 8px; color: white; font-size: 12px; font-weight: 650; text-decoration: none; white-space: nowrap; }
+    .header-links a:hover, .header-links a:focus-visible { background: #ffffff18; }
+    .header-links a:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+    main { padding: 22px clamp(12px, 4vw, 36px) 48px; background-image: radial-gradient(#8d81751a .8px, transparent .8px); background-size: 18px 18px; }
+    .notice, .date-divider { width: fit-content; margin: 0 auto 20px; padding: 7px 13px; border-radius: 9px; background: #fff8c6; color: #5e5640; box-shadow: 0 1px 2px #0001; font-size: 12px; text-align: center; }
+    .date-divider { margin: 24px auto; background: #d9fdd3; color: #38564d; font-weight: 650; }
+    .turn { margin: 0 auto 22px; max-width: 780px; }
+    .turn-label { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 auto 10px; color: #667780; font-size: 11px; }
+    .turn-label > span:first-child { font-weight: 700; }
+    .turn-time { padding-left: 8px; border-left: 1px solid #aeb8b8; }
+    .duplicate { padding: 1px 6px; border-radius: 8px; background: #fff3cd; color: #745a13; }
+    .message { position: relative; width: fit-content; max-width: min(86%, 690px); margin: 8px 0; padding: 10px 13px 22px; border-radius: 12px; box-shadow: 0 1px 1px #0001; }
+    .student { margin-left: auto; background: var(--mint); border-top-right-radius: 4px; }
+    .agent { margin-right: auto; background: var(--white); border-top-left-radius: 4px; }
+    .speaker { margin-bottom: 4px; color: var(--green); font-size: 12px; font-weight: 700; }
+    .message-body p { margin: 0 0 8px; overflow-wrap: anywhere; }
+    .message-body p:last-child { margin-bottom: 0; }
+    .design-decisions { margin-top: 9px; padding-top: 7px; border-top: 1px solid #075e5433; color: #465d52; font-size: 12px; }
+    .design-decisions-title { margin-bottom: 3px; font-weight: 750; }
+    .design-decisions ul { margin: 0; padding-left: 18px; }
+    .design-decisions li { margin: 2px 0; overflow-wrap: anywhere; }
+    .design-decisions code { background: #ffffffa6; }
+    .message-observables { position: absolute; top: 7px; right: 9px; display: flex; gap: 4px; }
+    .observable-icon { display: grid; width: 23px; height: 23px; place-items: center; border-radius: 50%; background: #ffffffb8; font-size: 14px; line-height: 1; }
+    .observables-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; margin: -7px auto 20px; color: #53635f; font-size: 11px; }
+    .observables-legend span { white-space: nowrap; }
+    .message time, .code-heading time { position: absolute; right: 10px; bottom: 4px; color: #738087; font-size: 10px; }
+    .message code { padding: 1px 4px; border-radius: 4px; background: #edf1f2; font: .9em ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+    .code-message { width: min(94%, 730px); margin: 12px auto 16px; overflow: hidden; border: 1px solid #263648; border-radius: 10px; background: #15202b; color: #e6edf3; box-shadow: 0 2px 5px #0002; }
+    .code-heading { position: relative; display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 7px 12px; border-bottom: 1px solid #ffffff20; color: #c9d6e2; font-size: 12px; font-weight: 650; }
+    .code-icon { color: #7ee787; font: 700 12px ui-monospace, monospace; }
+    .code-heading time { bottom: auto; top: 11px; color: #9daab7; }
+    pre { max-height: 440px; margin: 0; padding: 14px; overflow: auto; tab-size: 2; white-space: pre; }
+    pre code { color: #e6edf3; font: 12.5px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    footer { padding: 14px 18px; border-top: 1px solid #d5d0c8; color: var(--muted); font-size: 11px; text-align: center; }
+    .load-error { margin: 24px auto; max-width: 720px; padding: 14px; border: 1px solid #b42318; border-radius: 8px; background: #fff1f0; color: #7a271a; overflow-wrap: anywhere; }
+    @media (max-width: 560px) { header { align-items: flex-start; flex-wrap: wrap; padding: 12px 14px; } .header-links { width: 100%; margin-left: 0; } main { padding: 16px 10px 30px; } .message { max-width: 94%; } .code-message { width: 100%; } pre { font-size: 11px; } }
+    @media print { header { position: static; } .app { box-shadow: none; } body, main { background: white; } .turn { break-inside: avoid; } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <a class="back-link" href="index.html" aria-label="Volver al listado de estudiantes" title="Volver al listado de estudiantes">←</a>
+      <div class="avatar" aria-hidden="true">IA</div>
+      <div class="header-title"><h1 id="page-title">Estudiante ↔ Agente</h1><p id="student-name"></p></div>
+      <nav class="header-links" aria-label="Navegación">
+        <span id="project-links"></span>
+      </nav>
+    </header>
+    <main id="conversation" aria-live="polite">
+      <p class="load-error" role="status">Cargando conversación…</p>
+    </main>
+    <footer id="page-footer"></footer>
+  </div>
+  <script>
+    const conversation = document.querySelector("#conversation");
+    const params = new URLSearchParams(window.location.search);
+    const dataFile = params.get("datos") || "estudiante-1/chat.json";
+
+    function requireData(condition, message) {
+      if (!condition) throw new Error(`El JSON no tiene un formato válido: ${message}`);
+    }
+
+    function appendTextElement(parent, tag, className, text) {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      element.textContent = text;
+      parent.append(element);
+      return element;
+    }
+
+    function appendHtml(parent, className, html) {
+      const element = document.createElement("div");
+      element.className = className;
+      element.innerHTML = html;
+      parent.append(element);
+      return element;
+    }
+
+    function renderMessage(turn, role) {
+      const data = turn[role];
+      const article = document.createElement("article");
+      article.className = `message ${role}`;
+
+      if (role === "student" && turn.observables.length) {
+        const icons = document.createElement("div");
+        icons.className = "message-observables";
+        const labels = turn.observables.map((item) => item.label).join(", ");
+        icons.setAttribute("aria-label", `Observables: ${labels}`);
+        for (const item of turn.observables) {
+          const icon = document.createElement("span");
+          icon.className = "observable-icon";
+          icon.setAttribute("role", "img");
+          icon.setAttribute("aria-label", item.label);
+          icon.title = item.label;
+          icon.textContent = item.icon;
+          icons.append(icon);
+        }
+        article.append(icons);
+      }
+
+      appendTextElement(article, "div", "speaker", role === "student" ? "Estudiante" : "Agente");
+      appendHtml(article, "message-body", data.html);
+
+      if (role === "student" && data.decisions.length) {
+        const decisions = document.createElement("div");
+        decisions.className = "design-decisions";
+        decisions.setAttribute("aria-label", "Decisiones de diseño tomadas por el estudiante en este turno");
+        appendTextElement(decisions, "div", "design-decisions-title", "Decisiones de diseño tomadas por el estudiante");
+        const list = document.createElement("ul");
+        for (const decision of data.decisions) {
+          const item = document.createElement("li");
+          item.innerHTML = decision;
+          list.append(item);
+        }
+        decisions.append(list);
+        article.append(decisions);
+      }
+
+      appendTextElement(article, "time", "", turn.time);
+      return article;
+    }
+
+    function renderTurn(turn) {
+      const section = document.createElement("section");
+      section.className = "turn";
+      section.setAttribute("aria-label", `Turno ${turn.number} del ${turn.date}`);
+
+      const label = document.createElement("div");
+      label.className = "turn-label";
+      appendTextElement(label, "span", "", `Turno ${turn.number}`);
+      if (turn.duplicate) appendTextElement(label, "span", "duplicate", turn.duplicate);
+      appendTextElement(label, "span", "turn-time", turn.time);
+      section.append(label, renderMessage(turn, "student"), renderMessage(turn, "agent"));
+
+      if (turn.code !== undefined) {
+        const codeMessage = document.createElement("article");
+        codeMessage.className = "code-message";
+        codeMessage.setAttribute("aria-label", `Código escrito en el turno ${turn.number}`);
+        const heading = document.createElement("div");
+        heading.className = "code-heading";
+        appendTextElement(heading, "span", "code-icon", "</>");
+        appendTextElement(heading, "span", "", "Código escrito");
+        appendTextElement(heading, "time", "", turn.time);
+        const pre = document.createElement("pre");
+        appendTextElement(pre, "code", "", turn.code);
+        codeMessage.append(heading, pre);
+        section.append(codeMessage);
+      }
+
+      return section;
+    }
+
+    function renderConversation(data) {
+      requireData(
+        typeof data.student === "string" &&
+        typeof data.notice === "string" &&
+        typeof data.footer === "string" &&
+        Array.isArray(data.turns),
+        "se requieren student, notice, footer y turns."
+      );
+      requireData(
+        Array.isArray(data.legend) &&
+        data.legend.every((item) => typeof item === "string") &&
+        Array.isArray(data.links) &&
+        data.links.every((link) => link && typeof link.label === "string" && typeof link.href === "string"),
+        "legend debe ser una lista de textos y links una lista de { label, href }."
+      );
+      requireData(data.turns.every((turn) => {
+        if (!turn || typeof turn !== "object") return false;
+        const date = new Date(`${turn.date}T00:00:00Z`);
+        return typeof turn.number === "string" &&
+          /^\d{4}-\d{2}-\d{2}$/.test(turn.date) &&
+          Number.isFinite(date.getTime()) &&
+          date.toISOString().slice(0, 10) === turn.date &&
+          typeof turn.time === "string" &&
+          (turn.duplicate === undefined || typeof turn.duplicate === "string") &&
+          Array.isArray(turn.observables) &&
+          turn.observables.every((item) => item && typeof item.label === "string" && typeof item.icon === "string") &&
+          turn.student && typeof turn.student.html === "string" &&
+          Array.isArray(turn.student.decisions) &&
+          turn.student.decisions.every((decision) => typeof decision === "string") &&
+          turn.agent && typeof turn.agent.html === "string" &&
+          (turn.code === undefined || typeof turn.code === "string");
+      }), "cada turno debe incluir fecha, hora, mensajes y observables válidos.");
+
+      document.title = `Conversación — ${data.student} y agente`;
+      document.querySelector("#page-title").textContent = `${data.student} ↔ Agente`;
+      document.querySelector("#student-name").textContent = data.student;
+      const links = document.querySelector("#project-links");
+      for (const link of data.links) {
+        const anchor = document.createElement("a");
+        anchor.textContent = link.label;
+        anchor.href = link.href;
+        links.append(anchor);
+      }
+
+      conversation.replaceChildren();
+      appendTextElement(conversation, "div", "notice", data.notice);
+      const legend = document.createElement("div");
+      legend.className = "observables-legend";
+      legend.setAttribute("aria-label", "Leyenda de observables");
+      for (const item of data.legend) appendTextElement(legend, "span", "", item);
+      conversation.append(legend);
+
+      let previousDate = null;
+      for (const turn of data.turns) {
+        if (turn.date !== previousDate) {
+          const date = new Date(`${turn.date}T00:00:00Z`);
+          appendTextElement(conversation, "div", "date-divider", new Intl.DateTimeFormat("es", {
+            day: "numeric", month: "long", year: "numeric", timeZone: "UTC"
+          }).format(date));
+          previousDate = turn.date;
+        }
+        conversation.append(renderTurn(turn));
+      }
+      document.querySelector("#page-footer").textContent = data.footer;
+    }
+
+    fetch(dataFile)
+      .then((response) => {
+        if (!response.ok) throw new Error(`No se pudo cargar ${dataFile} (HTTP ${response.status}).`);
+        return response.json();
+      })
+      .then(renderConversation)
+      .catch((error) => {
+        console.error(error);
+        conversation.replaceChildren();
+        appendTextElement(conversation, "p", "load-error", `No se pudo mostrar la conversación: ${error.message}`);
+      });
+  </script>
+</body>
+</html>

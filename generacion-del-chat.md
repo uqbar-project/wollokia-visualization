@@ -1,6 +1,6 @@
 # Estructura de los archivos JSON
 
-El visor (`index.html`) separa la presentación de los datos de cada estudiante. El archivo predeterminado es `estudiante-1/chat.json`; para mostrar otro, guardá un JSON con la misma estructura dentro de la carpeta de ese estudiante y abrí `index.html?datos=estudiante-2/chat.json`.
+La landing (`index.html`) lista los estudiantes disponibles. Al seleccionar uno, abre el visor genérico (`chat.html`) con los datos de su conversación. El visor usa `estudiante-1/chat.json` por defecto; para mostrar otro, guardá un JSON con la misma estructura dentro de la carpeta de ese estudiante y abrí `chat.html?datos=estudiante-2/chat.json`.
 
 Los archivos JSON deben estar publicados junto con el visor y servirse por HTTP (por ejemplo, con un servidor local). Abrir `index.html` directamente como archivo puede impedir que el navegador cargue el JSON.
 
@@ -26,11 +26,27 @@ Cada turno contiene:
 | `time` | texto | Hora asociada al turno, normalmente `HH:mm`. |
 | `duplicate` | texto (opcional) | Etiqueta para registros duplicados, por ejemplo `"registro 1"`. |
 | `observables` | lista de objetos | Indicadores del turno. Cada objeto tiene `label` (descripción accesible) e `icon` (emoji o símbolo). Puede ser una lista vacía. |
-| `student` | objeto | Mensaje del estudiante: `html` y lista `decisions`. |
+| `student` | objeto | Mensaje del estudiante: `html` y lista `decisions` con las decisiones de diseño tomadas en ese turno. |
 | `agent` | objeto | Respuesta del agente: `html`. |
 | `code` | texto (opcional) | Código escrito en ese turno; se omite si no hay bloque de código. |
 
-Los campos `student.html`, `agent.html` y cada elemento de `student.decisions` admiten fragmentos HTML para conservar párrafos, saltos de línea y formato en línea (por ejemplo, `<p>`, `<br>` y `<code>`). Usá solo HTML confiable: el visor inserta estos campos como HTML. El resto de los textos se presenta como texto plano.
+Los campos `student.html`, `agent.html` y cada elemento de `student.decisions` admiten fragmentos HTML para conservar párrafos, saltos de línea y formato en línea (por ejemplo, `<p>`, `<br>` y `<code>`). `student.decisions` debe contener solo decisiones de diseño; el código escrito va únicamente en `code`, no repetido en las decisiones. Usá solo HTML confiable: el visor inserta estos campos como HTML. El resto de los textos se presenta como texto plano.
+
+## Selección de mensajes destacados con íconos
+
+Usá `turn.observables` para destacar mensajes del estudiante que aporten evidencia relevante para los objetivos del experimento, en particular para la **comprensión observable durante la resolución** descrita en [objetivos-del-experimento.md](./objetivos-del-experimento.md). Evaluá el contenido del mensaje y las decisiones que expresa, no si el agente produjo código ni si la solución final quedó correcta.
+
+La evidencia puede aparecer cuando el estudiante propone una decisión pertinente, corrige o rechaza una propuesta, detecta un problema, o guía una modificación de acuerdo con el comportamiento esperado. Que el agente sugiera o implemente una solución, o que el estudiante simplemente la acepte, no demuestra por sí solo comprensión: no agregues un ícono por esos motivos. Si el turno no contiene evidencia clara de una categoría, dejá `observables` como lista vacía. No hace falta etiquetar todos los turnos ni destacar cada decisión.
+
+Usá las categorías e íconos de la leyenda del chat (como en `estudiante-2/chat.json`):
+
+| Ícono | Categoría | Cuándo aplicarlo |
+| --- | --- | --- |
+| 📦 | Modelado del estado y alcance de variables | El estudiante decide o corrige qué información conserva un objeto, cuál se pasa como parámetro o cuál es temporal; también al detectar estado innecesario, duplicado o compartido incorrectamente. |
+| 🔄 | Polimorfismo y contratos | El estudiante orienta el uso de objetos intercambiables mediante mensajes compatibles, considera parámetros, retornos o compromisos de comportamiento, o detecta y corrige una incompatibilidad del contrato. |
+| 🧬 | Herencia y redefinición | El estudiante decide o corrige qué comportamiento es común y cuál varía en una jerarquía, guía un algoritmo con pasos redefinibles, o distingue entre redefinir y extender con `super`. |
+
+Un mismo mensaje puede evidenciar más de una categoría; en ese caso, incluí un objeto por cada ícono aplicable. El `label` debe coincidir con la categoría de la leyenda y el `icon` con su símbolo. No infieras una categoría solo porque el turno mencione una clase, variable, subclase o método: el mensaje debe mostrar una decisión, evaluación o corrección del estudiante relacionada con ella. Los íconos no reemplazan `student.decisions`; destacan evidencia y no son una medida automática del nivel de comprensión.
 
 ## Ejemplo
 

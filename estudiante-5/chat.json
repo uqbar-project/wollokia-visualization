@@ -1,0 +1,400 @@
+{
+  "student": "Estudiante 5",
+  "notice": "La hora corresponde al turno registrado; el archivo no incluye horarios separados para cada mensaje.",
+  "legend": [
+    "📦 Modelado del estado y alcance",
+    "🔄 Polimorfismo y contratos",
+    "🧬 Herencia y redefinición"
+  ],
+  "links": [
+    {
+      "label": "Enunciado",
+      "href": "visor.html?archivo=enunciado"
+    },
+    {
+      "label": "Solución",
+      "href": "visor.html?archivo=solucion"
+    }
+  ],
+  "footer": "Experimento de Wollok IA con estudiantes reales.",
+  "turns": [
+    {
+      "number": "001",
+      "date": "2026-12-02",
+      "time": "19:30",
+      "observables": [
+        {
+          "label": "Modelado del estado y alcance de variables",
+          "icon": "📦"
+        }
+      ],
+      "student": {
+        "html": "<p>primero haz dentro de solucion.wlk una clase de pedido, que contega los siguientes atributos: distancia (const) itemsDePedido (variable, que sea por ahora una lista vacia). Luego una clase de Item</p>",
+        "decisions": [
+          "Entidad: Pedido (clase)",
+          "Datos y relaciones: distancia (const), itemsDePedido (var, lista vacía inicial)",
+          "Entidad: Item (clase, vacía por ahora)"
+        ]
+      },
+      "agent": {
+        "html": "<p>Escribí en <code>solucion.wlk</code> lo que definiste hasta ahora:</p><ul><li><code>class Pedido</code> con <code>const distancia</code> y <code>var itemsDePedido = []</code>.</li><li><code>class Item</code> vacía, porque pediste crearla pero no definiste todavía sus atributos ni métodos.</li></ul><p>¿Qué querés definir ahora para <code>Item</code> en el próximo incremento? (Por ejemplo, algún atributo o método; indicame el nombre y lo que ya tengas decidido.)</p>"
+      },
+      "code": "class Pedido {\n  const distancia\n  var itemsDePedido = []\n}\n\nclass Item {\n\n}"
+    },
+    {
+      "number": "002",
+      "date": "2026-12-02",
+      "time": "19:55",
+      "observables": [
+        {
+          "label": "Modelado del estado y alcance de variables",
+          "icon": "📦"
+        },
+        {
+          "label": "Polimorfismo y contratos",
+          "icon": "🔄"
+        }
+      ],
+      "student": {
+        "html": "<p>primero haz esto, a item agregale dos atrubutos constantes: cantidad y producto. el atributo variable stock agregalo dnetro de una clase nueva llamda producto. entonces el item le envia a producto la cantidad dentro de un mensaje: producto.hayStock(cantidad). en clase producto debe existir un metodo con ese mismo nombre, que cpn su atributo stock, evalua si la cantidad de productos soporta la cantidad solicitada</p>",
+        "decisions": [
+          "Entidad: Item (clase)",
+          "Datos y relaciones: cantidad (const), producto (const)",
+          "Mensajes/métodos: esValido() en Item, envía producto.hayStock(cantidad)",
+          "Entidad: Producto (clase)",
+          "Datos y relaciones: stock (var)",
+          "Mensajes/métodos: hayStock(cantidad) en Producto, evalúa si el stock soporta la cantidad solicitada"
+        ]
+      },
+      "agent": {
+        "html": "<p>Agregué en <code>solucion.wlk</code> lo que definiste:</p><ul><li>En <code>Item</code>: <code>const cantidad</code>, <code>const producto</code>, y <code>method esValido() = producto.hayStock(cantidad)</code>.</li><li>Nueva <code>class Producto</code> con <code>var stock</code> y <code>method hayStock(cantidad) = stock &gt;= cantidad</code>, para evaluar si el stock soporta la cantidad solicitada.</li></ul><p>¿Qué querés definir en el próximo incremento?</p>"
+      },
+      "code": "class Item {\n  const cantidad\n  const producto\n\n  method esValido() = producto.hayStock(cantidad)\n}\n\nclass Producto {\n  var stock\n\n  method hayStock(cantidad) = stock >= cantidad\n}"
+    },
+    {
+      "number": "003",
+      "date": "2026-12-02",
+      "time": "20:04",
+      "observables": [
+        {
+          "label": "Polimorfismo y contratos",
+          "icon": "🔄"
+        },
+        {
+          "label": "Herencia y redefinición",
+          "icon": "🧬"
+        }
+      ],
+      "student": {
+        "html": "<p>agregale al metodo esValido, otra condicion llamada validacionExtra, un mensaje que se le envia a producto tambien. De preducto salen dos subclases Material y Herramienta</p>",
+        "decisions": [
+          "Mensajes/métodos: esValido() en Item incluye otra condición con producto.validacionExtra()",
+          "Entidad: Material (clase, subclase de Producto)",
+          "Entidad: Herramienta (clase, subclase de Producto)",
+          "Relación: Material y Herramienta heredan de Producto"
+        ]
+      },
+      "agent": {
+        "html": "<p>Agregué en <code>solucion.wlk</code> lo que definiste:</p><ul><li>En <code>Item</code>, <code>esValido()</code> ahora también envía <code>producto.validacionExtra()</code>: <code>producto.hayStock(cantidad) &amp;&amp; producto.validacionExtra()</code>.</li><li>En <code>Producto</code>, creé las subclases <code>Material</code> y <code>Herramienta</code> (vacías por ahora).</li></ul><p>Para completar este incremento necesito una decisión: ¿cómo querés definir <code>validacionExtra()</code>? Indicame si va en <code>Producto</code>, en <code>Material</code>, en <code>Herramienta</code>, o en cuáles, y qué debe devolver/hacer en cada caso que ya tengas decidido.</p>"
+      },
+      "code": "method esValido() = producto.hayStock(cantidad) && producto.validacionExtra()\n\nclass Material inherits Producto {\n\n}\n\nclass Herramienta inherits Producto {\n\n}"
+    },
+    {
+      "number": "004",
+      "date": "2026-12-02",
+      "time": "20:17",
+      "observables": [
+        {
+          "label": "Modelado del estado y alcance de variables",
+          "icon": "📦"
+        },
+        {
+          "label": "Polimorfismo y contratos",
+          "icon": "🔄"
+        },
+        {
+          "label": "Herencia y redefinición",
+          "icon": "🧬"
+        }
+      ],
+      "student": {
+        "html": "<p>primero que el mensaje que le envia pedido al item, agregale de parametro el atributo distancia. validacionExtra dentro de producto es abstracto, para que cada subclase lo defina(aclaralo en un comentario dentro del metodo en la clase superior producto). En Esa validacion extra tiene como parametro la distancia que le llego de Pedido y la cantidad, que las envia. Dentro de herramienta agrega el metodo validacion extra, sobre escribelo y que se asegure que la distancia sea menor a 50km (puedes dejarlo como numero magico o almacenalo en un atributo {tu criterio.} sobreescribe el metodo tambien dentro de material y que se asegure que la cantidad sea igual o mayor a dos</p>",
+        "decisions": [
+          "Mensajes/métodos: Pedido envía item.esValido(distancia); Item envía producto.validacionExtra(distancia, cantidad)",
+          "Método: Producto.validacionExtra(distancia, cantidad) abstracto, cada subclase lo define (aclarado con comentario)",
+          "Método: Herramienta.validacionExtra(distancia, cantidad) override, asegura distancia &lt; 50km",
+          "Método: Material.validacionExtra(distancia, cantidad) override, asegura cantidad &gt;= 2",
+          "Criterio del agente (detalle no de diseño del dominio): usar 50 como número mágico en Herramienta"
+        ]
+      },
+      "agent": {
+        "html": "<p>Agregué en <code>solucion.wlk</code> lo que definiste:</p><ul><li><code>Pedido.puedeEntregarse()</code> ahora envía <code>item.esValido(distancia)</code>.</li><li><code>Item.esValido(distancia)</code> envía <code>producto.validacionExtra(distancia, cantidad)</code>.</li><li>En <code>Producto</code> dejé <code>validacionExtra(distancia, cantidad)</code> con un comentario indicando que es abstracto y que cada subclase lo define.</li><li>En <code>Herramienta</code> sobreescribí <code>validacionExtra(distancia, cantidad)</code> para que verifique <code>distancia &lt; 50</code> (dejé 50 como número mágico, criterio mío para el valor literal).</li><li>En <code>Material</code> sobreescribí <code>validacionExtra(distancia, cantidad)</code> para que verifique <code>cantidad &gt;= 2</code>.</li></ul><p>Nota: usé la forma de método con cuerpo/comentario en <code>Producto</code> para poder dejar el comentario; si querías otra forma concreta de “abstracto” en Wollok, decímelo y lo ajusto en el próximo incremento. ¿Qué querés definir ahora?</p>"
+      },
+      "code": "method puedeEntregarse() = itemsDePedido.all({ item => item.esValido(distancia) })\nmethod esValido(distancia) = producto.hayStock(cantidad) && producto.validacionExtra(distancia, cantidad)\n\nmethod validacionExtra(distancia, cantidad) {\n  // metodo abstracto: cada subclase lo define\n}\n\noverride method validacionExtra(distancia, cantidad) = cantidad >= 2\noverride method validacionExtra(distancia, cantidad) = distancia < 50"
+    },
+    {
+      "number": "005",
+      "date": "2026-12-02",
+      "time": "20:41",
+      "observables": [
+        {
+          "label": "Modelado del estado y alcance de variables",
+          "icon": "📦"
+        }
+      ],
+      "student": {
+        "html": "<p>crea un nuevo objeto llamado registrador, el cual contiene una lista vacia dentro de un atributo variable: pedidosEntregados. Que registrador tenga un metodo para validarEntrega(pedido) el cual le envia como mensaje al pedido si es valido (metodo que ya existe) si es valido hace un self.registrarPedido y le envia a pedido un mensaje armarPedido(). si no es valido, que contemple el error y avise que el pedido no es valido. registrarPedido es un metodo dentro de registrador que simplemente agrega a la lista que tenia el pedido nuevo. Luego armarPedido lo que hace es que le avisa a cada item que descuenteStock. cada item recibe este mensaje y le manda a producto la cantiada a descontar. Es asi que cada producto descuenta de su stock la cantidad recibida. Para los metodos con nombres no definidos, declaralos tu  y que sean claros y descriptivos, sin exagerar. Agrega otro metodo dentro de regsitrar que se llame consultarPedidosEntregados y que muestre la lista de pedidos entregaos que tiene como atributo</p>",
+        "decisions": [
+          "Entidad: registrador (objeto)",
+          "Datos y relaciones: pedidosEntregados (var, lista vacía inicial)",
+          "Métodos en registrador: validarEntrega(pedido), registrarPedido(pedido), consultarPedidosEntregados()",
+          "Comportamiento: validarEntrega verifica pedido.puedeEntregarse(); si válido registra y arma pedido; si no, error \"El pedido no es valido\"",
+          "Método: Pedido.armarPedido() indica a cada item descontar stock",
+          "Método: Item descuenta stock enviando cantidad a producto; Producto descuenta cantidad recibida de su stock",
+          "Nombres no definidos elegidos por el agente: descontarStock(cantidad) en Producto e Item.descontarStock()"
+        ]
+      },
+      "agent": {
+        "html": "<p>Agregué en <code>solucion.wlk</code> lo que definiste:</p><ul><li><code>object registrador</code> con <code>var pedidosEntregados = []</code>.</li><li><code>validarEntrega(pedido)</code>: si <code>pedido.puedeEntregarse()</code> hace <code>self.registrarPedido(pedido)</code> y <code>pedido.armarPedido()</code>; si no, usa <code>self.error(\"El pedido no es valido\")</code>.</li><li><code>registrarPedido(pedido)</code> agrega el pedido a <code>pedidosEntregados</code>.</li><li><code>consultarPedidosEntregados()</code> devuelve la lista.</li><li><code>Pedido.armarPedido()</code> envía <code>descontarStock()</code> a cada item.</li><li><code>Item.descontarStock()</code> envía <code>producto.descontarStock(cantidad)</code>.</li><li><code>Producto.descontarStock(cantidad)</code> descuenta la cantidad del <code>stock</code>.</li></ul><p>Como me autorizaste a elegir nombres no definidos, usé <code>descontarStock</code> en <code>Item</code> y <code>Producto</code> por ser claros y descriptivos. Si querés otros nombres, decímelos y los cambio en el próximo incremento.</p>"
+      },
+      "code": "object registrador {\n  var pedidosEntregados = []\n\n  method validarEntrega(pedido) {\n    if (pedido.puedeEntregarse()) {\n      self.registrarPedido(pedido)\n      pedido.armarPedido()\n    } else {\n      self.error(\"El pedido no es valido\")\n    }\n  }\n\n  method registrarPedido(pedido) {\n    pedidosEntregados.add(pedido)\n  }\n\n  method consultarPedidosEntregados() = pedidosEntregados\n}"
+    },
+    {
+      "number": "006",
+      "date": "2026-12-02",
+      "time": "21:02",
+      "observables": [
+        {
+          "label": "Polimorfismo y contratos",
+          "icon": "🔄"
+        },
+        {
+          "label": "Herencia y redefinición",
+          "icon": "🧬"
+        }
+      ],
+      "student": {
+        "html": "<p>mejor cambia armarPedido() por el nombre descontar items. Luego crea un metodo dentro de Pedido el cual sea precioTotal() este le envia a cada item calcularPrecio() y hace la suma total de todos los items. Alli cada item multiplica la cantidad por el precio de producto. producto recibe el mensaje de item y calcula: con su atributo definido constante su precioBase + un costo adicional. El costo adicional es un metodo abstracto dento de producto. este sera definido por cada subclase: herramientas no hace nada, materiales tiene su atributo valorKilometro y lo multiplica por los kilometros que le llegan por parametro. Agrega ademas una nueva sublase de producto que sea HerramientasElectronicas, que tienen su atributo de garantia y en costo adicional la multipliquen por 500. y cambiale el nombre de registrador a coordinador</p>",
+        "decisions": [
+          "Renombre: Pedido.armarPedido() -&gt; Pedido.descontarItems()",
+          "Método: Pedido.precioTotal() suma calcularPrecio() de cada item",
+          "Método: Item.calcularPrecio() multiplica cantidad por precio de producto",
+          "Método: Producto.calcularPrecio() = precioBase (const) + costoAdicional",
+          "Método: Producto.costoAdicional(distancia) abstracto, definido por subclases",
+          "Herramienta: costoAdicional no hace nada (implementado como 0)",
+          "Material: agrega const valorKilometro; costoAdicional = valorKilometro * distancia",
+          "Nueva subclase: HerramientaElectronica inherits Producto, const garantia; costoAdicional = garantia * 500",
+          "Renombre: objeto registrador -&gt; coordinador",
+          "Detalles necesarios para encajar lo pedido: pasar distancia en precioTotal/calcularPrecio; validacionExtra en HerramientaElectronica definido como distancia &lt; 50 (criterio del agente)"
+        ]
+      },
+      "agent": {
+        "html": "<p>Hice los cambios que pediste en <code>solucion.wlk</code>:</p><ul><li>Renombré <code>Pedido.armarPedido()</code> a <code>Pedido.descontarItems()</code> y actualicé <code>coordinador.validarEntrega(pedido)</code> para usarlo.</li><li>Agregué <code>Pedido.precioTotal()</code>, que suma <code>calcularPrecio(distancia)</code> de cada item.</li><li>Agregué <code>Item.calcularPrecio(distancia) = cantidad * producto.calcularPrecio(distancia)</code>.</li><li>En <code>Producto</code> agregué <code>const precioBase</code>, <code>calcularPrecio(distancia) = precioBase + self.costoAdicional(distancia)</code> y <code>costoAdicional(distancia)</code> como método abstracto (con comentario, igual que <code>validacionExtra</code>).</li><li><code>Herramienta</code>: <code>override method costoAdicional(distancia) = 0</code>.</li><li><code>Material</code>: agregué <code>const valorKilometro</code> y <code>override method costoAdicional(distancia) = valorKilometro * distancia</code>.</li><li>Agregué <code>class HerramientaElectronica inherits Producto</code> con <code>const garantia</code>, <code>validacionExtra</code> sobrescrito como <code>distancia &lt; 50</code> (mismo criterio que Herramienta, para que quede completo) y <code>override method costoAdicional(distancia) = garantia * 500</code>.</li><li>Renombré el objeto <code>registrador</code> a <code>coordinador</code>.</li></ul><p>Para que <code>Material</code> pueda recibir los kilómetros por parámetro como pediste, hice que <code>precioTotal/calcularPrecio</code> pasen <code>distancia</code> en la cadena de mensajes. También definí <code>validacionExtra</code> en <code>HerramientaElectronica</code> (lo puse igual que Herramienta) porque <code>Producto</code> lo requiere; si querías otra condición, decímelo. ¿Qué querés definir en el próximo incremento?</p>"
+      },
+      "code": "method descontarItems() { itemsDePedido.forEach({ item => item.descontarStock() }) }\nmethod precioTotal() = itemsDePedido.sum({ item => item.calcularPrecio(distancia) })\nmethod calcularPrecio(distancia) = cantidad * producto.calcularPrecio(distancia)\nmethod calcularPrecio(distancia) = precioBase + self.costoAdicional(distancia)\nmethod costoAdicional(distancia) { /* metodo abstracto */ }\noverride method costoAdicional(distancia) = 0 // Herramienta\noverride method costoAdicional(distancia) = valorKilometro * distancia // Material\nclass HerramientaElectronica inherits Producto { const garantia; override method costoAdicional(distancia) = garantia * 500 }\nobject coordinador { ... }"
+    },
+    {
+      "number": "007",
+      "date": "2026-12-02",
+      "time": "21:10",
+      "observables": [
+        {
+          "label": "Modelado del estado y alcance de variables",
+          "icon": "📦"
+        },
+        {
+          "label": "Herencia y redefinición",
+          "icon": "🧬"
+        }
+      ],
+      "student": {
+        "html": "<p>costo adicional sacale los corchetes asi no hay error, deja el comentario igual. Luego haz mejor que herramientasElectronicas sea subclase de erramientas el cual nada mas reescriba el costo adicional. items no varia no? haz que sea const</p>",
+        "decisions": [
+          "Método: Producto.costoAdicional(distancia) sin corchetes/cuerpo, manteniendo el comentario",
+          "Relación: HerramientaElectronica pasa a ser subclase de Herramienta y solo reescribe costoAdicional",
+          "Dato: Pedido.itemsDePedido pasa a ser const"
+        ]
+      },
+      "agent": {
+        "html": "<p>Hice los cambios que pediste en <code>solucion.wlk</code>:</p><ul><li><code>Producto.costoAdicional(distancia)</code> quedó sin llaves/cuerpo, con el comentario en la misma línea: <code>method costoAdicional(distancia) // metodo abstracto: cada subclase lo define</code>.</li><li><code>HerramientaElectronica</code> ahora hereda de <code>Herramienta</code> y solo sobreescribe <code>costoAdicional(distancia) = garantia * 500</code>.</li><li>Cambié <code>itemsDePedido</code> en <code>Pedido</code> a <code>const itemsDePedido = []</code>.</li></ul><p>Sobre tu pregunta \"items no varia no?\": con el diseño actual, la referencia a la lista no se reasigna; si solo agregás/quitás elementos dentro de la lista, <code>const</code> está bien en Wollok (lo que no cambia es la referencia). Lo dejé como <code>const</code> como pediste. ¿Qué querés definir en el próximo incremento?</p>"
+      },
+      "code": "const itemsDePedido = []\nmethod costoAdicional(distancia) // metodo abstracto: cada subclase lo define\nclass HerramientaElectronica inherits Herramienta {\n  const garantia\n  override method costoAdicional(distancia) = garantia * 500\n}"
+    },
+    {
+      "number": "008",
+      "date": "2026-12-02",
+      "time": "21:12",
+      "observables": [],
+      "student": {
+        "html": "<p>otra consulta, es 500 * garantia o garantia es la razon por la que se suman 500</p>",
+        "decisions": [
+          "Ninguna."
+        ]
+      },
+      "agent": {
+        "html": "<p>No puedo decidir eso por vos. ¿Cómo querés que se calcule el <code>costoAdicional(distancia)</code> en <code>HerramientaElectronica</code>: que sea <code>garantia * 500</code>, o que la garantía sea la razón para sumar un valor fijo de 500 (u otra regla)? Indicame la fórmula o el comportamiento que querés y lo ajusto en el próximo incremento.</p>"
+      }
+    },
+    {
+      "number": "009",
+      "date": "2026-12-02",
+      "time": "21:14",
+      "observables": [
+        {
+          "label": "Herencia y redefinición",
+          "icon": "🧬"
+        }
+      ],
+      "student": {
+        "html": "<p>sisi que se conserve el \"&lt;=\" ahora mejor haz que la garantia sea la razon por la que se suman 500 (no 500 * garantia) asi que saca el atributo y simplemente haz un super sumando</p>",
+        "decisions": [
+          "Conservar distancia &lt;= 50 en Herramienta.validacionExtra",
+          "HerramientaElectronica: la garantía es la razón por la que se suman 500 (no 500 * garantia)",
+          "Quitar el atributo garantia de HerramientaElectronica",
+          "costoAdicional en HerramientaElectronica usa super sumando 500"
+        ]
+      },
+      "agent": {
+        "html": "<p>Hice el cambio que pediste en <code>solucion.wlk</code>:</p><ul><li>Conservé el <code>distancia &lt;= 50</code> en <code>Herramienta.validacionExtra</code>.</li><li>En <code>HerramientaElectronica</code> saqué el atributo <code>garantia</code> y cambié <code>costoAdicional</code> a <code>override method costoAdicional(distancia) = super(distancia) + 500</code>, tomando la garantía como la razón para sumar 500.</li></ul><p>¿Qué querés definir en el próximo incremento?</p>"
+      },
+      "code": "class HerramientaElectronica inherits Herramienta {\n  override method costoAdicional(distancia) = super(distancia) + 500\n}"
+    },
+    {
+      "number": "010",
+      "date": "2026-12-02",
+      "time": "21:26",
+      "observables": [],
+      "student": {
+        "html": "<p>a epico entonces. en test solucion crea por ahora dos test para controlar la validez de un pedido. crea las instancias necesarias para evaluar el pedido. asiganles valores al azar, pero que cumplan con una condicion: que un test marque que es valido (los items tienen stock y cumplen las condiciones extra) y otro que pruebe si con estock insuficiente no se descuenta ni nada (al menos un item no tiene stock)</p>",
+        "decisions": [
+          "Ninguna."
+        ]
+      },
+      "agent": {
+        "html": "<p>No puedo escribir esos tests por vos tal como están pedidos, porque elegir las instancias, sus nombres y los valores “al azar” sería tomar decisiones de diseño/datos que te corresponden. Tampoco puedo armar el escenario completo sin que lo definas.</p><p>Sí puedo ayudarte si me definís cada test. Para avanzar, decime solo el primer test: nombre del test, qué objetos/clases instanciás (con nombres y valores concretos), qué pedido armás y cuál es el resultado esperado (por ejemplo, qué debe devolver <code>puedeEntregarse()</code> o qué stock debe quedar). Con eso lo escribo fielmente.</p>"
+      }
+    },
+    {
+      "number": "011",
+      "date": "2026-12-02",
+      "time": "21:34",
+      "observables": [],
+      "student": {
+        "html": "<p>el stock de arena es 8, de martillo es 5 y de soldadora es 4. los items dentro de pedito tienen esos productos y piden 3 de arena, 2 martillos y 4 soldadoras. verifica ambas cosas que es valido y que se registro</p>",
+        "decisions": [
+          "Instancias/productos: arena Material (stock 8, valorKilometro 3, precioBase 100), martillo Herramienta (stock 5, precioBase 50), soldadora HerramientaElectronica (stock 4)",
+          "Pedido: distancia 25, items con productos anteriores y cantidades 3 arena, 2 martillos, 4 soldadoras",
+          "Comportamiento del test: enviar a coordinador el pedido y validar con validarEntrega; verificar que es válido y que se registró",
+          "Detalles elegidos por el agente por faltar definición: nombre del test \"pedido valido se registra\", precioBase de soldadora = 200"
+        ]
+      },
+      "agent": {
+        "html": "<p>Escribí el primer test en <code>testSolucion.wtest</code> con los datos que definiste: <code>arena</code> (Material, stock 8, precioBase 100, valorKilometro 3), <code>martillo</code> (Herramienta, stock 5, precioBase 50), <code>soldadora</code> (HerramientaElectronica, stock 4), pedido a distancia 25 con ítems de 3 arena, 2 martillos y 4 soldadoras. El test envía <code>coordinador.validarEntrega(pedido)</code> y verifica que <code>pedido.puedeEntregarse()</code> sea verdadero y que <code>coordinador.consultarPedidosEntregados()</code> contenga el pedido.</p><p>Tomé dos detalles que no habías especificado: el nombre del test (<code>\"pedido valido se registra\"</code>) y el <code>precioBase</code> de <code>soldadora</code> (lo puse en 200) porque <code>Producto</code> requiere <code>precioBase</code>. Si querés otros valores/nombre, decímelos y lo ajusto. ¿Querés definir ahora el segundo test (el de stock insuficiente)?</p>"
+      },
+      "code": "import \"solucion.wlk\"\n\ntest \"pedido valido se registra\" {\n  const arena = new Material(stock = 8, precioBase = 100, valorKilometro = 3)\n  const martillo = new Herramienta(stock = 5, precioBase = 50)\n  const soldadora = new HerramientaElectronica(stock = 4, precioBase = 200)\n\n  const itemArena = new Item(cantidad = 3, producto = arena)\n  const itemMartillo = new Item(cantidad = 2, producto = martillo)\n  const itemSoldadora = new Item(cantidad = 4, producto = soldadora)\n\n  const pedido = new Pedido(distancia = 25, itemsDePedido = [itemArena, itemMartillo, itemSoldadora])\n\n  coordinador.validarEntrega(pedido)\n\n  assert.that(pedido.puedeEntregarse())\n  assert.that(coordinador.consultarPedidosEntregados().contains(pedido))\n}"
+    },
+    {
+      "number": "012",
+      "date": "2026-12-02",
+      "time": "21:42",
+      "observables": [],
+      "student": {
+        "html": "<p>si, cambia el import. ahora el segundo test crea mismas instancias (identicas) pero cambia esto: que pida 7 soldadoras. entonces el test se deberia asegurar que sea invalido el pedido y salte error. que aclare que el pedido no es valido por stock en el nombre del test. crea otro test, mismas instancias originales pero que pida solo 1 de arena (item del pedido) para que se purebe la condicion extra de material. entonces este valida que el pedido no puede hacerse. que el nombre del test aclare que no puede realizarse por condicion extra. crea un ultimo test con las misma instancias originales, pero que la distancia del pedido sea 100, asi se controla la condicion extra de herramientas. que el nombre del test aclare que es por esto</p>",
+        "decisions": [
+          "Cambiar import a <code>import solucion.*</code>",
+          "Test 2: mismas instancias originales, 7 soldadoras; inválido por stock insuficiente y debe saltar error; nombre aclara stock",
+          "Test 3: mismas instancias originales, 1 de arena; valida condición extra de material; nombre aclara condición extra de material",
+          "Test 4: mismas instancias originales, distancia 100; valida condición extra de herramientas; nombre aclara condición extra de herramientas",
+          "Detalle del agente: usar assert.throwsException para “salte error” y mantener assert.notThat(pedido.puedeEntregarse()) donde aplica"
+        ]
+      },
+      "agent": {
+        "html": "<p>Cambié el import a <code>import solucion.*</code> y agregué los 3 tests que pediste en <code>testSolucion.wtest</code>, usando las mismas instancias base que definiste.</p><ul><li><code>\"pedido no valido por stock insuficiente\"</code>: pide 7 soldadoras; verifica <code>assert.throwsException({ coordinador.validarEntrega(pedido) })</code> y también <code>assert.notThat(pedido.puedeEntregarse())</code>.</li><li><code>\"pedido no puede realizarse por condicion extra de material\"</code>: pide 1 de arena; verifica <code>assert.notThat(pedido.puedeEntregarse())</code>.</li><li><code>\"pedido no puede realizarse por condicion extra de herramientas\"</code>: distancia 100; verifica <code>assert.notThat(pedido.puedeEntregarse())</code>.</li></ul><p>En el test de stock agregué la verificación de que salta error, como pediste, y también que el pedido no es válido. ¿Querés que ejecute los tests o definimos otro incremento?</p>"
+      },
+      "code": "import solucion.*\n\ntest \"pedido no valido por stock insuficiente\" {\n  ...\n  assert.throwsException({ coordinador.validarEntrega(pedido) })\n  assert.notThat(pedido.puedeEntregarse())\n}\n\ntest \"pedido no puede realizarse por condicion extra de material\" { ... }\ntest \"pedido no puede realizarse por condicion extra de herramientas\" { ... }"
+    },
+    {
+      "number": "013",
+      "date": "2026-12-02",
+      "time": "21:46",
+      "observables": [],
+      "student": {
+        "html": "<p>aaa por el orden de los test? si es asi, cambia el pedido valido para el final del codigo y vuelve a ejecutar</p>",
+        "decisions": [
+          "Reordenar tests: mover el test de pedido válido al final del archivo"
+        ]
+      },
+      "agent": {
+        "html": "<p>Moví el test <code>\"pedido valido se registra\"</code> al final de <code>testSolucion.wtest</code>, como pediste, y volví a ejecutar <code>wollok test --skipValidations -p ./</code>.</p><p>Resultado: <strong>3 pasaron, 1 falló</strong> (el mismo test sigue fallando, ahora en la línea 59).</p><ul><li>✓ <code>\"pedido no valido por stock insuficiente\"</code></li><li>✓ <code>\"pedido no puede realizarse por condicion extra de material\"</code></li><li>✓ <code>\"pedido no puede realizarse por condicion extra de herramientas\"</code></li><li>✗ <code>\"pedido valido se registra\"</code> — <code>wollok.lib.AssertionException: Value was not true</code> en <code>testSolucion.wtest:59</code> (<code>assert.that(pedido.puedeEntregarse())</code>)</li></ul><p>No era por el orden de los tests. La causa probable es la que te marqué antes: después de <code>validarEntrega</code>, se descuenta stock; al volver a consultar <code>puedeEntregarse()</code>, el stock ya no alcanza para las cantidades del ítem. La corrección la tenés que definir vos: ¿querés cambiar esa aserción, verificar otra cosa, o cambiar el comportamiento del modelo?</p>"
+      },
+      "code": "// Se movió \"pedido valido se registra\" al final de testSolucion.wtest"
+    },
+    {
+      "number": "014",
+      "date": "2026-12-02",
+      "time": "21:47",
+      "observables": [],
+      "student": {
+        "html": "<p>sisi ahi entendi, mejor saca ese assert de puedeEntregarse y dejalo solo con el registro, ya que si se registra es por que es valido</p>",
+        "decisions": [
+          "En el test \"pedido valido se registra\", quitar la aserción de puedeEntregarse() y dejar solo la verificación del registro"
+        ]
+      },
+      "agent": {
+        "html": "<p>Saqué el <code>assert.that(pedido.puedeEntregarse())</code> del test <code>\"pedido valido se registra\"</code> y dejé solo la verificación de que el pedido se registró en el coordinador. Volví a ejecutar <code>wollok test --skipValidations -p ./</code>.</p><p>Resultado: <strong>4 passed, 0 failed</strong>.</p><ul><li>✓ <code>\"pedido no valido por stock insuficiente\"</code></li><li>✓ <code>\"pedido no puede realizarse por condicion extra de material\"</code></li><li>✓ <code>\"pedido no puede realizarse por condicion extra de herramientas\"</code></li><li>✓ <code>\"pedido valido se registra\"</code></li></ul>"
+      },
+      "code": "coordinador.validarEntrega(pedido)\n\nassert.that(coordinador.consultarPedidosEntregados().contains(pedido))"
+    },
+    {
+      "number": "015",
+      "date": "2026-12-03",
+      "time": "00:50",
+      "observables": [],
+      "student": {
+        "html": "<p>\"pedido valido se registra\" pasa a ser \"validaciones frente a un pedido valido\", el nuevo se llama \"el coordinador evalua dos pedidos validos\". los asserts que se evaluan dado un pedido valido, ponlos detro de validaciones frente a un pedido valido</p>",
+        "decisions": [
+          "Renombre de test: \"pedido valido se registra\" -&gt; \"validaciones frente a un pedido valido\"",
+          "Nuevo test: \"el coordinador evalua dos pedidos validos\"",
+          "En \"validaciones frente a un pedido valido\": verificar precioTotal 3425 y que stock sea restado (assert por producto consultando stock restado con la resta de cantidades definidas en los ítems)",
+          "En \"el coordinador evalua dos pedidos validos\": mismas instancias base y otro pedido, mismos productos pero ítem de arena cantidad 2; coordinador registra ambos y se valida que ambos estén en la lista",
+          "Detalle del agente necesario: agregar Producto.stock() para consultar stock desde tests"
+        ]
+      },
+      "agent": {
+        "html": "<p>Hice los cambios que pediste:</p><ul><li>Renombré el test <code>\"pedido valido se registra\"</code> a <code>\"validaciones frente a un pedido valido\"</code>.</li><li>Dentro de ese test agregué <code>assert.equals(3425, pedido.precioTotal())</code> y asserts de stock restado para cada producto, consultando el stock con la resta de las cantidades definidas en los ítems: <code>arena.stock() == 8-3</code>, <code>martillo.stock() == 5-2</code>, <code>soldadora.stock() == 4-4</code>.</li><li>Para poder consultar el stock desde el test, agregué <code>method stock() = stock</code> en <code>Producto</code> (detalle necesario; si preferías otro nombre/mecanismo, decímelo).</li><li>Agregué el test <code>\"el coordinador evalua dos pedidos validos\"</code> con las mismas instancias base y dos pedidos (mismos productos; en el segundo, el ítem de arena tiene cantidad 2). El coordinador registra ambos y se verifica que ambos estén en la lista.</li></ul><p>No ejecuté los tests en este turno. ¿Querés que los ejecute?</p>"
+      },
+      "code": "test \"validaciones frente a un pedido valido\" {\n  ...\n  assert.that(coordinador.consultarPedidosEntregados().contains(pedido))\n  assert.equals(3425, pedido.precioTotal())\n  assert.equals(8 - 3, arena.stock())\n  assert.equals(5 - 2, martillo.stock())\n  assert.equals(4 - 4, soldadora.stock())\n}\n\ntest \"el coordinador evalua dos pedidos validos\" { ... }"
+    },
+    {
+      "number": "016",
+      "date": "2026-12-03",
+      "time": "00:52",
+      "observables": [],
+      "student": {
+        "html": "<p>ejecuta!</p>",
+        "decisions": [
+          "Ninguna."
+        ]
+      },
+      "agent": {
+        "html": "<p>Ejecuté <code>wollok test --skipValidations -p ./</code>.</p><p>Resultado: <strong>4 passed, 1 errored</strong>.</p><ul><li>✓ <code>\"pedido no valido por stock insuficiente\"</code></li><li>✓ <code>\"pedido no puede realizarse por condicion extra de material\"</code></li><li>✓ <code>\"pedido no puede realizarse por condicion extra de herramientas\"</code></li><li>✓ <code>\"validaciones frente a un pedido valido\"</code></li><li>✗ <code>\"el coordinador evalua dos pedidos validos\"</code> — <code>wollok.lang.DomainException: El pedido no es valido</code> en <code>solucion.wlk:73</code> (llamado desde <code>coordinador.validarEntrega</code> en <code>solucion.wlk:69</code>, test <code>testSolucion.wtest:84</code>).</li></ul><p>Observación (sin corregir): en ese test ambos pedidos usan los mismos objetos producto (<code>arena</code>, <code>martillo</code>, <code>soldadora</code>). El primer <code>validarEntrega(pedido)</code> descuenta stock; cuando se valida <code>pedido2</code>, la arena ya quedó con stock 5 y el <code>itemArena2</code> pide 2, pero además el stock total ya fue afectado por el primer pedido (y la soldadora quedó en 0 tras el primer descuento). Eso puede hacer que el segundo pedido no sea válido. La corrección la tenés que definir vos.</p>"
+      }
+    },
+    {
+      "number": "017",
+      "date": "2026-12-03",
+      "time": "01:19",
+      "observables": [],
+      "student": {
+        "html": "<p>tenes razon, baja la cantidad de cada item hasta que alcance la cantidad en stock</p>",
+        "decisions": [
+          "Bajar la cantidad de cada ítem hasta que alcance la cantidad en stock en el test de dos pedidos válidos"
+        ]
+      },
+      "agent": {
+        "html": "<p>Ajusté las cantidades en el test <code>\"el coordinador evalua dos pedidos validos\"</code> para que el stock compartido alcance: las soldadoras de ambos pedidos pasaron de 4 a 2 (los ítems de arena y martillo ya sumaban dentro del stock disponible). Volví a ejecutar <code>wollok test --skipValidations -p ./</code>.</p><p>Resultado: <strong>5 passed, 0 failed</strong>.</p><ul><li>✓ <code>\"pedido no valido por stock insuficiente\"</code></li><li>✓ <code>\"pedido no puede realizarse por condicion extra de material\"</code></li><li>✓ <code>\"pedido no puede realizarse por condicion extra de herramientas\"</code></li><li>✓ <code>\"validaciones frente a un pedido valido\"</code></li><li>✓ <code>\"el coordinador evalua dos pedidos validos\"</code></li></ul>"
+      },
+      "code": "const itemSoldadora = new Item(cantidad = 2, producto = soldadora)\n...\nconst itemSoldadora2 = new Item(cantidad = 2, producto = soldadora)"
+    }
+  ]
+}

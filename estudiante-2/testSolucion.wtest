@@ -1,0 +1,47 @@
+import solucion.*
+
+test "pedido.puedeEntregarse() y pedido.precio()" {
+  const arena = new Material(stock = 10, precioBase = 100, valorPorKm = 3)
+  const martillo = new Herramienta(stock = 5, precioBase = 50)
+  const soldadora = new HerramientaElectronica(stock = 2, precioBase = 1000)
+
+  const pedido = new Pedido(distancia = 35, items = [
+    new Item(cantidad = 2, producto = arena),
+    new Item(cantidad = 3, producto = martillo),
+    new Item(cantidad = 1, producto = soldadora)
+  ])
+
+  assert.that(pedido.puedeEntregarse())
+  assert.equals(2060, pedido.precio())
+}
+
+test "pedido a distancia = 70" {
+  const arena = new Material(stock = 10, precioBase = 100, valorPorKm = 3)
+  const martillo = new Herramienta(stock = 5, precioBase = 50)
+  const soldadora = new HerramientaElectronica(stock = 2, precioBase = 1000)
+
+  const pedido = new Pedido(distancia = 70, items = [
+    new Item(cantidad = 2, producto = arena),
+    new Item(cantidad = 3, producto = martillo),
+    new Item(cantidad = 1, producto = soldadora)
+  ])
+
+  assert.notThat(pedido.puedeEntregarse())
+  assert.throwsException({ armandoParedes.registrarEntrega(pedido) })
+}
+
+test "registrar entrega del pedido a 35 km" {
+  const arena = new Material(stock = 10, precioBase = 100, valorPorKm = 3)
+  const martillo = new Herramienta(stock = 5, precioBase = 50)
+  const soldadora = new HerramientaElectronica(stock = 2, precioBase = 1000)
+
+  const pedido = new Pedido(distancia = 35, items = [
+    new Item(cantidad = 2, producto = arena),
+    new Item(cantidad = 3, producto = martillo),
+    new Item(cantidad = 1, producto = soldadora)
+  ])
+
+  armandoParedes.registrarEntrega(pedido)
+
+  assert.that(armandoParedes.pedidosEntregados().contains(pedido))
+}

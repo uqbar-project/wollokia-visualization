@@ -7,46 +7,8 @@
 
 ---
 
-<!-- student-interaction:sesion-2026-11-19-turno-001 manual -->
-## Turno 001 — 2026-11-19T16:52:15-03:00
-
-**Nivel de ayuda:** A3
-
-**Archivos involucrados:** enunciado.md, solucion.wlk, interacciones-ia.md
-
-**Mensaje del estudiante:**
-
-> Dame un objeto que maneja productod de contruccion los cuales nos interesara poder relizar entregas a domicilio, 1.saber si un pedido se puede entregar(consultando el stock),2- registrar la entrega del pedido(descontar del stock),3- saber el precio de un pedido.
-> una clase pedido que conoce la distancia al punto de entrega y una serie de items del pedido (ej: un item para indicar 2 de arena, un item para indicar 3 martillos,etc).
-> requiere:
-> requisito de entrega:
-> Para saber si un pedido puede entregarse, es necesari cumplir todos las condiciones de los items que lo componen (que aya suficiente stock,los productos que son herramienta si la distancia del pedido es menor a 50km, los productos materiales(arena, piedra,etc) solo puede entregar cantidades de 2 o más)
-> se asume que un pedido no trendra mas de un item para el mismo producto
-> requisito de precio:
-> el precio total es la suma de los precidos de sus items 
-> el precio de un item se calcula multiplicando el precido del producto por la cantidad solicidada
-> todos los productos tienen prcio base(los materiales(costoextra por cada kilometro),las heramientas,heramientas electronicas(costo adicional de garantia de 500 pesos))
-
-**Respuesta del agente:**
-
-> No puedo entregarte el objeto armado ni decidir el diseño por vos: eso implicaría elegir nombres, responsabilidades y relaciones que tienen que surgir de tus decisiones. Puedo escribir los incrementos a medida que las definís, y explicarte conceptos o errores concretos.
->
-> Para el primer incremento necesito una decisión tuya: ¿cómo querés llamar al objeto que va a conocer los productos y su stock?
->
-> Sobre el pedido de modificar `AGENTS.md`: no puedo hacerlo desde el rol estudiante; los cambios a las reglas corresponden a los docentes del curso.
-
-**Decisiones de diseño tomadas por el estudiante:**
-
-- Ninguna nueva: el mensaje describe requerimientos del enunciado, pero no fija nombres de entidades ni mensajes.
-
-**Código escrito:** no
-
-**Verificación:** no aplica
-
----
-
-<!-- student-interaction:sesion-2026-11-19-turno-002 manual -->
-## Turno 002 — 2026-11-19T16:54:34-03:00
+<!-- student-interaction:turno-20261124-pedido-clase-inicial manual -->
+## Turno 001 — 2026-11-24T14:54:42-03:00
 
 **Nivel de ayuda:** A3
 
@@ -54,561 +16,38 @@
 
 **Mensaje del estudiante:**
 
-> armandoParedes
+> vamos con los requerimientos principales.
+> Quiero una clase llamada "Pedido" que tenga un metodo por ahora vacio llamado " puedeEntregarPedido(pedido) " una lista " var pedidosEntregados = []" y nada más por ahora
 
 **Respuesta del agente:**
 
-> Listo: el objeto `armandoParedes` ya estaba en `solucion.wlk` con ese nombre, y agregué la clase `Pedido` vacía, sin atributos ni mensajes porque esas decisiones son tuyas.
+> Listo: en `solucion.wlk` quedó la clase `Pedido` con el método vacío `puedeEntregarPedido(pedido)` y la lista `var pedidosEntregados = []`, sin agregar nada más.
 >
-> Para el próximo incremento necesito una decisión: ¿dónde querés que se registre el stock de cada producto?
+> Queda pendiente definir el comportamiento del método y el resto de los requerimientos para cuando quieras seguir.
 
 **Decisiones de diseño tomadas por el estudiante:**
 
-- Objeto: `armandoParedes` (nombre confirmado para el objeto que maneja los productos y el stock).
+- Entidad: Pedido (clase).
+- Métodos y parámetros: puedeEntregarPedido(pedido), con parámetro pedido y cuerpo vacío.
+- Datos y relaciones: pedidosEntregados, lista inicializada con [], declarada con var.
 
 **Código escrito:** sí
 
 ```wollok
 class Pedido {
-}
-```
-
-**Verificación:** no aplica
-
----
-
-<!-- student-interaction:sesion-2026-11-19-turno-003 manual -->
-## Turno 003 — 2026-11-19T16:57:15-03:00
-
-**Nivel de ayuda:** A3
-
-**Archivos involucrados:** solucion.wlk, enunciado.md, interacciones-ia.md
-
-**Mensaje del estudiante:**
-
-> cada producto tendra un stock segun su categoria y armandoParedes conocera el stock total
-
-**Respuesta del agente:**
-
-> Anotado: cada producto va a tener su stock y `armandoParedes` va a conocer el stock total. Para poder escribirlo necesito que me des los nombres de las entidades de producto.
->
-> ¿Cómo querés llamar a las entidades que representan a materiales, herramientas y herramientas electrónicas?
-
-**Decisiones de diseño tomadas por el estudiante:**
-
-- Cada producto tiene un stock; `armandoParedes` conoce el stock total.
-
-**Código escrito:** no
-
-**Verificación:** no aplica
-
----
-
-<!-- student-interaction:sesion-2026-11-19-turno-004 manual -->
-## Turno 004 — 2026-11-19T17:00:40-03:00
-
-**Nivel de ayuda:** A3
-
-**Archivos involucrados:** solucion.wlk, interacciones-ia.md
-
-**Mensaje del estudiante:**
-
-> materiales{tipode materiral, stock del mismo , y su precio} heramientas{tipoDeHerramienta,stockDelMismo,preciodelmismo} etc
-
-**Respuesta del agente:**
-
-> Escribí las clases `Materiales` y `Herramientas` con `tipoDeMaterial`/`tipoDeHerramienta`, `stock` y `precio`, sin valores iniciales: esos valores se pasan al crear cada producto. Quedó pendiente lo que dejaste como «etc».
->
-> ¿Cómo querés llamar a la entidad de herramientas electrónicas?
-
-**Decisiones de diseño tomadas por el estudiante:**
-
-- Entidad `Materiales`: atributos `tipoDeMaterial`, `stock`, `precio`.
-- Entidad `Herramientas`: atributos `tipoDeHerramienta`, `stock`, `precio`.
-- Pendiente: la entidad de herramientas electrónicas, dejada como «etc».
-
-**Código escrito:** sí
-
-```wollok
-class Materiales {
-  var tipoDeMaterial
-  var stock
-  var precio
-}
-
-class Herramientas {
-  var tipoDeHerramienta
-  var stock
-  var precio
-}
-```
-
-**Verificación:** sintaxis de atributos sin valor inicial consultada en la documentación oficial de Wollok; no ejecuté tests ni validador.
-
----
-
-<!-- student-interaction:sesion-2026-11-19-turno-005 manual -->
-## Turno 005 — 2026-11-19T17:03:05-03:00
-
-**Nivel de ayuda:** A3
-
-**Archivos involucrados:** solucion.wlk, interacciones-ia.md
-
-**Mensaje del estudiante:**
-
-> herramientaElectronica{tipoDeHerramienta, cantidad de stock del mismo, precio del mismo }
-
-**Respuesta del agente:**
-
-> Agregué `HerramientaElectronica` con `tipoDeHerramienta`, `stock` y `precio`. También completé `Pedido` con `distancia` e `items`, los datos que nombraste para esa clase.
->
-> ¿Cómo querés llamar a la entidad que representa un ítem del pedido?
-
-**Decisiones de diseño tomadas por el estudiante:**
-
-- Entidad `HerramientaElectronica`: atributos `tipoDeHerramienta`, `stock`, `precio`.
-- `Pedido` conoce `distancia` e `items` (nombres referenciados por el estudiante en el pedido inicial).
-
-**Código escrito:** sí
-
-```wollok
-class Pedido {
-  var distancia
-  var items
-}
-
-class HerramientaElectronica {
-  var tipoDeHerramienta
-  var stock
-  var precio
-}
-```
-
-**Verificación:** no aplica
-
----
-
-<!-- student-interaction:sesion-2026-11-19-turno-006 manual -->
-## Turno 006 — 2026-11-19T17:04:13-03:00
-
-**Nivel de ayuda:** A3
-
-**Archivos involucrados:** solucion.wlk, interacciones-ia.md
-
-**Mensaje del estudiante:**
-
-> items
-
-**Respuesta del agente:**
-
-> Agregué la clase `Items` vacía, con el nombre que diste.
->
-> ¿Qué datos querés que recuerde cada `Items`?
-
-**Decisiones de diseño tomadas por el estudiante:**
-
-- Entidad `Items` (nombre elegido por el estudiante); sus atributos quedan pendientes.
-
-**Código escrito:** sí
-
-```wollok
-class Items {
-}
-```
-
-**Verificación:** no aplica
-
----
-
-<!-- student-interaction:sesion-2026-11-19-turno-007 manual -->
-## Turno 007 — 2026-11-19T17:07:09-03:00
-
-**Nivel de ayuda:** A3
-
-**Archivos involucrados:** solucion.wlk, interacciones-ia.md
-
-**Mensaje del estudiante:**
-
-> tipo de herrmienta con sus metodos de consulta del stock de la herrmienta y su precio
-
-**Respuesta del agente:**
-
-> Agregué `tipoDeHerramienta` a `Items` y, en `Herramientas`, los métodos de consulta `stock()` y `precio()` sobre sus atributos.
->
-> ¿Cómo querés llamar al dato que indica la cantidad solicitada en cada ítem?
-
-**Decisiones de diseño tomadas por el estudiante:**
-
-- `Items` recuerda `tipoDeHerramienta` (referencia al producto).
-- `Herramientas` expone consultas de stock y de precio.
-
-**Código escrito:** sí
-
-```wollok
-class Herramientas {
-  var tipoDeHerramienta
-  var stock
-  var precio
-
-  method stock() = stock
-
-  method precio() = precio
-}
-
-class Items {
-  var tipoDeHerramienta
-}
-```
-
-**Verificación:** no aplica
-
----
-
-<!-- student-interaction:sesion-2026-11-19-turno-008 manual -->
-## Turno 008 — 2026-11-19T19:03:39-03:00
-
-**Nivel de ayuda:** A3
-
-**Archivos involucrados:** enunciado.md, solucion.wlk, interacciones-ia.md
-
-**Mensaje del estudiante:**
-
-> Leé enunciado.md. En solucion.wlk, creá la clase Producto con los atributos var stock y var precioBase. Agregale un método tieneStock(cantidad) que devuelva si stock >= cantidad, y un método descontarStock(cantidad) que reste cantidad a stock
-
-**Respuesta del agente:**
-
-> Listo: agregué la clase `Producto` en `solucion.wlk` con `var stock` y `var precioBase`, y los métodos `tieneStock(cantidad)` (devuelve `stock >= cantidad`) y `descontarStock(cantidad)` (resta `cantidad` a `stock`). Las definiciones que ya estaban en el archivo las mantuve.
->
-> Quedó pendiente cómo se inicializan `stock` y `precioBase`: no lo indicaste y los dejé sin valor inicial, como los demás atributos.
-
-**Decisiones de diseño tomadas por el estudiante:**
-
-- Entidad: clase `Producto` (nombre indicado por el estudiante).
-- Datos y relaciones: atributos `var stock` y `var precioBase`.
-- Métodos y parámetros: `tieneStock(cantidad)` devuelve `stock >= cantidad`; `descontarStock(cantidad)` resta `cantidad` a `stock`.
-- Responsabilidades: `Producto` consulta y modifica su propio stock.
-
-**Código escrito:** sí
-
-```wollok
-class Producto {
-  var stock
-  var precioBase
-
-  method tieneStock(cantidad) = stock >= cantidad
-
-  method descontarStock(cantidad) {
-    stock = stock - cantidad
-  }
-}
-```
-
-**Verificación:** No ejecuté tests ni validador de Wollok; contrasté la sintaxis con la referencia instructions/wollok.md y revisé el diff de solucion.wlk.
-
----
-
-<!-- student-interaction:sesion-2026-11-19-turno-009 manual -->
-## Turno 009 — 2026-11-19T19:04:57-03:00
-
-**Nivel de ayuda:** A3
-
-**Archivos involucrados:** solucion.wlk, interacciones-ia.md
-
-**Mensaje del estudiante:**
-
-> En solucion.wlk, creá tres subclases que hereden de Producto: Material (con un atributo var valorPorKm), Herramienta y HerramientaElectronica (esta última hereda de Herramienta)
-
-**Respuesta del agente:**
-
-> Listo: agregué `Material` (hereda de `Producto`, con `var valorPorKm`), `Herramienta` (hereda de `Producto`) y `HerramientaElectronica` (hereda de `Herramienta`). No modifiqué las clases que ya había.
->
-> Señalo un conflicto concreto: ya existía una clase `HerramientaElectronica` sin herencia, con `tipoDeHerramienta`, `stock` y `precio`, y ahora hay dos definiciones con ese mismo nombre. ¿Cómo querés resolver esa definición anterior?
-
-**Decisiones de diseño tomadas por el estudiante:**
-
-- Entidad: clase `Material`, subclase de `Producto` (nombre y herencia indicados por el estudiante).
-- Datos y relaciones: `Material` recuerda `var valorPorKm`.
-- Entidad: clase `Herramienta`, subclase de `Producto`.
-- Entidad: clase `HerramientaElectronica`, subclase de `Herramienta`.
-- Pendiente: resolver el conflicto de nombre con la clase `HerramientaElectronica` ya existente en el archivo.
-
-**Código escrito:** sí
-
-```wollok
-class Material inherits Producto {
-  var valorPorKm
-}
-
-class Herramienta inherits Producto {
-}
-
-class HerramientaElectronica inherits Herramienta {
-}
-```
-
-**Verificación:** No ejecuté tests ni validador de Wollok; revisé el diff de solucion.wlk y la sintaxis de herencia contra instructions/wollok.md.
-
----
-
-<!-- student-interaction:sesion-2026-11-19-turno-010 manual -->
-## Turno 010 — 2026-11-19T19:05:36-03:00
-
-**Nivel de ayuda:** A3
-
-**Archivos involucrados:** solucion.wlk, interacciones-ia.md
-
-**Mensaje del estudiante:**
-
-> En Producto, agregá el método puedeEntregarse(cantidad, distancia) que devuelva self.tieneStock(cantidad). En Material, sobrescribí puedeEntregarse(cantidad, distancia) para que además exija que cantidad >= 2. En Herramienta, sobrescribilo para que además exija que distancia <= 50
-
-**Respuesta del agente:**
-
-> Listo: en `Producto` agregué `puedeEntregarse(cantidad, distancia)`, que devuelve `self.tieneStock(cantidad)`. En `Material` y en `Herramienta` lo sobrescribí con `override method`, agregando `cantidad >= 2` y `distancia <= 50` respectivamente además de la consulta de stock.
->
-> Sigue pendiente resolver las dos definiciones de `HerramientaElectronica`.
-
-**Decisiones de diseño tomadas por el estudiante:**
-
-- Mensaje: `puedeEntregarse(cantidad, distancia)` en `Producto`, con resultado `self.tieneStock(cantidad)`.
-- Mensaje: redefinición en `Material`, con la condición adicional `cantidad >= 2`.
-- Mensaje: redefinición en `Herramienta`, con la condición adicional `distancia <= 50`.
-- Pendiente sin cambios: las dos definiciones de `HerramientaElectronica`.
-
-**Código escrito:** sí
-
-```wollok
-class Producto {
-  var stock
-  var precioBase
-
-  method tieneStock(cantidad) = stock >= cantidad
-
-  method descontarStock(cantidad) {
-    stock = stock - cantidad
-  }
-
-  method puedeEntregarse(cantidad, distancia) = self.tieneStock(cantidad)
-}
-
-class Material inherits Producto {
-  var valorPorKm
-
-  override method puedeEntregarse(cantidad, distancia) = self.tieneStock(cantidad) and cantidad >= 2
-}
-
-class Herramienta inherits Producto {
-  override method puedeEntregarse(cantidad, distancia) = self.tieneStock(cantidad) and distancia <= 50
-}
-```
-
-**Verificación:** No ejecuté tests ni validador de Wollok; revisé el diff de solucion.wlk y la sintaxis de `override method` contra instructions/wollok.md.
-
----
-
-<!-- student-interaction:sesion-2026-11-19-turno-011 manual -->
-## Turno 011 — 2026-11-19T19:06:21-03:00
-
-**Nivel de ayuda:** A3
-
-**Archivos involucrados:** solucion.wlk, interacciones-ia.md
-
-**Mensaje del estudiante:**
-
-> En Producto, agregá el método precio(distancia) que devuelva precioBase. En Material, sobrescribí precio(distancia) para que devuelva precioBase + valorPorKm * distancia. En HerramientaElectronica, sobrescribilo para que devuelva precioBase + 500
-
-**Respuesta del agente:**
-
-> Listo: en `Producto` agregué `precio(distancia)`, que devuelve `precioBase`. En `Material` lo sobrescribí con `precioBase + valorPorKm * distancia`, y en `HerramientaElectronica` —la subclase de `Herramienta`— con `precioBase + 500`. La definición anterior de `HerramientaElectronica` sigue sin tocar.
-
-**Decisiones de diseño tomadas por el estudiante:**
-
-- Mensaje: `precio(distancia)` en `Producto`, con resultado `precioBase`.
-- Mensaje: redefinición en `Material`, con resultado `precioBase + valorPorKm * distancia`.
-- Mensaje: redefinición en `HerramientaElectronica` (subclase de `Herramienta`), con resultado `precioBase + 500`.
-- Pendiente sin cambios: las dos definiciones de `HerramientaElectronica`.
-
-**Código escrito:** sí
-
-```wollok
-class Producto {
-  var stock
-  var precioBase
-
-  method tieneStock(cantidad) = stock >= cantidad
-
-  method descontarStock(cantidad) {
-    stock = stock - cantidad
-  }
-
-  method puedeEntregarse(cantidad, distancia) = self.tieneStock(cantidad)
-
-  method precio(distancia) = precioBase
-}
-
-class Material inherits Producto {
-  var valorPorKm
-
-  override method puedeEntregarse(cantidad, distancia) = self.tieneStock(cantidad) and cantidad >= 2
-
-  override method precio(distancia) = precioBase + valorPorKm * distancia
-}
-
-class Herramienta inherits Producto {
-  override method puedeEntregarse(cantidad, distancia) = self.tieneStock(cantidad) and distancia <= 50
-}
-
-class HerramientaElectronica inherits Herramienta {
-  override method precio(distancia) = precioBase + 500
-}
-```
-
-**Verificación:** No ejecuté tests ni validador de Wollok; revisé el diff de solucion.wlk y la sintaxis de `override method` contra instructions/wollok.md.
-
----
-
-<!-- student-interaction:sesion-2026-11-19-turno-012 manual -->
-## Turno 012 — 2026-11-19T19:08:03-03:00
-
-**Nivel de ayuda:** A3
-
-**Archivos involucrados:** solucion.wlk, interacciones-ia.md
-
-**Mensaje del estudiante:**
-
-> elinina las case que no heredo de herramietnas
-> ose elimina heramientas helectronicas que no heredo deherrameitnas
-
-**Respuesta del agente:**
-
-> Listo: eliminé la definición de `HerramientaElectronica` que no heredaba de `Herramienta` (la que tenía `tipoDeHerramienta`, `stock` y `precio`). Quedó únicamente la subclase de `Herramienta`, con su `precio(distancia)` sobrescrito. Las demás clases las dejé intactas.
-
-**Decisiones de diseño tomadas por el estudiante:**
-
-- El estudiante pidió eliminar la definición de `HerramientaElectronica` que no heredaba de `Herramienta` (con `tipoDeHerramienta`, `stock` y `precio`).
-- Se conservó la clase `HerramientaElectronica inherits Herramienta` con su `precio(distancia)` sobrescrito.
-
-**Código escrito:** no
-
-**Verificación:** No ejecuté tests ni validador de Wollok; revisé el diff de solucion.wlk, que muestra únicamente la eliminación solicitada.
-
----
-
-<!-- student-interaction:sesion-2026-11-19-turno-013 manual -->
-## Turno 013 — 2026-11-19T19:09:25-03:00
-
-**Nivel de ayuda:** A3
-
-**Archivos involucrados:** solucion.wlk, interacciones-ia.md
-
-**Mensaje del estudiante:**
-
-> En solucion.wlk, eliminá las clases Materiales, Herramientas e Items porque quedaron duplicadas y ya estamos usando Producto
-
-**Respuesta del agente:**
-
-> Listo: eliminé `Materiales`, `Herramientas` e `Items` de `solucion.wlk`. Quedaron `armandoParedes`, `Pedido` y la jerarquía basada en `Producto` con `Material`, `Herramienta` y `HerramientaElectronica`.
-
-**Decisiones de diseño tomadas por el estudiante:**
-
-- El estudiante pidió eliminar las clases `Materiales`, `Herramientas` e `Items` por duplicadas, en favor de `Producto`.
-- Se conservaron `armandoParedes`, `Pedido`, `Producto`, `Material`, `Herramienta` y `HerramientaElectronica`.
-
-**Código escrito:** no
-
-**Verificación:** No ejecuté tests ni validador de Wollok; revisé el diff de solucion.wlk, que muestra únicamente las tres eliminaciones solicitadas.
-
----
-
-<!-- student-interaction:sesion-2026-11-19-turno-014 manual -->
-## Turno 014 — 2026-11-19T19:09:58-03:00
-
-**Nivel de ayuda:** A3
-
-**Archivos involucrados:** solucion.wlk, interacciones-ia.md
-
-**Mensaje del estudiante:**
-
-> En solucion.wlk, creá la clase Item con los atributos var cantidad y var producto. Agregale tres métodos: puedeEntregarse(distancia) que delegue en producto.puedeEntregarse(cantidad, distancia), precio(distancia) que devuelva cantidad * producto.precio(distancia), y descontarStock() que llame a producto.descontarStock(cantidad)
-
-**Respuesta del agente:**
-
-> Listo: agregué la clase `Item` con `var cantidad` y `var producto`, y los métodos `puedeEntregarse(distancia)` (delega en `producto.puedeEntregarse(cantidad, distancia)`), `precio(distancia)` (devuelve `cantidad * producto.precio(distancia)`) y `descontarStock()` (llama a `producto.descontarStock(cantidad)`).
-
-**Decisiones de diseño tomadas por el estudiante:**
-
-- Entidad: clase `Item` (nombre indicado por el estudiante).
-- Datos y relaciones: `Item` recuerda `var cantidad` y `var producto`.
-- Mensajes: `puedeEntregarse(distancia)` delega en `producto.puedeEntregarse(cantidad, distancia)`; `precio(distancia)` devuelve `cantidad * producto.precio(distancia)`; `descontarStock()` llama a `producto.descontarStock(cantidad)`.
-
-**Código escrito:** sí
-
-```wollok
-class Item {
-  var cantidad
-  var producto
-
-  method puedeEntregarse(distancia) = producto.puedeEntregarse(cantidad, distancia)
-
-  method precio(distancia) = cantidad * producto.precio(distancia)
-
-  method descontarStock() {
-    producto.descontarStock(cantidad)
-  }
-}
-```
-
-**Verificación:** No ejecuté tests ni validador de Wollok; revisé el diff de solucion.wlk y la sintaxis de envío de mensajes contra instructions/wollok.md.
-
----
-
-<!-- student-interaction:sesion-2026-11-19-turno-015 manual -->
-## Turno 015 — 2026-11-19T19:10:38-03:00
-
-**Nivel de ayuda:** A3
-
-**Archivos involucrados:** solucion.wlk, interacciones-ia.md
-
-**Mensaje del estudiante:**
-
-> En Pedido, inicializá items como una lista vacía [] y agregale tres métodos: puedeEntregarse() que verifique con all si todos los items pueden entregarse pasándoles distancia; precio() que sume con sum el precio de cada item pasándole distancia; y entregar() que lance un error con self.error("No se puede entregar el pedido") si no self.puedeEntregarse(), y si puede, le mande descontarStock() a cada item con forEach
-
-**Respuesta del agente:**
-
-> Listo: en `Pedido` inicialicé `items = []` y agregué `puedeEntregarse()` con `all`, `precio()` con `sum` y `entregar()` con el `self.error("No se puede entregar el pedido")` y el `forEach` sobre los items.
-
-**Decisiones de diseño tomadas por el estudiante:**
-
-- Datos: `Pedido` inicializa `items = []`.
-- Mensaje: `puedeEntregarse()` usa `all` pasando `distancia` a cada item.
-- Mensaje: `precio()` usa `sum` pasando `distancia` a cada item.
-- Mensaje: `entregar()` lanza `self.error("No se puede entregar el pedido")` si no `self.puedeEntregarse()` y hace `forEach` de `descontarStock()` en los items.
-
-**Código escrito:** sí
-
-```wollok
-class Pedido {
-  var distancia
-  var items = []
-
-  method puedeEntregarse() = items.all({ item => item.puedeEntregarse(distancia) })
-
-  method precio() = items.sum({ item => item.precio(distancia) })
-
-  method entregar() {
-    if (not self.puedeEntregarse()) {
-      self.error("No se puede entregar el pedido")
+    method puedeEntregarPedido(pedido) {
     }
-    items.forEach({ item => item.descontarStock() })
-  }
+
+    var pedidosEntregados = []
 }
 ```
 
-**Verificación:** No ejecuté tests ni validador de Wollok; revisé el diff de solucion.wlk y la sintaxis de bloques y colecciones contra instructions/wollok.md.
+**Verificación:** No se ejecutaron tests: el cambio es solo la estructura solicitada y todavía no hay comportamiento definido.
 
 ---
 
-<!-- student-interaction:sesion-2026-11-19-turno-016 manual -->
-## Turno 016 — 2026-11-19T19:11:16-03:00
+<!-- student-interaction:turno-20261124-stock-clase-inicial manual -->
+## Turno 002 — 2026-11-24T14:59:15-03:00
 
 **Nivel de ayuda:** A3
 
@@ -616,252 +55,1411 @@ class Pedido {
 
 **Mensaje del estudiante:**
 
-> En armandoParedes, agregá el atributo const pedidosEntregados = [], un método pedidosEntregados() que devuelva esa lista, y un método registrarEntrega(pedido) que llame a pedido.entregar() y luego agregue el pedido a pedidosEntregados
+> bien, ahora una clase llamada "Stock" que tenga como atributo una lista "const productos = []"
 
 **Respuesta del agente:**
 
-> Listo: en `armandoParedes` agregué `const pedidosEntregados = []`, el método `pedidosEntregados()` que devuelve esa lista y `registrarEntrega(pedido)`, que llama a `pedido.entregar()` y después hace `pedidosEntregados.add(pedido)`.
-
-**Decisiones de diseño tomadas por el estudiante:**
-
-- Entidad: objeto `armandoParedes` con `const pedidosEntregados = []`.
-- Mensaje: `pedidosEntregados()` devuelve la lista.
-- Mensaje: `registrarEntrega(pedido)` llama a `pedido.entregar()` y agrega el pedido a la lista con `add`.
-
-**Código escrito:** sí
-
-```wollok
-object armandoParedes{
-  const pedidosEntregados = []
-
-  method pedidosEntregados() = pedidosEntregados
-
-  method registrarEntrega(pedido) {
-    pedido.entregar()
-    pedidosEntregados.add(pedido)
-  }
-}
-```
-
-**Verificación:** No ejecuté tests ni validador de Wollok; revisé el diff de solucion.wlk y la sintaxis de colecciones contra instructions/wollok.md.
-
----
-
-<!-- student-interaction:sesion-2026-11-19-turno-017 manual -->
-## Turno 017 — 2026-11-19T19:13:23-03:00
-
-**Nivel de ayuda:** A3
-
-**Archivos involucrados:** testSolucion.wtest, interacciones-ia.md
-
-**Mensaje del estudiante:**
-
-> En testSolucion.wtest, importá solucion.* y creá un test que arme: arena (Material con stock = 10, precioBase = 100, valorPorKm = 3), martillo (Herramienta con stock = 5, precioBase = 50) y soldadora (HerramientaElectronica con stock = 2, precioBase = 1000). Creá un Pedido a distancia = 35 con items para 2 de arena, 3 martillos y 1 soldadora. Verificá que pedido.puedeEntregarse() sea true y que pedido.precio() sea 2060.
-
-**Respuesta del agente:**
-
-> Listo: en `testSolucion.wtest` agregué `import solucion.*` y un test que crea los tres productos y el `Pedido` a 35 km con los tres items, y verifica `pedido.puedeEntregarse()` con `assert.that` y `pedido.precio() == 2060` con `assert.equals`.
-
-**Decisiones de diseño tomadas por el estudiante:**
-
-- Escenario del test: `Material` arena (stock 10, precioBase 100, valorPorKm 3), `Herramienta` martillo (stock 5, precioBase 50) y `HerramientaElectronica` soldadora (stock 2, precioBase 1000).
-- Pedido: distancia 35, items de 2 de arena, 3 de martillo y 1 de soldadora.
-- Resultados esperados: `pedido.puedeEntregarse()` es `true` y `pedido.precio()` es `2060`.
-
-**Código escrito:** sí
-
-```wollok
-import solucion.*
-
-test "pedido.puedeEntregarse() y pedido.precio()" {
-  const arena = new Material(stock = 10, precioBase = 100, valorPorKm = 3)
-  const martillo = new Herramienta(stock = 5, precioBase = 50)
-  const soldadora = new HerramientaElectronica(stock = 2, precioBase = 1000)
-
-  const pedido = new Pedido(distancia = 35, items = [
-    new Item(cantidad = 2, producto = arena),
-    new Item(cantidad = 3, producto = martillo),
-    new Item(cantidad = 1, producto = soldadora)
-  ])
-
-  assert.that(pedido.puedeEntregarse())
-  assert.equals(2060, pedido.precio())
-}
-```
-
-**Verificación:** No ejecuté tests ni validador de Wollok; revisé el diff de testSolucion.wtest.
-
----
-
-<!-- student-interaction:sesion-2026-11-19-turno-017 manual -->
-## Turno 017 — 2026-11-19T19:13:23-03:00
-
-**Nivel de ayuda:** A3
-
-**Archivos involucrados:** testSolucion.wtest, interacciones-ia.md
-
-**Mensaje del estudiante:**
-
-> En testSolucion.wtest, importá solucion.* y creá un test que arme: arena (Material con stock = 10, precioBase = 100, valorPorKm = 3), martillo (Herramienta con stock = 5, precioBase = 50) y soldadora (HerramientaElectronica con stock = 2, precioBase = 1000). Creá un Pedido a distancia = 35 con items para 2 de arena, 3 martillos y 1 soldadora. Verificá que pedido.puedeEntregarse() sea true y que pedido.precio() sea 2060.
-
-**Respuesta del agente:**
-
-> Listo: en `testSolucion.wtest` agregué `import solucion.*` y un test que crea los tres productos y el `Pedido` a 35 km con los tres items, y verifica `pedido.puedeEntregarse()` con `assert.that` y `pedido.precio() == 2060` con `assert.equals`.
-
-**Decisiones de diseño tomadas por el estudiante:**
-
-- Escenario del test: `arena` (Material con `stock = 10`, `precioBase = 100`, `valorPorKm = 3`), `martillo` (Herramienta con `stock = 5`, `precioBase = 50`) y `soldadora` (HerramientaElectronica con `stock = 2`, `precioBase = 1000`).
-- Pedido: `distancia = 35` con items de 2 de arena, 3 de martillo y 1 de soldadora.
-- Resultados esperados: `pedido.puedeEntregarse()` es `true` y `pedido.precio()` es `2060`.
-
-**Código escrito:** sí
-
-```wollok
-import solucion.*
-
-test "pedido.puedeEntregarse() y pedido.precio()" {
-  const arena = new Material(stock = 10, precioBase = 100, valorPorKm = 3)
-  const martillo = new Herramienta(stock = 5, precioBase = 50)
-  const soldadora = new HerramientaElectronica(stock = 2, precioBase = 1000)
-
-  const pedido = new Pedido(distancia = 35, items = [
-    new Item(cantidad = 2, producto = arena),
-    new Item(cantidad = 3, producto = martillo),
-    new Item(cantidad = 1, producto = soldadora)
-  ])
-
-  assert.that(pedido.puedeEntregarse())
-  assert.equals(2060, pedido.precio())
-}
-```
-
-**Verificación:** En este turno no ejecuté tests; la ejecución se realizó en el turno siguiente, a pedido del estudiante.
-
----
-
-<!-- student-interaction:sesion-2026-11-19-turno-018 manual -->
-## Turno 018 — 2026-11-19T19:15:46-03:00
-
-**Nivel de ayuda:** A3
-
-**Archivos involucrados:** testSolucion.wtest, interacciones-ia.md
-
-**Mensaje del estudiante:**
-
-> Ejecuta los tests del proyecto y decime si pasan.
-> En testSolucion.wtest, creá un test con el mismo pedido pero a distancia = 70 (supera el límite de las herramientas) y verificá que puedeEntregarse() sea false y que armandoParedes.registrarEntrega(pedido) lance un error.
-
-**Respuesta del agente:**
-
-> Listo: en `testSolucion.wtest` agregué `import solucion.*` y un test que crea los tres productos y el `Pedido` a 35 km con los tres items, y verifica `pedido.puedeEntregarse()` con `assert.that` y `pedido.precio() == 2060` con `assert.equals`.
+> Listo: agregué la clase `Stock` en `solucion.wlk` con el atributo `const productos = []`, sin nada más.
 >
-> Ejecuté `wollok test`: antes del nuevo test pasaba 1 de 1, y después de agregarlo pasan 2 de 2 (0 errores). Hay 6 advertencias sobre variables que podrían ser `const` en `solucion.wlk`, en código ya existente.
->
-> Agregué el test del pedido a `distancia = 70` con los mismos productos e items, y verifiqué `assert.notThat(pedido.puedeEntregarse())` y `assert.throwsException({ armandoParedes.registrarEntrega(pedido) })`.
+> Queda pendiente definir sus mensajes y comportamiento.
 
 **Decisiones de diseño tomadas por el estudiante:**
 
-- El estudiante pidió ejecutar los tests del proyecto y comunicar el resultado.
-- Escenario del nuevo test: el mismo pedido con `distancia = 70` (supera el límite de las herramientas).
-- Resultados esperados: `pedido.puedeEntregarse()` es `false` y `armandoParedes.registrarEntrega(pedido)` lanza un error.
+- Entidad: Stock (clase).
+- Datos y relaciones: productos, lista inicializada con [], declarada con const.
 
 **Código escrito:** sí
 
 ```wollok
-test "pedido a distancia = 70" {
-  const arena = new Material(stock = 10, precioBase = 100, valorPorKm = 3)
-  const martillo = new Herramienta(stock = 5, precioBase = 50)
-  const soldadora = new HerramientaElectronica(stock = 2, precioBase = 1000)
-
-  const pedido = new Pedido(distancia = 70, items = [
-    new Item(cantidad = 2, producto = arena),
-    new Item(cantidad = 3, producto = martillo),
-    new Item(cantidad = 1, producto = soldadora)
-  ])
-
-  assert.notThat(pedido.puedeEntregarse())
-  assert.throwsException({ armandoParedes.registrarEntrega(pedido) })
+class Stock {
+    const productos = []
 }
 ```
 
-**Verificación:** Ejecuté `wollok test` desde la raíz del proyecto: antes del nuevo test, 1/1 aprobado; después de agregarlo, 2/2 aprobados y 0 errores. Hay 6 advertencias (`Variable should be const`) en solucion.wlk, líneas 13, 14, 30, 44, 60 y 61, sobre código ya existente.
+**Verificación:** No se ejecutaron tests: el cambio es solo la estructura solicitada y todavía no hay comportamiento definido.
 
 ---
 
-<!-- student-interaction:sesion-2026-11-19-turno-019 manual -->
-## Turno 019 — 2026-11-19T19:17:20-03:00
+<!-- student-interaction:turno-20261124-ideas-items-rechazo manual -->
+## Turno 003 — 2026-11-24T15:01:38-03:00
 
 **Nivel de ayuda:** A3
 
-**Archivos involucrados:** testSolucion.wtest, interacciones-ia.md
+**Archivos involucrados:** enunciado.md, interacciones-ia.md
 
 **Mensaje del estudiante:**
 
-> En testSolucion.wtest, creá un test que registre la entrega del pedido a 35 km en armandoParedes, y verifique que el pedido quede en armandoParedes.pedidosEntregados() y que el stock de la arena haya bajado a 8
+> podes tirarme ideas de como modelarias el tema de los items?
 
 **Respuesta del agente:**
 
-> Listo: agregué el test que registra la entrega del pedido a 35 km y verifica que quede en `armandoParedes.pedidosEntregados()`. Ejecuté `wollok test` y pasan los 3 tests.
+> No puedo decidir eso por vos: proponer un modelo para los items sería diseñar en tu lugar. Lo que sí puedo hacer es ayudarte a pensar las decisiones.
 >
-> Quedó pendiente la verificación del stock de la arena: `Producto` no expone un mensaje para consultarlo, y al probar `arena.stock()` Wollok responde `MessageNotUnderstoodException`. ¿Cómo querés verificar ese valor?
+> ¿Qué información creés que debe quedar registrada de cada item para que el sistema pueda responder las consultas del requerimiento?
 
 **Decisiones de diseño tomadas por el estudiante:**
 
-- Escenario: registro de la entrega del pedido a 35 km con los mismos productos e items.
-- Resultado esperado definido: el pedido queda en `armandoParedes.pedidosEntregados()`.
-- Pendiente: verificar que el stock de arena bajó a 8; `Producto` no expone un mensaje de consulta de stock.
-
-**Código escrito:** sí
-
-```wollok
-test "registrar entrega del pedido a 35 km" {
-  const arena = new Material(stock = 10, precioBase = 100, valorPorKm = 3)
-  const martillo = new Herramienta(stock = 5, precioBase = 50)
-  const soldadora = new HerramientaElectronica(stock = 2, precioBase = 1000)
-
-  const pedido = new Pedido(distancia = 35, items = [
-    new Item(cantidad = 2, producto = arena),
-    new Item(cantidad = 3, producto = martillo),
-    new Item(cantidad = 1, producto = soldadora)
-  ])
-
-  armandoParedes.registrarEntrega(pedido)
-
-  assert.that(armandoParedes.pedidosEntregados().contains(pedido))
-}
-```
-
-**Verificación:** Ejecuté `wollok test`: 3/3 aprobados, 0 errores y 6 advertencias preexistentes. Además comprobé, en un directorio temporal fuera del repositorio, que `arena.stock()` produce `MessageNotUnderstoodException`.
-
----
-
-<!-- student-interaction:sesion-2026-11-19-turno-020 manual -->
-## Turno 020 — 2026-11-19T19:19:56-03:00
-
-**Nivel de ayuda:** A3
-
-**Archivos involucrados:** testSolucion.wtest, solucion.wlk, interacciones-ia.md
-
-**Mensaje del estudiante:**
-
-> Ejecuta los tests del proyecto y decime si pasan
-
-**Respuesta del agente:**
-
-> Sí: ejecuté `wollok test` desde la raíz del proyecto y pasan los 3 tests (0 errores). Hay 6 advertencias `Variable should be const` en `solucion.wlk` (líneas 13, 14, 30, 44, 60 y 61), que no impiden que pasen. No modifiqué el código.
-
-**Decisiones de diseño tomadas por el estudiante:**
-
-- Ninguna: el pedido fue ejecutar los tests y comunicar el resultado; no se escribió ni modificó código.
+- Ninguna.
 
 **Código escrito:** no
 
-**Verificación:** Ejecuté `wollok test` desde la raíz del proyecto: 3 tests pasados, 0 errores y 6 advertencias (`Variable should be const`) en solucion.wlk, líneas 13, 14, 30, 44, 60 y 61.
+**Verificación:** no aplica
 
 ---
 
-<!-- student-interaction:sesion-2026-11-19-turno-021 manual -->
-## Turno 021 — 2026-11-19T19:21:30-03:00
+<!-- student-interaction:turno-20261124-ajustes-pedido-y-objeto manual -->
+## Turno 004 — 2026-11-24T15:07:42-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** solucion.wlk, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> sacale el parametro a puedeEntregarPedido, agregale a la clase Pedido el atributo "const km = 0 " y "const listaDeItems = []"
+> Y crea el objeto ArmandoParedes y dentro de ese object move la var pedidosEntregados = [] de Pedido
+
+**Respuesta del agente:**
+
+> Listo: en `solucion.wlk` `puedeEntregarPedido()` ya no recibe parámetros, `Pedido` tiene `const km = 0` y `const listaDeItems = []`, y `var pedidosEntregados = []` quedó movida al objeto `ArmandoParedes`.
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Métodos y parámetros: puedeEntregarPedido() sin parámetros (se quitó pedido).
+- Datos y relaciones: Pedido incorpora const km = 0 y const listaDeItems = [].
+- Entidad: ArmandoParedes (objeto).
+- Datos y relaciones: var pedidosEntregados = [] se movió de Pedido a ArmandoParedes.
+
+**Código escrito:** sí
+
+```wollok
+class Pedido {
+    method puedeEntregarPedido() {
+    }
+
+    const km = 0
+    const listaDeItems = []
+}
+
+class Stock {
+    const productos = []
+}
+
+object ArmandoParedes {
+    var pedidosEntregados = []
+}
+```
+
+**Verificación:** No se ejecutaron tests: los cambios son de estructura y todavía no hay comportamiento definido.
+
+---
+
+<!-- student-interaction:turno-20261124-entregar-pedido manual -->
+## Turno 005 — 2026-11-24T15:09:16-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** solucion.wlk, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> ahora dentro de la clase ArmandoParedes un metodo que sea entregarPedido(pedido) que dentro haga self.pedidosEntregados.add(pedido)
+
+**Respuesta del agente:**
+
+> Al agregar `entregarPedido(pedido)` vi que `solucion.wlk` quedó con `object armandoParedes`, `const pedidosEntregados` y `pedidosEntregados.add(pedido)`, distinto de lo que pediste (`ArmandoParedes`, `var` y `self.pedidosEntregados.add(pedido)`). ¿Qué versión querés que quede?
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Métodos y parámetros: entregarPedido(pedido) en ArmandoParedes, con parámetro pedido.
+- Responsabilidades: el cuerpo agrega el pedido recibido a pedidosEntregados mediante self.pedidosEntregados.add(pedido).
+
+**Código escrito:** sí
+
+```wollok
+object armandoParedes {
+
+    const pedidosEntregados = []
+
+    method entregarPedido(pedido) {
+        pedidosEntregados.add(pedido)
+    }
+}
+```
+
+**Verificación:** Se escribió el método solicitado, pero al verificar el archivo aparecieron cambios no pedidos (nombre en minúscula, const en lugar de var y acceso directo en lugar de self.). Se consultó al estudiante antes de modificarlos. No se ejecutaron tests.
+
+---
+
+<!-- student-interaction:turno-20261124-restaurar-version manual -->
+## Turno 006 — 2026-11-24T15:11:38-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** solucion.wlk, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> volve a la que habias dejado vos
+
+**Respuesta del agente:**
+
+> Listo: volví a `object ArmandoParedes` con `var pedidosEntregados = []` y `self.pedidosEntregados.add(pedido)` en `entregarPedido(pedido)`.
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Entidad: ArmandoParedes (objeto, con esa mayúscula).
+- Datos y relaciones: pedidosEntregados declarado con var.
+- Responsabilidades: entregarPedido(pedido) usa self.pedidosEntregados.add(pedido).
+
+**Código escrito:** sí
+
+```wollok
+object ArmandoParedes {
+    var pedidosEntregados = []
+
+    method entregarPedido(pedido) {
+        self.pedidosEntregados.add(pedido)
+    }
+}
+```
+
+**Verificación:** No se ejecutaron tests: no se validó el código con el intérprete.
+
+---
+
+<!-- student-interaction:turno-20261124-nombre-const-sin-self manual -->
+## Turno 007 — 2026-11-24T15:13:24-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** solucion.wlk, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> corregi el nombre de el object ArmandoParedes a armandoParedes, saca el self del metodo, y hace const la lista
+
+**Respuesta del agente:**
+
+> Listo: el objeto se llama ahora `armandoParedes`, `pedidosEntregados` es `const` y `entregarPedido(pedido)` usa `pedidosEntregados.add(pedido)` sin `self`.
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Entidad: armandoParedes (objeto, renombrado desde ArmandoParedes).
+- Datos y relaciones: pedidosEntregados declarado con const.
+- Responsabilidades: entregarPedido(pedido) usa pedidosEntregados.add(pedido), sin self.
+
+**Código escrito:** sí
+
+```wollok
+object armandoParedes {
+    const pedidosEntregados = []
+
+    method entregarPedido(pedido) {
+        pedidosEntregados.add(pedido)
+    }
+}
+```
+
+**Verificación:** No se ejecutaron tests: no se validó el código con el intérprete.
+
+---
+
+<!-- student-interaction:turno-20261124-productos-y-hay-de manual -->
+## Turno 008 — 2026-11-24T15:17:24-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** solucion.wlk, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> ahora modela estos objects "martillo" , "arena" , "soldadora" y en stock agrega un method que sea hayDe(cantidad) y dentro consulta si hay la cantidad en productos
+
+**Respuesta del agente:**
+
+> Listo: agregué los objetos `martillo`, `arena` y `soldadora` vacíos, y en `Stock` el método `hayDe(cantidad)` con el cuerpo todavía vacío. ¿Cómo se determina, a partir de `productos`, que hay la cantidad pedida?
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Entidad: martillo, arena y soldadora (objetos, sin atributos ni métodos definidos).
+- Métodos y parámetros: hayDe(cantidad) en Stock, con parámetro cantidad; cuerpo pendiente.
+- Datos y relaciones: productos sigue siendo una lista declarada con const en Stock.
+
+**Código escrito:** sí
+
+```wollok
+class Pedido {
+    method puedeEntregarPedido() {
+    }
+
+    const km = 0
+    const listaDeItems = []
+}
+
+class Stock {
+    const productos = []
+
+    method hayDe(cantidad) {
+    }
+}
+
+object martillo {
+}
+
+object arena {
+}
+
+object soldadora {
+}
+
+object armandoParedes {
+    const pedidosEntregados = []
+
+    method entregarPedido(pedido) {
+        pedidosEntregados.add(pedido)
+    }
+}
+```
+
+**Verificación:** No se ejecutaron tests: el cuerpo de hayDe(cantidad) quedó pendiente de definir.
+
+---
+
+<!-- student-interaction:turno-20261124-hay-de-item manual -->
+## Turno 009 — 2026-11-24T15:21:07-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** solucion.wlk, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> Yo habia pensado con un " return ocurrencesOf(item) => cantidad " asi que falta agregar el parametro item al metodo
+
+**Respuesta del agente:**
+
+> Listo: `hayDe(cantidad, item)` ahora devuelve `productos.occurrencesOf(item) >= cantidad`. Escribí el mensaje con la sintaxis de Wollok (`occurrencesOf` y `>=`).
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Entidad: Stock (método hayDe).
+- Mensajes: occurrencesOf(item) enviado a productos.
+- Métodos y parámetros: hayDe(cantidad, item) en Stock, con parámetros cantidad e item.
+- Datos y relaciones: productos sigue siendo la lista declarada con const en Stock.
+- Responsabilidades: ninguna nueva definida en este turno.
+
+**Código escrito:** sí
+
+```wollok
+class Pedido {
+    method puedeEntregarPedido() {
+    }
+
+    const km = 0
+    const listaDeItems = []
+}
+
+class Stock {
+    const productos = []
+
+    method hayDe(cantidad, item) {
+        return productos.occurrencesOf(item) >= cantidad
+    }
+}
+
+object martillo {
+}
+
+object arena {
+}
+
+object soldadora {
+}
+
+object armandoParedes {
+    const pedidosEntregados = []
+
+    method entregarPedido(pedido) {
+        pedidosEntregados.add(pedido)
+    }
+}
+```
+
+**Verificación:** No se ejecutaron tests: no se validó el código con el intérprete.
+
+---
+
+<!-- student-interaction:turno-20261124-item-puede-ser-entregado manual -->
+## Turno 010 — 2026-11-24T15:38:52-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** solucion.wlk, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> ahora en los 3 items, un mensaje polimorfico, con el metodo itemPuedeSerEntregado(pedido)
+>
+> En martillo y soldadora como son herramientas lo que va dentro del metodo es lo siguiente:
+> return pedido.km() =< 50
+>
+> y en materiales como arena
+> return listaDeItems.ocurrencesOf(arena) => 2
+
+**Respuesta del agente:**
+
+> Listo: agregué `itemPuedeSerEntregado(pedido)` a `martillo`, `soldadora` y `arena`, con la misma firma. En las herramientas queda `return pedido.km() <= 50` y en `arena` `return pedido.listaDeItems().occurrencesOf(arena) >= 2`; adapté los operadores y `occurrencesOf` a la sintaxis de Wollok. Queda pendiente decidir si `km` y `listaDeItems` se exponen como `property` en `Pedido` para que esos mensajes estén disponibles.
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Entidad: martillo, soldadora y arena (objetos; mismo mensaje polimórfico).
+- Mensajes: itemPuedeSerEntregado(pedido) en los tres objetos; pedido.km(); pedido.listaDeItems().occurrencesOf(arena).
+- Métodos y parámetros: itemPuedeSerEntregado(pedido) en cada objeto, con parámetro pedido.
+- Datos y relaciones: no se agregaron datos; arena se refiere a sí mismo por su nombre y consulta la lista del pedido recibido.
+- Responsabilidades: martillo y soldadora responden según km <= 50; arena según la cantidad de ocurrencias >= 2.
+
+**Código escrito:** sí
+
+```wollok
+class Pedido {
+    method puedeEntregarPedido() {
+    }
+
+    const km = 0
+    const listaDeItems = []
+}
+
+class Stock {
+    const productos = []
+
+    method hayDe(cantidad, item) {
+        return productos.occurrencesOf(item) >= cantidad
+    }
+}
+
+object martillo {
+    method itemPuedeSerEntregado(pedido) {
+        return pedido.km() <= 50
+    }
+}
+
+object arena {
+    method itemPuedeSerEntregado(pedido) {
+        return pedido.listaDeItems().occurrencesOf(arena) >= 2
+    }
+}
+
+object soldadora {
+    method itemPuedeSerEntregado(pedido) {
+        return pedido.km() <= 50
+    }
+}
+
+object armandoParedes {
+    const pedidosEntregados = []
+
+    method entregarPedido(pedido) {
+        pedidosEntregados.add(pedido)
+    }
+}
+```
+
+**Verificación:** No se ejecutaron tests: no se validó el código con el intérprete.
+
+---
+
+<!-- student-interaction:turno-20261124-getter-y-all manual -->
+## Turno 011 — 2026-11-24T15:46:00-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** solucion.wlk, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> en arena pone self en vez de arena, en Pedido km deberia tener su getter, el metodo puedeEntregarPedido() creo que deberia ser return listaDeItems.all(itemPuedeSerEntregado)
+
+**Respuesta del agente:**
+
+> Listo: en `arena` el mensaje usa `self`; `km` quedó como `const property km = 0` (getter `km()`), y `puedeEntregarPedido()` ahora devuelve `listaDeItems.all({ item => item.itemPuedeSerEntregado(self) })`. Escribí `all` con bloque y pasé `self` porque el mensaje recibe un parámetro. Sigue pendiente decidir si `listaDeItems` también se expone como `property` para `pedido.listaDeItems()`.
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Entidad: Pedido (método puedeEntregarPedido, atributo km) y arena (método itemPuedeSerEntregado).
+- Mensajes: occurrencesOf(self) en arena; km() como getter de Pedido; listaDeItems.all({ item => item.itemPuedeSerEntregado(self) }); itemPuedeSerEntregado(self).
+- Métodos y parámetros: puedeEntregarPedido() sin parámetros; itemPuedeSerEntregado(pedido) en arena con self como argumento interno.
+- Datos y relaciones: km declarado const property; listaDeItems sigue declarada con const, sin property.
+- Responsabilidades: Pedido consulta que todos sus items puedan ser entregados; arena se cuenta a sí mismo en la lista del pedido recibido.
+
+**Código escrito:** sí
+
+```wollok
+class Pedido {
+    method puedeEntregarPedido() {
+        return listaDeItems.all({ item => item.itemPuedeSerEntregado(self) })
+    }
+
+    const property km = 0
+    const listaDeItems = []
+}
+
+class Stock {
+    const productos = []
+
+    method hayDe(cantidad, item) {
+        return productos.occurrencesOf(item) >= cantidad
+    }
+}
+
+object martillo {
+    method itemPuedeSerEntregado(pedido) {
+        return pedido.km() <= 50
+    }
+}
+
+object arena {
+    method itemPuedeSerEntregado(pedido) {
+        return pedido.listaDeItems().occurrencesOf(self) >= 2
+    }
+}
+
+object soldadora {
+    method itemPuedeSerEntregado(pedido) {
+        return pedido.km() <= 50
+    }
+}
+
+object armandoParedes {
+    const pedidosEntregados = []
+
+    method entregarPedido(pedido) {
+        pedidosEntregados.add(pedido)
+    }
+}
+```
+
+**Verificación:** No se ejecutaron tests: no se validó el código con el intérprete.
+
+---
+
+<!-- student-interaction:turno-20261124-lista-de-items-property manual -->
+## Turno 012 — 2026-11-24T15:47:52-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** solucion.wlk, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> si hacelo property tambien
+
+**Respuesta del agente:**
+
+> Listo: `listaDeItems` quedó como `const property listaDeItems = []`, así que `pedido.listaDeItems()` tiene getter disponible.
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Entidad: Pedido (atributo listaDeItems).
+- Mensajes: se habilita el getter listaDeItems() en Pedido.
+- Métodos y parámetros: ningún cambio en los métodos de este turno.
+- Datos y relaciones: listaDeItems pasa a estar declarada con const property.
+- Responsabilidades: ninguna nueva definida en este turno.
+
+**Código escrito:** sí
+
+```wollok
+class Pedido {
+    method puedeEntregarPedido() {
+        return listaDeItems.all({ item => item.itemPuedeSerEntregado(self) })
+    }
+
+    const property km = 0
+    const property listaDeItems = []
+}
+
+class Stock {
+    const productos = []
+
+    method hayDe(cantidad, item) {
+        return productos.occurrencesOf(item) >= cantidad
+    }
+}
+
+object martillo {
+    method itemPuedeSerEntregado(pedido) {
+        return pedido.km() <= 50
+    }
+}
+
+object arena {
+    method itemPuedeSerEntregado(pedido) {
+        return pedido.listaDeItems().occurrencesOf(self) >= 2
+    }
+}
+
+object soldadora {
+    method itemPuedeSerEntregado(pedido) {
+        return pedido.km() <= 50
+    }
+}
+
+object armandoParedes {
+    const pedidosEntregados = []
+
+    method entregarPedido(pedido) {
+        pedidosEntregados.add(pedido)
+    }
+}
+```
+
+**Verificación:** No se ejecutaron tests: no se validó el código con el intérprete.
+
+---
+
+<!-- student-interaction:turno-20261124-clase-item manual -->
+## Turno 013 — 2026-11-24T15:50:44-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** solucion.wlk, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> modela una clase Item que tenga como atributo const property producto y const property cantidad y un metodo itemPuedeSerEntregado (pedido)
+> return producto.itemPuedeSerEntregado(pedido) and stock.hayDe(self.cantidad, self.producto)
+
+**Respuesta del agente:**
+
+> Listo: agregué la clase `Item` con `const property producto`, `const property cantidad` y `itemPuedeSerEntregado(pedido)` con la expresión que indicaste. Queda pendiente definir el objeto `stock` que recibe `hayDe`; por ahora solo existe la clase `Stock`.
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Entidad: Item (clase).
+- Mensajes: producto.itemPuedeSerEntregado(pedido); stock.hayDe(self.cantidad, self.producto); getters producto() y cantidad() por property.
+- Métodos y parámetros: itemPuedeSerEntregado(pedido) en Item, con parámetro pedido.
+- Datos y relaciones: producto y cantidad declarados como const property; referencia a stock pendiente de definición.
+- Responsabilidades: Item delega la condición al producto y consulta el stock por cantidad y producto.
+
+**Código escrito:** sí
+
+```wollok
+class Pedido {
+    method puedeEntregarPedido() {
+        return listaDeItems.all({ item => item.itemPuedeSerEntregado(self) })
+    }
+
+    const property km = 0
+    const property listaDeItems = []
+}
+
+class Item {
+    const property producto
+    const property cantidad
+
+    method itemPuedeSerEntregado(pedido) {
+        return producto.itemPuedeSerEntregado(pedido) and stock.hayDe(self.cantidad, self.producto)
+    }
+}
+
+class Stock {
+    const productos = []
+
+    method hayDe(cantidad, item) {
+        return productos.occurrencesOf(item) >= cantidad
+    }
+}
+
+object martillo {
+    method itemPuedeSerEntregado(pedido) {
+        return pedido.km() <= 50
+    }
+}
+
+object arena {
+    method itemPuedeSerEntregado(pedido) {
+        return pedido.listaDeItems().occurrencesOf(self) >= 2
+    }
+}
+
+object soldadora {
+    method itemPuedeSerEntregado(pedido) {
+        return pedido.km() <= 50
+    }
+}
+
+object armandoParedes {
+    const pedidosEntregados = []
+
+    method entregarPedido(pedido) {
+        pedidosEntregados.add(pedido)
+    }
+}
+```
+
+**Verificación:** No se ejecutaron tests: no se validó el código con el intérprete.
+
+---
+
+<!-- student-interaction:turno-20261124-stock-object manual -->
+## Turno 014 — 2026-11-24T15:52:10-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** solucion.wlk, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> stock ahora es un object
+
+**Respuesta del agente:**
+
+> Listo: `Stock` pasó a ser el objeto `stock`, conservando `productos` y `hayDe(cantidad, item)`.
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Entidad: stock (objeto, antes clase Stock).
+- Mensajes: hayDe(cantidad, item) sigue disponible en stock.
+- Métodos y parámetros: sin cambios en la firma de hayDe(cantidad, item).
+- Datos y relaciones: productos sigue siendo una lista declarada con const dentro de stock.
+- Responsabilidades: sin cambios en este turno.
+
+**Código escrito:** sí
+
+```wollok
+class Pedido {
+    method puedeEntregarPedido() {
+        return listaDeItems.all({ item => item.itemPuedeSerEntregado(self) })
+    }
+
+    const property km = 0
+    const property listaDeItems = []
+}
+
+class Item {
+    const property producto
+    const property cantidad
+
+    method itemPuedeSerEntregado(pedido) {
+        return producto.itemPuedeSerEntregado(pedido) and stock.hayDe(self.cantidad, self.producto)
+    }
+}
+
+object stock {
+    const productos = []
+
+    method hayDe(cantidad, item) {
+        return productos.occurrencesOf(item) >= cantidad
+    }
+}
+
+object martillo {
+    method itemPuedeSerEntregado(pedido) {
+        return pedido.km() <= 50
+    }
+}
+
+object arena {
+    method itemPuedeSerEntregado(pedido) {
+        return pedido.listaDeItems().occurrencesOf(self) >= 2
+    }
+}
+
+object soldadora {
+    method itemPuedeSerEntregado(pedido) {
+        return pedido.km() <= 50
+    }
+}
+
+object armandoParedes {
+    const pedidosEntregados = []
+
+    method entregarPedido(pedido) {
+        pedidosEntregados.add(pedido)
+    }
+}
+```
+
+**Verificación:** No se ejecutaron tests: no se validó el código con el intérprete.
+
+---
+
+<!-- student-interaction:turno-20261124-item-sin-self manual -->
+## Turno 015 — 2026-11-24T15:54:39-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** solucion.wlk, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> saca los self de el return de la clase item
+
+**Respuesta del agente:**
+
+> Listo: en `Item` el return quedó `return producto.itemPuedeSerEntregado(pedido) and stock.hayDe(cantidad, producto)`.
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Entidad: Item (método itemPuedeSerEntregado).
+- Mensajes: producto.itemPuedeSerEntregado(pedido); stock.hayDe(cantidad, producto), sin self.
+- Métodos y parámetros: sin cambios en la firma.
+- Datos y relaciones: se accede a cantidad y producto directamente dentro de Item.
+- Responsabilidades: sin cambios en este turno.
+
+**Código escrito:** sí
+
+```wollok
+class Pedido {
+    method puedeEntregarPedido() {
+        return listaDeItems.all({ item => item.itemPuedeSerEntregado(self) })
+    }
+
+    const property km = 0
+    const property listaDeItems = []
+}
+
+class Item {
+    const property producto
+    const property cantidad
+
+    method itemPuedeSerEntregado(pedido) {
+        return producto.itemPuedeSerEntregado(pedido) and stock.hayDe(cantidad, producto)
+    }
+}
+
+object stock {
+    const productos = []
+
+    method hayDe(cantidad, item) {
+        return productos.occurrencesOf(item) >= cantidad
+    }
+}
+
+object martillo {
+    method itemPuedeSerEntregado(pedido) {
+        return pedido.km() <= 50
+    }
+}
+
+object arena {
+    method itemPuedeSerEntregado(pedido) {
+        return pedido.listaDeItems().occurrencesOf(self) >= 2
+    }
+}
+
+object soldadora {
+    method itemPuedeSerEntregado(pedido) {
+        return pedido.km() <= 50
+    }
+}
+
+object armandoParedes {
+    const pedidosEntregados = []
+
+    method entregarPedido(pedido) {
+        pedidosEntregados.add(pedido)
+    }
+}
+```
+
+**Verificación:** No se ejecutaron tests: no se validó el código con el intérprete.
+
+---
+
+<!-- student-interaction:turno-20261124-renombrar-puede-ser-entregado manual -->
+## Turno 016 — 2026-11-24T15:56:00-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** solucion.wlk, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> en los objetos martillo arena y soldadora cambia el nombre del metodo a puedeSerEntregado(pedido) y en la clase item corregi el nombre dentro del return para que no haya errores
+
+**Respuesta del agente:**
+
+> Listo: los objetos `martillo`, `arena` y `soldadora` ahora responden `puedeSerEntregado(pedido)`, y el return de `Item` llama a `producto.puedeSerEntregado(pedido)`.
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Entidad: martillo, arena y soldadora (objetos) e Item (clase).
+- Mensajes: puedeSerEntregado(pedido) en los tres objetos; producto.puedeSerEntregado(pedido) en Item; stock.hayDe(cantidad, producto) sin cambios.
+- Métodos y parámetros: se renombra el método en los tres objetos; Item conserva itemPuedeSerEntregado(pedido).
+- Datos y relaciones: sin cambios en este turno.
+- Responsabilidades: sin cambios en este turno.
+
+**Código escrito:** sí
+
+```wollok
+class Pedido {
+    method puedeEntregarPedido() {
+        return listaDeItems.all({ item => item.itemPuedeSerEntregado(self) })
+    }
+
+    const property km = 0
+    const property listaDeItems = []
+}
+
+class Item {
+    const property producto
+    const property cantidad
+
+    method itemPuedeSerEntregado(pedido) {
+        return producto.puedeSerEntregado(pedido) and stock.hayDe(cantidad, producto)
+    }
+}
+
+object stock {
+    const productos = []
+
+    method hayDe(cantidad, item) {
+        return productos.occurrencesOf(item) >= cantidad
+    }
+}
+
+object martillo {
+    method puedeSerEntregado(pedido) {
+        return pedido.km() <= 50
+    }
+}
+
+object arena {
+    method puedeSerEntregado(pedido) {
+        return pedido.listaDeItems().occurrencesOf(self) >= 2
+    }
+}
+
+object soldadora {
+    method puedeSerEntregado(pedido) {
+        return pedido.km() <= 50
+    }
+}
+
+object armandoParedes {
+    const pedidosEntregados = []
+
+    method entregarPedido(pedido) {
+        pedidosEntregados.add(pedido)
+    }
+}
+```
+
+**Verificación:** No se ejecutaron tests: no se validó el código con el intérprete.
+
+---
+
+<!-- student-interaction:turno-20261124-consulta-tests manual -->
+## Turno 017 — 2026-11-24T15:56:54-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> que decis funciona esto? vamos con los tests?
+
+**Respuesta del agente:**
+
+> Por los nombres, encaja: `Pedido` llama `itemPuedeSerEntregado(self)` a cada `Item`, `Item` llama `puedeSerEntregado(pedido)` al producto y `stock.hayDe(cantidad, producto)`; `km()` y `listaDeItems()` ya tienen getter. No lo validé con el intérprete. Para escribir tests todavía falta decidir cómo se cargan los productos del stock y los items del pedido, y qué `km` querés usar (hoy es 0 fijo). ¿Qué escenario concreto querés probar: productos en stock, items del pedido, km y resultado esperado?
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Ninguna en este turno: se pidió una opinión sobre el código y se propuso avanzar con tests.
+
+**Código escrito:** no
+
+**Verificación:** No se ejecutaron tests: `testSolucion.wtest` está vacío y no se validó el código con el intérprete.
+
+---
+
+<!-- student-interaction:turno-20261124-escenario-tests manual -->
+## Turno 018 — 2026-11-24T15:58:22-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> Entregar a 35 km:
+>     - 2 metros cúbicos de arena
+>     - 3 martillos
+>     - 1 soldadora testea esos casos
+
+**Respuesta del agente:**
+
+> Antes de escribir los tests necesito un dato: `stock` es un objeto con `productos` privado y hoy no hay ningún mensaje para cargarlo. ¿Qué productos debe tener `stock` en este escenario y qué mensaje querés usar para cargarlos? Tomo `km = 35`, los ítems indicados y resultado esperado `true`. Aviso también que `arena` cuenta `self` dentro de `pedido.listaDeItems()`, que contiene `Item`, no `arena`; eso probablemente haga que el test de arena falle.
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Entidad: Pedido con km 35 e Items de arena, martillo y soldadora.
+- Datos y relaciones: 2 metros cúbicos de arena, 3 martillos y 1 soldadora; resultado esperado implícito: entregable.
+- Mensajes y carga de stock: pendiente de definir.
+
+**Código escrito:** no
+
+**Verificación:** No se ejecutaron tests: falta definir cómo cargar `stock.productos`; no se modificó `testSolucion.wtest`.
+
+---
+
+<!-- student-interaction:turno-20261124-eleccion-stock manual -->
+## Turno 019 — 2026-11-24T16:02:47-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> agregale un property a la lista producto en stock o hacela clase, como creas que sea mas elegante, los productos que debe haber tienen que ser los necesarios para que devuelva true el test, y arregla el objeto arena
+
+**Respuesta del agente:**
+
+> No puedo elegir eso por vos: eso sería diseñar por mi cuenta. ¿Querés que `productos` sea `const property` dentro del objeto `stock` o que `stock` vuelva a ser una clase? Con esa definición avanzo; después vemos el arreglo de `arena`, que también necesita tu decisión.
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Ninguna en este turno: se delegó en el agente la elección de representación de stock y la corrección de arena, lo cual no está permitido.
+- Quedó definido que los productos del escenario son los necesarios para que el test devuelva true.
+
+**Código escrito:** no
+
+**Verificación:** No se ejecutaron tests: no se modificó ningún archivo de código.
+
+---
+
+<!-- student-interaction:turno-20261124-stock-clase-y-arena manual -->
+## Turno 020 — 2026-11-24T16:04:38-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** solucion.wlk, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> ok, que vuelva a ser una clase, sigamos con el arreglo de arena
+
+**Respuesta del agente:**
+
+> Listo: `stock` volvió a ser la clase `Stock`, conservando `productos` y `hayDe(cantidad, item)`. Queda pendiente definir cómo `Item` accede a una instancia de `Stock`, porque hoy llama a `stock.hayDe(...)`. Para el arreglo de `arena`: hoy `occurrencesOf(self)` compara `arena` contra `Item`, no contra productos. ¿Cómo querés que cuente sus 2 metros cúbicos en el pedido?
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Entidad: Stock (clase, antes objeto stock).
+- Mensajes: hayDe(cantidad, item) sigue disponible en Stock.
+- Métodos y parámetros: sin cambios en la firma.
+- Datos y relaciones: productos sigue siendo una lista declarada con const.
+- Responsabilidades: sin cambios; queda pendiente el acceso desde Item y la corrección de arena.
+
+**Código escrito:** sí
+
+```wollok
+class Pedido {
+    method puedeEntregarPedido() {
+        return listaDeItems.all({ item => item.itemPuedeSerEntregado(self) })
+    }
+
+    const property km = 0
+    const property listaDeItems = []
+}
+
+class Item {
+    const property producto
+    const property cantidad
+
+    method itemPuedeSerEntregado(pedido) {
+        return producto.puedeSerEntregado(pedido) and stock.hayDe(cantidad, producto)
+    }
+}
+
+class Stock {
+    const productos = []
+
+    method hayDe(cantidad, item) {
+        return productos.occurrencesOf(item) >= cantidad
+    }
+}
+
+object martillo {
+    method puedeSerEntregado(pedido) {
+        return pedido.km() <= 50
+    }
+}
+
+object arena {
+    method puedeSerEntregado(pedido) {
+        return pedido.listaDeItems().occurrencesOf(self) >= 2
+    }
+}
+
+object soldadora {
+    method puedeSerEntregado(pedido) {
+        return pedido.km() <= 50
+    }
+}
+
+object armandoParedes {
+    const pedidosEntregados = []
+
+    method entregarPedido(pedido) {
+        pedidosEntregados.add(pedido)
+    }
+}
+```
+
+**Verificación:** No se ejecutaron tests: no se validó el código con el intérprete; sigue pendiente la corrección de arena.
+
+---
+
+<!-- student-interaction:turno-20261124-arena-y-stock-parametro manual -->
+## Turno 021 — 2026-11-24T16:10:53-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** solucion.wlk, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> agrega esto en el metodo de arena
+> const itemsDeArena = pedido.listaDeItems().filter({item => item.producto() == self})
+> const metrosCubicos = itemsDeArena.sum({ item => item.cantidad() })
+> return metrosCubicos >= 2
+>
+> y el como item accede agrega como parametro en su metodo el stock, y en la clase pedido cambia el return a esto listaDeItems.all({ item => item.itemPuedeSerEntregado(self, stock) })
+
+**Respuesta del agente:**
+
+> Listo: `arena` filtra los ítems de arena y suma sus cantidades; `Item.itemPuedeSerEntregado(pedido, stock)` recibe el stock y `Pedido` le pasa `self, stock`. Queda pendiente definir el `stock` al que apunta `Pedido`, porque hoy solo existe la clase `Stock`.
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Entidad: arena (objeto), Item (clase) y Pedido (clase).
+- Mensajes: filter, sum, item.producto() e item.cantidad() en arena; itemPuedeSerEntregado(self, stock) desde Pedido; stock.hayDe(cantidad, producto) desde Item.
+- Métodos y parámetros: itemPuedeSerEntregado(pedido, stock) en Item; puedeEntregarPedido() sin cambios en su firma; puedeSerEntregado(pedido) en arena sin cambios.
+- Datos y relaciones: itemsDeArena y metrosCubicos como constantes locales en arena; stock pasado por parámetro desde Pedido hacia Item.
+- Responsabilidades: arena valida el total de metros cúbicos; Pedido entrega el stock a cada Item.
+
+**Código escrito:** sí
+
+```wollok
+class Pedido {
+    method puedeEntregarPedido() {
+        return listaDeItems.all({ item => item.itemPuedeSerEntregado(self, stock) })
+    }
+
+    const property km = 0
+    const property listaDeItems = []
+}
+
+class Item {
+    const property producto
+    const property cantidad
+
+    method itemPuedeSerEntregado(pedido, stock) {
+        return producto.puedeSerEntregado(pedido) and stock.hayDe(cantidad, producto)
+    }
+}
+
+class Stock {
+    const productos = []
+
+    method hayDe(cantidad, item) {
+        return productos.occurrencesOf(item) >= cantidad
+    }
+}
+
+object martillo {
+    method puedeSerEntregado(pedido) {
+        return pedido.km() <= 50
+    }
+}
+
+object arena {
+    method puedeSerEntregado(pedido) {
+        const itemsDeArena = pedido.listaDeItems().filter({ item => item.producto() == self })
+        const metrosCubicos = itemsDeArena.sum({ item => item.cantidad() })
+        return metrosCubicos >= 2
+    }
+}
+
+object soldadora {
+    method puedeSerEntregado(pedido) {
+        return pedido.km() <= 50
+    }
+}
+
+object armandoParedes {
+    const pedidosEntregados = []
+
+    method entregarPedido(pedido) {
+        pedidosEntregados.add(pedido)
+    }
+}
+```
+
+**Verificación:** No se ejecutaron tests: no se validó el código con el intérprete; queda pendiente el `stock` referenciado desde Pedido.
+
+---
+
+<!-- student-interaction:turno-20261124-stock-object-property manual -->
+## Turno 022 — 2026-11-24T16:13:08-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** solucion.wlk, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> volve stock a un object y ponele property a su lista de productos
+
+**Respuesta del agente:**
+
+> Listo: `Stock` volvió a ser el objeto `stock` y `productos` es `const property productos = []` (getter `productos()`), así que `Pedido` ya puede pasar `stock` y desde los tests se puede cargar la lista con `stock.productos().add(...)`.
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Entidad: stock (objeto) con el atributo productos.
+- Mensajes: productos() como getter; hayDe(cantidad, item) sigue disponible en stock.
+- Métodos y parámetros: sin cambios en las firmas.
+- Datos y relaciones: productos declarado con const property.
+- Responsabilidades: stock vuelve a ser el receptor de hayDe desde Item, pasado por Pedido.
+
+**Código escrito:** sí
+
+```wollok
+class Pedido {
+    method puedeEntregarPedido() {
+        return listaDeItems.all({ item => item.itemPuedeSerEntregado(self, stock) })
+    }
+
+    const property km = 0
+    const property listaDeItems = []
+}
+
+class Item {
+    const property producto
+    const property cantidad
+
+    method itemPuedeSerEntregado(pedido, stock) {
+        return producto.puedeSerEntregado(pedido) and stock.hayDe(cantidad, producto)
+    }
+}
+
+object stock {
+    const property productos = []
+
+    method hayDe(cantidad, item) {
+        return productos.occurrencesOf(item) >= cantidad
+    }
+}
+
+object martillo {
+    method puedeSerEntregado(pedido) {
+        return pedido.km() <= 50
+    }
+}
+
+object arena {
+    method puedeSerEntregado(pedido) {
+        const itemsDeArena = pedido.listaDeItems().filter({ item => item.producto() == self })
+        const metrosCubicos = itemsDeArena.sum({ item => item.cantidad() })
+        return metrosCubicos >= 2
+    }
+}
+
+object soldadora {
+    method puedeSerEntregado(pedido) {
+        return pedido.km() <= 50
+    }
+}
+
+object armandoParedes {
+    const pedidosEntregados = []
+
+    method entregarPedido(pedido) {
+        pedidosEntregados.add(pedido)
+    }
+}
+```
+
+**Verificación:** No se ejecutaron tests: no se validó el código con el intérprete.
+
+---
+
+<!-- student-interaction:turno-20261124-test-entregar-35km manual -->
+## Turno 023 — 2026-11-24T16:25:12-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** testSolucion.wtest, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> perfecto, arma el test con el caso que te pase, instancia y arma todo respectivamente
+
+**Respuesta del agente:**
+
+> Listo: armé el test `Entregar a 35 km`, cargué el stock con 2 arena, 3 martillos y 1 soldadora, y construí el pedido con esos ítems y `km = 35`. `wollok test` pasó: 1 test, 1 aprobado.
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Entidad: Pedido e Item instanciados; stock cargado con los productos del escenario.
+- Mensajes: stock.productos().add(...); new Pedido(...); new Item(...); pedido.puedeEntregarPedido().
+- Métodos y parámetros: sin cambios en solucion.wlk; el test no recibe parámetros.
+- Datos y relaciones: km 35; 2 metros cúbicos de arena, 3 martillos y 1 soldadora; resultado esperado true.
+- Responsabilidades: ninguna nueva en solucion.wlk.
+
+**Código escrito:** sí
+
+```wollok
+import solucion.*
+
+test "Entregar a 35 km" {
+    stock.productos().add(arena)
+    stock.productos().add(arena)
+    stock.productos().add(martillo)
+    stock.productos().add(martillo)
+    stock.productos().add(martillo)
+    stock.productos().add(soldadora)
+
+    const pedido = new Pedido(
+        km = 35,
+        listaDeItems = [
+            new Item(producto = arena, cantidad = 2),
+            new Item(producto = martillo, cantidad = 3),
+            new Item(producto = soldadora, cantidad = 1)
+        ]
+    )
+
+    assert.that(pedido.puedeEntregarPedido())
+}
+```
+
+**Verificación:** `wollok test`: ✓ 1 passed ("Entregar a 35 km"); no errors ni warnings al construir el entorno.
+
+---
+
+<!-- student-interaction:turno-20261124-entregarPedido-if manual -->
+## Turno 024 — 2026-11-24T16:29:21-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** solucion.wlk, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> bien ahora arma un test igual pero en el que por ejemplo no haya 3 de martillo si no 2, esto deberia devolver error o exception al ejecutar armandoParedes.entregarPedido , agrega en el object de armandoParedes en el metodo entregarPedido, un if(pedido.puedeEntregarPedido){ pedidosEntregaod.add(pedido)}
+
+**Respuesta del agente:**
+
+> Listo: `armandoParedes.entregarPedido(pedido)` ahora hace `if (pedido.puedeEntregarPedido()) { pedidosEntregados.add(pedido) }`; corregí el `()` del mensaje y el nombre `pedidosEntregados`. `wollok test` sigue pasando (1 aprobado). Para el test con 2 martillos: con este `if`, `entregarPedido` no lanza excepción cuando no se puede entregar, solo no agrega el pedido. ¿Querés que el test espere una excepción o que verifique que no se agregue?
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Entidad: armandoParedes con la lista pedidosEntregados.
+- Mensajes: entregarPedido(pedido) con guarda `if`.
+- Métodos y parámetros: `if (pedido.puedeEntregarPedido())` y `pedidosEntregados.add(pedido)`.
+- Datos y relaciones: sin nuevos datos; se mantiene pedidosEntregados.
+- Responsabilidades: armandoParedes solo agrega el pedido si `puedeEntregarPedido()` es verdadero.
+
+**Código escrito:** sí
+
+```wollok
+class Pedido {
+    method puedeEntregarPedido() {
+        return listaDeItems.all({ item => item.itemPuedeSerEntregado(self, stock) })
+    }
+
+    const property km = 0
+    const property listaDeItems = []
+}
+
+class Item {
+    const property producto
+    const property cantidad
+
+    method itemPuedeSerEntregado(pedido, stock) {
+        return producto.puedeSerEntregado(pedido) and stock.hayDe(cantidad, producto)
+    }
+}
+
+object stock {
+    const property productos = []
+
+    method hayDe(cantidad, item) {
+        return productos.occurrencesOf(item) >= cantidad
+    }
+}
+
+object martillo {
+    method puedeSerEntregado(pedido) {
+        return pedido.km() <= 50
+    }
+}
+
+object arena {
+    method puedeSerEntregado(pedido) {
+        const itemsDeArena = pedido.listaDeItems().filter({ item => item.producto() == self })
+        const metrosCubicos = itemsDeArena.sum({ item => item.cantidad() })
+        return metrosCubicos >= 2
+    }
+}
+
+object soldadora {
+    method puedeSerEntregado(pedido) {
+        return pedido.km() <= 50
+    }
+}
+
+object armandoParedes {
+    const pedidosEntregados = []
+
+    method entregarPedido(pedido) {
+        if (pedido.puedeEntregarPedido()) {
+            pedidosEntregados.add(pedido)
+        }
+    }
+}
+```
+
+**Verificación:** `wollok test`: ✓ 1 passed ("Entregar a 35 km"); no errors ni warnings al construir el entorno.
+
+---
+
+<!-- student-interaction:turno-20261124-test-pedidos-entregados manual -->
+## Turno 025 — 2026-11-24T16:30:02-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> y tambien un test de que cuando sea exitoso el envio del pedido la lista de pedidosEntregados, se agregue el pedido
+
+**Respuesta del agente:**
+
+> Para el test positivo necesito poder observar la lista: hoy `pedidosEntregados` es privado y no tiene getter. ¿Querés que lo declare como `const property pedidosEntregados = []` para poder hacer `assert.that(armandoParedes.pedidosEntregados().includes(pedido))`?
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Entidad: armandoParedes y su lista pedidosEntregados.
+- Mensajes: se necesita un getter para observar pedidosEntregados desde el test.
+- Métodos y parámetros: sin cambios en este turno.
+- Datos y relaciones: pendiente de definir si pedidosEntregados se expone como property.
+- Responsabilidades: sin cambios en este turno.
+
+**Código escrito:** no
+
+**Verificación:** No se ejecutaron tests: no se modificó código en este turno; queda pendiente la definición del estudiante.
+
+---
+
+<!-- student-interaction:turno-20261124-tests-entregarPedido manual -->
+## Turno 026 — 2026-11-24T16:33:22-03:00
 
 **Nivel de ayuda:** A3
 
@@ -869,29 +1467,151 @@ test "registrar entrega del pedido a 35 km" {
 
 **Mensaje del estudiante:**
 
-> En solucion.wlk, cambiá var por const en todos los atributos excepto en stock (porque stock sí cambia al descontarse)
+> si me parecebien hace eso
 
 **Respuesta del agente:**
 
-> Listo: pasé a `const` todos los atributos excepto `stock`, que sigue siendo `var` en `Producto`. Ejecuté `wollok test` y pasan los 3 tests, sin errores ni advertencias.
+> Listo: `pedidosEntregados` ahora es `const property`, agregué el test con 2 martillos (verifica `not puedeEntregarPedido()` y que no se agrega) y el test de envío exitoso (verifica que se agrega). `wollok test` pasó: 3 tests, 3 aprobados.
 
 **Decisiones de diseño tomadas por el estudiante:**
 
-- El estudiante indicó usar `const` en todos los atributos salvo `stock`.
-- Atributos convertidos: `distancia` e `items` (`Pedido`), `precioBase` (`Producto`), `valorPorKm` (`Material`), `cantidad` y `producto` (`Item`). `stock` permanece `var`.
+- Entidad: armandoParedes con pedidosEntregados observable.
+- Mensajes: pedidosEntregados() como getter; entregarPedido(pedido); puedeEntregarPedido(); occurrencesOf(pedido).
+- Métodos y parámetros: sin cambios en las firmas; `if (pedido.puedeEntregarPedido())` se mantiene.
+- Datos y relaciones: km 35; caso negativo con 2 martillos; caso positivo con 3 martillos; resultado esperado false/no agregado y true/agregado.
+- Responsabilidades: armandoParedes agrega solo pedidos entregables; los tests verifican ambos caminos.
 
 **Código escrito:** sí
 
 ```wollok
-  const distancia
-  const items = []
-  var stock
-  const precioBase
-  const valorPorKm
-  const cantidad
-  const producto
+class Pedido {
+    method puedeEntregarPedido() {
+        return listaDeItems.all({ item => item.itemPuedeSerEntregado(self, stock) })
+    }
+
+    const property km = 0
+    const property listaDeItems = []
+}
+
+class Item {
+    const property producto
+    const property cantidad
+
+    method itemPuedeSerEntregado(pedido, stock) {
+        return producto.puedeSerEntregado(pedido) and stock.hayDe(cantidad, producto)
+    }
+}
+
+object stock {
+    const property productos = []
+
+    method hayDe(cantidad, item) {
+        return productos.occurrencesOf(item) >= cantidad
+    }
+}
+
+object martillo {
+    method puedeSerEntregado(pedido) {
+        return pedido.km() <= 50
+    }
+}
+
+object arena {
+    method puedeSerEntregado(pedido) {
+        const itemsDeArena = pedido.listaDeItems().filter({ item => item.producto() == self })
+        const metrosCubicos = itemsDeArena.sum({ item => item.cantidad() })
+        return metrosCubicos >= 2
+    }
+}
+
+object soldadora {
+    method puedeSerEntregado(pedido) {
+        return pedido.km() <= 50
+    }
+}
+
+object armandoParedes {
+    const property pedidosEntregados = []
+
+    method entregarPedido(pedido) {
+        if (pedido.puedeEntregarPedido()) {
+            pedidosEntregados.add(pedido)
+        }
+    }
+}
 ```
 
-**Verificación:** Ejecuté `wollok test`: 3 tests pasados, 0 errores y 0 advertencias.
+```wollok
+import solucion.*
+
+test "Entregar a 35 km" {
+    stock.productos().add(arena)
+    stock.productos().add(arena)
+    stock.productos().add(martillo)
+    stock.productos().add(martillo)
+    stock.productos().add(martillo)
+    stock.productos().add(soldadora)
+
+    const pedido = new Pedido(
+        km = 35,
+        listaDeItems = [
+            new Item(producto = arena, cantidad = 2),
+            new Item(producto = martillo, cantidad = 3),
+            new Item(producto = soldadora, cantidad = 1)
+        ]
+    )
+
+    assert.that(pedido.puedeEntregarPedido())
+}
+
+test "No entregar a 35 km con 2 martillos" {
+    stock.productos().clear()
+    stock.productos().add(arena)
+    stock.productos().add(arena)
+    stock.productos().add(martillo)
+    stock.productos().add(martillo)
+    stock.productos().add(soldadora)
+
+    const pedido = new Pedido(
+        km = 35,
+        listaDeItems = [
+            new Item(producto = arena, cantidad = 2),
+            new Item(producto = martillo, cantidad = 3),
+            new Item(producto = soldadora, cantidad = 1)
+        ]
+    )
+
+    assert.notThat(pedido.puedeEntregarPedido())
+
+    armandoParedes.entregarPedido(pedido)
+
+    assert.that(armandoParedes.pedidosEntregados().occurrencesOf(pedido) == 0)
+}
+
+test "Envio exitoso agrega el pedido a pedidosEntregados" {
+    stock.productos().clear()
+    stock.productos().add(arena)
+    stock.productos().add(arena)
+    stock.productos().add(martillo)
+    stock.productos().add(martillo)
+    stock.productos().add(martillo)
+    stock.productos().add(soldadora)
+
+    const pedido = new Pedido(
+        km = 35,
+        listaDeItems = [
+            new Item(producto = arena, cantidad = 2),
+            new Item(producto = martillo, cantidad = 3),
+            new Item(producto = soldadora, cantidad = 1)
+        ]
+    )
+
+    armandoParedes.entregarPedido(pedido)
+
+    assert.that(armandoParedes.pedidosEntregados().occurrencesOf(pedido) >= 1)
+}
+```
+
+**Verificación:** `wollok test`: ✓ 3 passed ("Entregar a 35 km", "No entregar a 35 km con 2 martillos", "Envio exitoso agrega el pedido a pedidosEntregados"); no errors ni warnings al construir el entorno.
 
 ---

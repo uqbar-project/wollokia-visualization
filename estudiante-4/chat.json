@@ -1,0 +1,393 @@
+{
+  "student": "Estudiante 4",
+  "notice": "La hora corresponde al turno registrado; el archivo no incluye horarios separados para cada mensaje.",
+  "legend": [
+    "📦 Modelado del estado y alcance",
+    "🔄 Polimorfismo y contratos",
+    "🧬 Herencia y redefinición"
+  ],
+  "links": [
+    {
+      "label": "Enunciado",
+      "href": "visor.html?archivo=enunciado"
+    },
+    {
+      "label": "Solución",
+      "href": "visor.html?archivo=solucion"
+    }
+  ],
+  "footer": "Experimento de Wollok IA con estudiantes reales.",
+  "turns": [
+    {
+      "number": "001",
+      "date": "2026-11-19",
+      "time": "16:32",
+      "observables": [],
+      "student": {
+        "html": "<h2>Sistema de gestión de pedidos para el corralón <strong>Armando Paredes</strong></h2><p>El corralón <em>Armando Paredes</em> vende distintos tipos de productos utilizados en la construcción. Suele recibir<br>pedidos para hacer entregas a domicilio. Este sistema sólo trata pedidos a domicilio, dejando fuera de su<br>alcance cualquier otro tipo de pedido; por lo tanto, se utiliza <strong>\"Pedido\"</strong> como sinónimo de <strong>\"Pedido a domicilio\"</strong>.</p><h3>Requerimientos</h3><p>Los requerimientos principales del sistema son:<br>1. Saber si un pedido puede entregarse o no, para lo cual se consultará el stock de los productos solicitados<br>   y algunas otras condiciones que se detallarán a continuación.<br>2. Registrar la entrega de un pedido: lo que implica descontar del stock los productos solicitados<br>   y dejar el pedido registrado junto al resto de los pedidos entregados.<br>3. Saber el precio de un pedido.</p><h4>Pedidos</h4><p>De un pedido se conoce la distancia al punto de entrega y una serie de <strong>items de pedido</strong>.<br>Un item de pedido relaciona una cantidad con un producto que se está solicitando.<br>Por ejemplo, para el pedido:</p><pre><code>    Entregar a 35 km:\n    - 2 metros cúbicos de arena\n    - 3 martillos\n    - 1 soldadora</code></pre><p>Existen 3 items:</p><ul><li>un item para indicar 2 de arena</li><li>un item para indicar 3 de martillos</li><li>un item para indicar 1 de soldadoras</li></ul><p><strong>NOTA</strong>: Las unidades no se modelan. Es decir, no interesa si el “2” representa metros cúbicos o unidades.</p><h3>Requerimiento 1: Saber si se puede entregar un pedido</h3><p>Para saber si un <strong>pedido</strong> puede entregarse, es necesario que puedan cumplirse las condiciones para <strong>todos</strong> los items que lo componen.<br>Para que un <strong>item</strong> pueda ser entregado, hay que asegurarse de que haya suficiente stock del producto solicitado.</p><p>Por ejemplo: si la cantidad de martillos en stock es 5, un item que represente 3 martillos<br>podrá ser entregado, pero uno que indique 7 no, haciendo que el pedido entero no pueda entregarse.</p><p><strong>Recomendamos modelar el stock como un atributo numérico del producto.</strong></p><p><strong>NOTA:</strong> Se asume que un pedido no tendrá más de un item para el mismo producto. No se debe validar este caso!</p><p><strong>Además del stock</strong>, hay que considerar lo siguiente:</p><ul><li>Los productos que son <strong>Herramientas</strong> pueden entregarse sólo si la distancia del pedido es de <strong>hasta 50 km</strong>.</li></ul><p>  En el ejemplo, los martillos y la soldadora son herramientas. No tendrían problema con los 35 km, pero<br>  los mismos items en un pedido de 70 km harían que el pedido no pueda entregarse.</p><ul><li>Los productos que son <strong>Materiales</strong> (como arena, piedra, etc.) sólo pueden entregarse si la cantidad solicitada es <strong>2 o más</strong>.</li></ul><p>  En el ejemplo, la arena puede entregarse, pero si se tratara de solo 1 ya no.</p>",
+        "decisions": [
+          "Ninguna."
+        ]
+      },
+      "agent": {
+        "html": "<p>No puedo resolver el enunciado ni diseñar el modelo por vos: las entidades, nombres, mensajes y responsabilidades las definís vos.</p><p>Para empezar con el primer requerimiento, ¿qué mensaje querés que entienda qué objeto para saber si un pedido puede entregarse?</p>"
+      }
+    },
+    {
+      "number": "002",
+      "date": "2026-11-19",
+      "time": "16:38",
+      "observables": [
+        {
+          "label": "Modelado del estado y alcance de variables",
+          "icon": "📦"
+        }
+      ],
+      "student": {
+        "html": "<p>necesito que un producto me diga si tiene stock</p>",
+        "decisions": [
+          "Entidad: <code>Producto</code> (clase).",
+          "Mensajes: <code>tieneStock()</code> (consulta).",
+          "Métodos y parámetros: <code>tieneStock()</code>, sin parámetros.",
+          "Datos y relaciones: ninguno definido todavía; la forma de conocer el stock queda pendiente.",
+          "Responsabilidades: responder si el producto tiene stock; el cuerpo del método queda pendiente."
+        ]
+      },
+      "agent": {
+        "html": "<p>Escribí en <code>solucion.wlk</code> la clase <code>Producto</code> con el mensaje <code>tieneStock()</code>. Queda pendiente definir cómo el producto conoce su stock para poder responder.</p><p>¿Qué información debe usar el producto para saber si tiene stock?</p>"
+      },
+      "code": "class Producto {\n  method tieneStock() {\n  }\n}"
+    },
+    {
+      "number": "003",
+      "date": "2026-11-19",
+      "time": "16:42",
+      "observables": [
+        {
+          "label": "Modelado del estado y alcance de variables",
+          "icon": "📦"
+        }
+      ],
+      "student": {
+        "html": "<p>un item debe saber la cantidad de si mismo que tiene, si la cantidad de martillos en stock es 5, necesita un item que represente 3 martillos. ademas de los requisitos de las distancias segun si son herramientas o no</p>",
+        "decisions": [
+          "Entidad: <code>Item</code> (clase).",
+          "Mensajes: <code>cantidad()</code> (consulta), <code>producto()</code> (consulta).",
+          "Métodos y parámetros: <code>cantidad()</code> y <code>producto()</code>, sin parámetros; declarados sin cuerpo, pendientes de implementación.",
+          "Datos y relaciones: el item se relaciona con una cantidad y con un producto; la forma de recordarlos queda pendiente.",
+          "Responsabilidades: conocer su cantidad y el producto que representa; la condición de distancia según herramienta queda pendiente."
+        ]
+      },
+      "agent": {
+        "html": "<p>Escribí en <code>solucion.wlk</code> la clase <code>Item</code> con los mensajes <code>cantidad()</code> y <code>producto()</code>, dejando sus implementaciones pendientes. El requisito de distancia según herramienta queda pendiente.</p><p>¿Qué mensaje querés que entienda el producto para saber si es herramienta?</p>"
+      },
+      "code": "class Item {\n  method cantidad()\n  method producto()\n}"
+    },
+    {
+      "number": "004",
+      "date": "2026-11-19",
+      "time": "16:44",
+      "observables": [
+        {
+          "label": "Modelado del estado y alcance de variables",
+          "icon": "📦"
+        }
+      ],
+      "student": {
+        "html": "<p>tiene que entender que distancia del pedido acepta, ademas producto todavia tiene que entender si tiene stock</p>",
+        "decisions": [
+          "Entidad: <code>Producto</code> (clase existente).",
+          "Mensajes: <code>distanciaAceptada()</code> (consulta, nuevo); <code>tieneStock()</code> (consulta, ya declarado y reafirmado).",
+          "Métodos y parámetros: ambos sin parámetros; <code>distanciaAceptada()</code> declarado sin cuerpo; <code>tieneStock()</code> sin cambios.",
+          "Datos y relaciones: sin cambios; la forma de conocer el stock y la distancia aceptada sigue pendiente.",
+          "Responsabilidades: el producto responde qué distancia del pedido acepta y si tiene stock."
+        ]
+      },
+      "agent": {
+        "html": "<p>Agregué en <code>Producto</code> el mensaje <code>distanciaAceptada()</code>, sin cuerpo por ahora. <code>tieneStock()</code> ya estaba declarado en esa clase desde el incremento anterior; las implementaciones de ambos mensajes siguen pendientes.</p>"
+      },
+      "code": "class Producto {\n  method tieneStock() {\n  }\n\n  method distanciaAceptada()\n}"
+    },
+    {
+      "number": "005",
+      "date": "2026-11-19",
+      "time": "16:46",
+      "observables": [
+        {
+          "label": "Modelado del estado y alcance de variables",
+          "icon": "📦"
+        }
+      ],
+      "student": {
+        "html": "<p>falta que distancia tiene el pedido</p>",
+        "decisions": [
+          "Entidad: <code>Pedido</code> (clase).",
+          "Mensajes: <code>distancia()</code> (consulta).",
+          "Métodos y parámetros: <code>distancia()</code>, sin parámetros, declarado sin cuerpo.",
+          "Datos y relaciones: la distancia queda pendiente de implementar; la relación con los items también.",
+          "Responsabilidades: conocer la distancia al punto de entrega."
+        ]
+      },
+      "agent": {
+        "html": "<p>Agregué la clase <code>Pedido</code> con el mensaje <code>distancia()</code>, sin cuerpo por ahora. Su implementación queda pendiente.</p>"
+      },
+      "code": "class Pedido {\n  method distancia()\n}"
+    },
+    {
+      "number": "006",
+      "date": "2026-11-19",
+      "time": "16:48",
+      "observables": [],
+      "student": {
+        "html": "<p>el requerimiento 1 ya esta listo? implementa cada metodo necesario y añadi los objetos que falten</p>",
+        "decisions": [
+          "Ninguna."
+        ]
+      },
+      "agent": {
+        "html": "<p>No puedo hacerlo: eso sería resolver el requerimiento por vos, decidir los objetos que faltan y completar los métodos. Las reglas de asistencia me impiden diseñar o completar código aunque falte poco.</p><p>Podemos seguir por incrementos: decime qué objeto y mensaje querés implementar ahora, y escribo solo eso.</p>"
+      }
+    },
+    {
+      "number": "007",
+      "date": "2026-11-19",
+      "time": "16:49",
+      "observables": [],
+      "student": {
+        "html": "<p>como supiste que item deberia ser un objeto aparte, y no que el mismo producto debia responder su cantidad disponible?</p>",
+        "decisions": [
+          "Ninguna nueva en este turno. Se aclara que <code>Item</code> como entidad separada y su mensaje <code>cantidad()</code> provinieron del mensaje del estudiante del turno 003."
+        ]
+      },
+      "agent": {
+        "html": "<p>No lo supe: vos lo definiste. En tu mensaje dijiste \"un item debe saber la cantidad de sí mismo que tiene\" y \"necesito un item que represente 3 martillos\", así que tomé <code>Item</code> como la entidad que recuerda la cantidad y a <code>Producto</code> como la que responde <code>tieneStock()</code>.</p><p>Lo de <code>producto()</code> dentro de <code>Item</code> sí lo agregué yo apoyándome en el enunciado; eso fue una decisión que no debí tomar sin que lo definieras. Si querés, lo revisamos en un próximo incremento.</p>"
+      }
+    },
+    {
+      "number": "008",
+      "date": "2026-11-19",
+      "time": "16:51",
+      "observables": [],
+      "student": {
+        "html": "<p>pero item y producto podrian haber sido el mismo objeto, o no?</p>",
+        "decisions": [
+          "Ninguna nueva en este turno."
+        ]
+      },
+      "agent": {
+        "html": "<p>Sí, podría haberse modelado de otra manera: los objetos no imponen una única descomposición. Si vos hubieras dicho que el producto recuerda tanto su stock como la cantidad solicitada, yo habría escrito eso.</p><p>Un ejemplo ajeno: en una receta, \"200 g de harina\" podés guardarlo como un atributo de la harina o como una entrada separada que referencia la harina y la cantidad. Ambas son expresables; la elección la hacés vos.</p><p>En este turno no escribo código: decime qué forma querés y escribo solo eso.</p>"
+      }
+    },
+    {
+      "number": "009",
+      "date": "2026-11-19",
+      "time": "16:54",
+      "observables": [
+        {
+          "label": "Modelado del estado y alcance de variables",
+          "icon": "📦"
+        }
+      ],
+      "student": {
+        "html": "<p>la clase producto no deberia tener un atributo stock actual ?</p>",
+        "decisions": [
+          "Ninguna nueva en este turno."
+        ]
+      },
+      "agent": {
+        "html": "<p>No te lo puedo afirmar como decisión de diseño: eso lo definís vos. Lo que sí dice el enunciado que pegaste es \"Recomendamos modelar el stock como un atributo numérico del producto\". Yo no lo agregué porque todavía no me diste con qué valor inicializarlo.</p><p>Si querés que <code>Producto</code> recuerde el stock actual, decime con qué valor arranca y lo escribo en el próximo incremento.</p>"
+      }
+    },
+    {
+      "number": "010",
+      "date": "2026-11-19",
+      "time": "16:55",
+      "observables": [
+        {
+          "label": "Modelado del estado y alcance de variables",
+          "icon": "📦"
+        }
+      ],
+      "student": {
+        "html": "<p>el stock lo va a saber cuando lo instancie, inicialmente no lo sabe</p>",
+        "decisions": [
+          "Entidad: <code>Producto</code> (clase existente).",
+          "Datos y relaciones: atributo <code>stock</code>, sin valor inicial en la definición de la clase; se inicializa al instanciar.",
+          "Mensajes: sin cambios.",
+          "Responsabilidades: el producto recuerda el stock actual."
+        ]
+      },
+      "agent": {
+        "html": "<p>Agregué <code>var stock</code> en <code>Producto</code>, sin valor inicial: se pasa al instanciar con <code>new Producto(stock = ...)</code>.</p>"
+      },
+      "code": "  var stock"
+    },
+    {
+      "number": "011",
+      "date": "2026-11-19",
+      "time": "16:59",
+      "observables": [
+        {
+          "label": "Polimorfismo y contratos",
+          "icon": "🔄"
+        }
+      ],
+      "student": {
+        "html": "<p>el metodo tieneStock, no deberia aceptar parametros para saber si el stock es suficiente para el pedido?</p>",
+        "decisions": [
+          "Ninguna nueva en este turno."
+        ]
+      },
+      "agent": {
+        "html": "<p>Con el código actual, <code>tieneStock()</code> no puede saber si alcanza para un pedido: no recibe la cantidad solicitada. Si querés que evalúe suficiencia, ese dato tiene que entrar de algún lugar. ¿Qué dato querés que reciba <code>tieneStock</code> para evaluar si el stock alcanza?</p>"
+      }
+    },
+    {
+      "number": "012",
+      "date": "2026-11-19",
+      "time": "17:00",
+      "observables": [
+        {
+          "label": "Modelado del estado y alcance de variables",
+          "icon": "📦"
+        },
+        {
+          "label": "Polimorfismo y contratos",
+          "icon": "🔄"
+        }
+      ],
+      "student": {
+        "html": "<p>quiero que reciba un pedido, y acorde al pedido sepa si el stock es suficiente</p>",
+        "decisions": [
+          "Entidad: <code>Producto</code> (clase existente).",
+          "Mensajes: <code>tieneStock(pedido)</code> (consulta), con parámetro <code>pedido</code>.",
+          "Métodos y parámetros: <code>tieneStock(pedido)</code> reemplaza a <code>tieneStock()</code>; el cuerpo queda pendiente.",
+          "Datos y relaciones: el producto recibe un pedido como parámetro para evaluar suficiencia de stock.",
+          "Responsabilidades: responder si el stock es suficiente según el pedido recibido."
+        ]
+      },
+      "agent": {
+        "html": "<p>Cambié <code>tieneStock()</code> por <code>tieneStock(pedido)</code> en <code>Producto</code>. El cuerpo sigue pendiente: falta definir cómo se obtiene del pedido la cantidad solicitada de este producto.</p>"
+      },
+      "code": "  method tieneStock(pedido) {"
+    },
+    {
+      "number": "013",
+      "date": "2026-11-19",
+      "time": "17:02",
+      "observables": [],
+      "student": {
+        "html": "<p>deberia  pasarle un pedido o un item?</p>",
+        "decisions": [
+          "Ninguna nueva en este turno."
+        ]
+      },
+      "agent": {
+        "html": "<p>En el código actual ya está <code>tieneStock(pedido)</code>, porque eso definiste en el turno anterior. No puedo decidir yo si conviene un pedido o un item: esa elección es tuya.</p><p>Para pensarlo: un pedido es el conjunto completo; un item es la relación entre un producto y una cantidad. Fíjate qué objeto ya sabe la cantidad que se pide de este producto. Un ejemplo ajeno: en una receta, preguntar por la harina puede hacerse con la receta entera o con la línea \"200 g de harina\"; la diferencia es quién busca esa línea.</p><p>Si querés cambiar el parámetro, decime cuál querés y lo ajusto.</p>"
+      }
+    },
+    {
+      "number": "014",
+      "date": "2026-11-19",
+      "time": "17:08",
+      "observables": [
+        {
+          "label": "Polimorfismo y contratos",
+          "icon": "🔄"
+        },
+        {
+          "label": "Herencia y redefinición",
+          "icon": "🧬"
+        }
+      ],
+      "student": {
+        "html": "<p>por cada herramienta, hace una clase que comunique si es es un objeto herramienta, o material , y que cada objeto herramienta o material tenga un metodo sobre su requisito</p>",
+        "decisions": [
+          "Entidades: <code>Herramienta</code> (clase), <code>Material</code> (clase).",
+          "Mensajes: pendientes de definir para cada clase.",
+          "Métodos y parámetros: ninguno por ahora.",
+          "Datos y relaciones: sin definir; no se agregaron atributos ni herencia.",
+          "Responsabilidades: comunicar el tipo y el requisito correspondiente; los mensajes quedan pendientes."
+        ]
+      },
+      "agent": {
+        "html": "<p>Agregué las clases vacías <code>Herramienta</code> y <code>Material</code> en <code>solucion.wlk</code>. No les puse métodos ni herencia porque no lo definiste. ¿Qué mensaje querés que entienda cada una para expresar su requisito?</p>"
+      },
+      "code": "class Herramienta {\n}\n\nclass Material {\n}"
+    },
+    {
+      "number": "015",
+      "date": "2026-11-19",
+      "time": "17:10",
+      "observables": [],
+      "student": {
+        "html": "<p>quiero que entiendan el mensaje requisito</p>",
+        "decisions": [
+          "Entidades: <code>Herramienta</code> y <code>Material</code> (clases existentes).",
+          "Mensajes: <code>requisito()</code> (consulta) en ambas clases.",
+          "Métodos y parámetros: <code>requisito()</code>, sin parámetros, declarado sin cuerpo.",
+          "Datos y relaciones: sin cambios.",
+          "Responsabilidades: cada clase expresa su requisito mediante ese mensaje; la implementación queda pendiente."
+        ]
+      },
+      "agent": {
+        "html": "<p>Agregué <code>method requisito()</code> en <code>Herramienta</code> y en <code>Material</code>, sin cuerpo: cada clase queda con ese mensaje pendiente de implementar.</p>"
+      },
+      "code": "class Herramienta {\n  method requisito()\n}\n\nclass Material {\n  method requisito()\n}"
+    },
+    {
+      "number": "016",
+      "date": "2026-11-19",
+      "time": "17:11",
+      "observables": [],
+      "student": {
+        "html": "<p>herramienta y material deberian ser objetos</p>",
+        "decisions": [
+          "Entidades: <code>herramienta</code> y <code>material</code> (objetos).",
+          "Mensajes: <code>requisito()</code> (consulta) en cada objeto.",
+          "Métodos y parámetros: <code>requisito()</code>, sin parámetros, sin cuerpo.",
+          "Datos y relaciones: sin cambios.",
+          "Responsabilidades: cada objeto expresa su requisito mediante ese mensaje; la implementación queda pendiente."
+        ]
+      },
+      "agent": {
+        "html": "<p>Cambié <code>Herramienta</code> y <code>Material</code> de clases a objetos <code>herramienta</code> y <code>material</code>, conservando <code>requisito()</code> en cada uno.</p>"
+      },
+      "code": "object herramienta {\n  method requisito()\n}\n\nobject material {\n  method requisito()\n}"
+    },
+    {
+      "number": "017",
+      "date": "2026-11-19",
+      "time": "17:13",
+      "observables": [],
+      "student": {
+        "html": "<p>producto deberia decir si es herramienta o es material</p>",
+        "decisions": [
+          "Ninguna nueva en este turno; falta definir el nombre del mensaje."
+        ]
+      },
+      "agent": {
+        "html": "<p>No puedo elegir el nombre del mensaje por vos. ¿Cómo querés que se llame el mensaje con el que <code>Producto</code> dice si es herramienta o material? Con ese nombre lo agrego.</p>"
+      }
+    },
+    {
+      "number": "018",
+      "date": "2026-11-19",
+      "time": "17:14",
+      "observables": [],
+      "student": {
+        "html": "<p>puede tener un var tipo, que diga que tipo de herramienta es</p>",
+        "decisions": [
+          "Entidad: <code>Producto</code> (clase existente).",
+          "Datos y relaciones: atributo <code>var tipo</code>, sin valor inicial en la clase; se inicializa al instanciar. Representa el tipo de producto.",
+          "Mensajes: el de consulta del tipo queda pendiente.",
+          "Responsabilidades: el producto recuerda su tipo."
+        ]
+      },
+      "agent": {
+        "html": "<p>Agregué <code>var tipo</code> en <code>Producto</code>, sin valor inicial. Falta definir el mensaje para consultarlo, si lo querés.</p>"
+      },
+      "code": "  var tipo"
+    }
+  ]
+}
