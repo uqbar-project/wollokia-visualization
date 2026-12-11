@@ -26,6 +26,7 @@ Cada turno contiene:
 | `date` | texto | Fecha ISO `AAAA-MM-DD`; se muestra un separador cuando cambia la fecha. |
 | `time` | texto | Hora asociada al turno, normalmente `HH:mm`. |
 | `duplicate` | texto (opcional) | Etiqueta para registros duplicados, por ejemplo `"registro 1"`. |
+| `starred` | booleano (opcional) | Si es `true`, resalta visualmente la burbuja del mensaje del estudiante. |
 | `observables` | lista de objetos | Indicadores del mensaje del estudiante. Cada objeto tiene `label` (descripción accesible) e `icon` (emoji o símbolo). Puede ser una lista vacía. |
 | `student` | objeto | Mensaje del estudiante: `html` y lista `decisions` con las decisiones de diseño tomadas en ese turno. |
 | `agent` | objeto | Respuesta del agente: `html` y lista opcional `observables` con los indicadores del comportamiento del agente. |

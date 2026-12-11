@@ -218,6 +218,7 @@
       "number": "010",
       "date": "2026-11-19",
       "time": "16:55",
+      "starred": true,
       "observables": [
         {
           "label": "Modelado del estado y alcance de variables",
@@ -262,6 +263,7 @@
       "number": "012",
       "date": "2026-11-19",
       "time": "17:00",
+      "starred": true,
       "observables": [
         {
           "label": "Modelado del estado y alcance de variables",
@@ -310,6 +312,7 @@
       "number": "014",
       "date": "2026-11-19",
       "time": "17:08",
+      "starred": true,
       "observables": [
         {
           "label": "Polimorfismo y contratos",
@@ -359,6 +362,7 @@
       "number": "016",
       "date": "2026-11-19",
       "time": "17:11",
+      "starred": true,
       "observables": [],
       "student": {
         "html": "<p>herramienta y material deberian ser objetos</p>",

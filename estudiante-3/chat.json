@@ -60,6 +60,7 @@
       "number": "002",
       "date": "2026-11-19",
       "time": "17:03",
+      "starred": true,
       "observables": [
         {
           "label": "Modelado del estado y alcance de variables",
@@ -113,6 +114,7 @@
       "number": "004",
       "date": "2026-11-19",
       "time": "17:23",
+      "starred": true,
       "observables": [
         {
           "label": "Modelado del estado y alcance de variables",
@@ -154,6 +156,7 @@
       "number": "006",
       "date": "2026-11-19",
       "time": "17:29",
+      "starred": true,
       "observables": [
         {
           "label": "Modelado del estado y alcance de variables",

@@ -94,6 +94,7 @@
       "number": "004",
       "date": "2026-11-24",
       "time": "15:07",
+      "starred": true,
       "observables": [
         {
           "label": "Modelado del estado y alcance de variables",
@@ -232,6 +233,7 @@
       "number": "010",
       "date": "2026-11-24",
       "time": "15:38",
+      "starred": true,
       "observables": [
         {
           "label": "Polimorfismo y contratos",
@@ -385,6 +387,7 @@
       "number": "016",
       "date": "2026-11-24",
       "time": "15:56",
+      "starred": true,
       "observables": [
         {
           "label": "Polimorfismo y contratos",
@@ -492,6 +495,7 @@
       "number": "021",
       "date": "2026-11-24",
       "time": "16:10",
+      "starred": true,
       "observables": [
         {
           "label": "Modelado del estado y alcance de variables",

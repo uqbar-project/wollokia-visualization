@@ -111,6 +111,7 @@
       "number": "004",
       "date": "2026-12-02",
       "time": "20:17",
+      "starred": true,
       "observables": [
         {
           "label": "Modelado del estado y alcance de variables",
@@ -251,6 +252,7 @@
       "number": "009",
       "date": "2026-12-02",
       "time": "21:14",
+      "starred": true,
       "observables": [
         {
           "label": "Herencia y redefinición",
@@ -294,6 +296,7 @@
       "number": "011",
       "date": "2026-12-02",
       "time": "21:34",
+      "starred": true,
       "observables": [],
       "student": {
         "html": "<p>el stock de arena es 8, de martillo es 5 y de soldadora es 4. los items dentro de pedito tienen esos productos y piden 3 de arena, 2 martillos y 4 soldadoras. verifica ambas cosas que es valido y que se registro</p>",
