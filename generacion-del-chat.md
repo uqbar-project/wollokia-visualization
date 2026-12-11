@@ -15,6 +15,7 @@ El objeto raíz contiene:
 | `legend` | lista de textos | Elementos de la leyenda de observables. |
 | `links` | lista de objetos | Enlaces del encabezado. Cada objeto tiene `label` y `href`. |
 | `footer` | texto | Texto al pie de página. |
+| `summary` | objeto | Métricas que aparecen en el listado y encabezado: `observedDuration` (duración observada como texto), `completedRequirements` y `totalRequirements` (enteros). |
 | `turns` | lista de objetos | Turnos en el orden en que deben mostrarse. |
 
 Cada turno contiene:
@@ -68,6 +69,11 @@ Un mismo mensaje puede evidenciar más de una categoría; en ese caso, incluí u
     { "label": "Solución", "href": "visor.html?archivo=solucion" }
   ],
   "footer": "Experimento de Wollok IA con estudiantes reales.",
+  "summary": {
+    "observedDuration": "29 min 59 s",
+    "completedRequirements": 0,
+    "totalRequirements": 3
+  },
   "turns": [
     {
       "number": "001",

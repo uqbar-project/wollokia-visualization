@@ -20,6 +20,11 @@
     }
   ],
   "footer": "Experimento de Wollok IA con estudiantes reales.",
+  "summary": {
+    "observedDuration": "2 h 46 min 11 s",
+    "completedRequirements": 3,
+    "totalRequirements": 3
+  },
   "turns": [
     {
       "number": "001",

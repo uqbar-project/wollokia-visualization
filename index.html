@@ -24,7 +24,7 @@
     .student-number { display: grid; flex: 0 0 42px; height: 42px; place-items: center; border-radius: 50%; background: var(--mint); color: var(--green); font-weight: 750; }
     .student-details { min-width: 0; }
     .student-name { display: block; font-weight: 700; }
-    .student-description { display: block; color: var(--muted); font-size: 13px; }
+    .student-summary { display: block; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
     .arrow { margin-left: auto; color: var(--green); font-size: 20px; }
     footer { padding: 14px 18px; border-top: 1px solid #d5d0c8; color: var(--muted); font-size: 11px; text-align: center; }
     @media (max-width: 560px) { header { padding: 14px; } main { padding: 28px 16px 40px; } .student-link { padding: 14px; } }
@@ -43,43 +43,43 @@
       <h2>Estudiantes</h2>
       <p class="intro">Elegí un estudiante para abrir su conversación con el agente.</p>
       <nav class="students" aria-label="Listado de estudiantes">
-        <a class="student-link" href="chat.html?datos=estudiante-1/chat.json">
+        <a class="student-link" href="chat.html?datos=estudiante-1/chat.json" data-file="estudiante-1/chat.json">
           <span class="student-number" aria-hidden="true">1</span>
           <span class="student-details">
             <span class="student-name">Estudiante 1</span>
-            <span class="student-description">Ver conversación</span>
+            <span class="student-summary" role="status">Cargando resumen…</span>
           </span>
           <span class="arrow" aria-hidden="true">→</span>
         </a>
-        <a class="student-link" href="chat.html?datos=estudiante-2/chat.json">
+        <a class="student-link" href="chat.html?datos=estudiante-2/chat.json" data-file="estudiante-2/chat.json">
           <span class="student-number" aria-hidden="true">2</span>
           <span class="student-details">
             <span class="student-name">Estudiante 2</span>
-            <span class="student-description">Ver conversación</span>
+            <span class="student-summary" role="status">Cargando resumen…</span>
           </span>
           <span class="arrow" aria-hidden="true">→</span>
         </a>
-        <a class="student-link" href="chat.html?datos=estudiante-3/chat.json">
+        <a class="student-link" href="chat.html?datos=estudiante-3/chat.json" data-file="estudiante-3/chat.json">
           <span class="student-number" aria-hidden="true">3</span>
           <span class="student-details">
             <span class="student-name">Estudiante 3</span>
-            <span class="student-description">Ver conversación</span>
+            <span class="student-summary" role="status">Cargando resumen…</span>
           </span>
           <span class="arrow" aria-hidden="true">→</span>
         </a>
-        <a class="student-link" href="chat.html?datos=estudiante-4/chat.json">
+        <a class="student-link" href="chat.html?datos=estudiante-4/chat.json" data-file="estudiante-4/chat.json">
           <span class="student-number" aria-hidden="true">4</span>
           <span class="student-details">
             <span class="student-name">Estudiante 4</span>
-            <span class="student-description">Ver conversación</span>
+            <span class="student-summary" role="status">Cargando resumen…</span>
           </span>
           <span class="arrow" aria-hidden="true">→</span>
         </a>
-        <a class="student-link" href="chat.html?datos=estudiante-5/chat.json">
+        <a class="student-link" href="chat.html?datos=estudiante-5/chat.json" data-file="estudiante-5/chat.json">
           <span class="student-number" aria-hidden="true">5</span>
           <span class="student-details">
             <span class="student-name">Estudiante 5</span>
-            <span class="student-description">Ver conversación</span>
+            <span class="student-summary" role="status">Cargando resumen…</span>
           </span>
           <span class="arrow" aria-hidden="true">→</span>
         </a>
@@ -87,5 +87,24 @@
     </main>
     <footer>Experimento de Wollok IA con estudiantes reales.</footer>
   </div>
+  <script>
+    for (const link of document.querySelectorAll(".student-link[data-file]")) {
+      fetch(link.dataset.file)
+        .then((response) => {
+          if (!response.ok) throw new Error("No se pudo cargar el resumen.");
+          return response.json();
+        })
+        .then((data) => {
+          const uniqueTurns = new Set(data.turns.map((turn) => turn.number)).size;
+          const summary = data.summary;
+          link.querySelector(".student-summary").textContent =
+            `${uniqueTurns} turnos · Tiempo observado: ${summary.observedDuration} · ` +
+            `Completitud: ${summary.completedRequirements}/${summary.totalRequirements}`;
+        })
+        .catch(() => {
+          link.querySelector(".student-summary").textContent = "Resumen no disponible.";
+        });
+    }
+  </script>
 </body>
 </html>

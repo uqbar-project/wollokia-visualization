@@ -69,7 +69,7 @@
     <header>
       <a class="back-link" href="index.html" aria-label="Volver al listado de estudiantes" title="Volver al listado de estudiantes">←</a>
       <div class="avatar" aria-hidden="true">IA</div>
-      <div class="header-title"><h1 id="page-title">Estudiante ↔ Agente</h1><p id="student-name"></p></div>
+      <div class="header-title"><h1 id="page-title">Estudiante</h1><p id="student-name"></p></div>
       <nav class="header-links" aria-label="Navegación">
         <span id="project-links"></span>
       </nav>
@@ -184,8 +184,15 @@
         typeof data.student === "string" &&
         typeof data.notice === "string" &&
         typeof data.footer === "string" &&
+        data.summary &&
+        typeof data.summary.observedDuration === "string" &&
+        Number.isInteger(data.summary.completedRequirements) &&
+        Number.isInteger(data.summary.totalRequirements) &&
+        data.summary.completedRequirements >= 0 &&
+        data.summary.totalRequirements > 0 &&
+        data.summary.completedRequirements <= data.summary.totalRequirements &&
         Array.isArray(data.turns),
-        "se requieren student, notice, footer y turns."
+        "se requieren student, notice, footer, summary y turns válidos."
       );
       requireData(
         Array.isArray(data.legend) &&
@@ -215,9 +222,12 @@
           (turn.code === undefined || typeof turn.code === "string");
       }), "cada turno debe incluir fecha, hora, mensajes y observables válidos.");
 
-      document.title = `Conversación — ${data.student} y agente`;
-      document.querySelector("#page-title").textContent = `${data.student} ↔ Agente`;
-      document.querySelector("#student-name").textContent = data.student;
+      document.title = `${data.student} — Conversación`;
+      document.querySelector("#page-title").textContent = data.student;
+      const uniqueTurns = new Set(data.turns.map((turn) => turn.number)).size;
+      document.querySelector("#student-name").textContent =
+        `${uniqueTurns} turnos · Tiempo observado: ${data.summary.observedDuration} · ` +
+        `Completitud: ${data.summary.completedRequirements}/${data.summary.totalRequirements}`;
       const links = document.querySelector("#project-links");
       for (const link of data.links) {
         const anchor = document.createElement("a");
