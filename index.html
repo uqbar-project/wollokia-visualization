@@ -26,8 +26,19 @@
     .student-name { display: block; font-weight: 700; }
     .student-summary { display: block; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
     .arrow { margin-left: auto; color: var(--green); font-size: 20px; }
+    .progress-section { margin: 0 0 38px; padding: 22px; border: 1px solid #d5d0c8; border-radius: 14px; background: var(--white); box-shadow: 0 1px 3px #0000000d; }
+    .progress-section h2 { margin-bottom: 4px; }
+    .progress-intro { margin: 0 0 14px; color: var(--muted); }
+    .chart-wrap { position: relative; min-height: 340px; }
+    .chart-status { margin: 12px 0 0; color: var(--muted); font-size: 13px; }
+    .chart-status:empty { display: none; }
+    .selected-prompt { margin-top: 20px; padding: 16px; border-left: 4px solid var(--green); border-radius: 4px 10px 10px 4px; background: #f5f7f4; }
+    .selected-prompt h3 { margin: 0 0 4px; font-size: 16px; }
+    .prompt-meta { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
+    .prompt-content > :first-child { margin-top: 0; }
+    .prompt-content > :last-child { margin-bottom: 0; }
     footer { padding: 14px 18px; border-top: 1px solid #d5d0c8; color: var(--muted); font-size: 11px; text-align: center; }
-    @media (max-width: 560px) { header { padding: 14px; } main { padding: 28px 16px 40px; } .student-link { padding: 14px; } }
+    @media (max-width: 560px) { header { padding: 14px; } main { padding: 28px 16px 40px; } .student-link { padding: 14px; } .progress-section { padding: 16px 12px; } .chart-wrap { min-height: 380px; } }
   </style>
 </head>
 <body>
@@ -40,6 +51,19 @@
       </div>
     </header>
     <main>
+      <section class="progress-section" aria-labelledby="progress-title">
+        <h2 id="progress-title">Avance de completitud del ejercicio por turno</h2>
+        <p class="progress-intro">Seleccioná un punto para leer el prompt de ese turno. El turno 0 muestra el avance inicial, antes del primer prompt; podés ocultar o mostrar estudiantes desde la leyenda.</p>
+        <div class="chart-wrap">
+          <canvas id="progress-chart" role="img" aria-label="Gráfico de avance porcentual por turno para cinco estudiantes"></canvas>
+        </div>
+        <p id="chart-status" class="chart-status" role="status" aria-live="polite">Cargando datos del gráfico…</p>
+        <div class="selected-prompt" aria-live="polite">
+          <h3 id="prompt-title">Prompt del turno</h3>
+          <p id="prompt-meta" class="prompt-meta">Seleccioná un punto del gráfico para ver el mensaje del estudiante.</p>
+          <div id="prompt-content" class="prompt-content"></div>
+        </div>
+      </section>
       <h2>Estudiantes</h2>
       <p class="intro">Elegí un estudiante para abrir su conversación con el agente.</p>
       <nav class="students" aria-label="Listado de estudiantes">
@@ -87,7 +111,189 @@
     </main>
     <footer>Experimento de Wollok IA con estudiantes reales.</footer>
   </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script>
+    const chartStatus = document.querySelector("#chart-status");
+    const promptTitle = document.querySelector("#prompt-title");
+    const promptMeta = document.querySelector("#prompt-meta");
+    const promptContent = document.querySelector("#prompt-content");
+    const seriesColors = ["#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00"];
+    let progressChart;
+    let selectedPoint;
+
+    function parseCsvLine(line) {
+      const fields = [];
+      let field = "";
+      let quoted = false;
+      for (let index = 0; index < line.length; index += 1) {
+        const character = line[index];
+        if (character === '"') {
+          if (quoted && line[index + 1] === '"') {
+            field += '"';
+            index += 1;
+          } else {
+            quoted = !quoted;
+          }
+        } else if (character === "," && !quoted) {
+          fields.push(field);
+          field = "";
+        } else {
+          field += character;
+        }
+      }
+      fields.push(field);
+      return fields;
+    }
+
+    function showPrompt(datasetIndex, pointIndex) {
+      const dataset = progressChart.data.datasets[datasetIndex];
+      const point = dataset.data[pointIndex];
+      const student = progressChart.studentData[datasetIndex];
+      const turnNumber = point.x;
+
+      selectedPoint = { datasetIndex, pointIndex };
+      progressChart.update("none");
+      promptTitle.textContent = `${dataset.label} · Turno ${turnNumber}`;
+      if (turnNumber === 0) {
+        promptMeta.textContent = `Avance inicial: ${point.y}%. Todavía no hay un prompt asociado.`;
+        promptContent.replaceChildren();
+        return;
+      }
+
+      const number = String(turnNumber).padStart(3, "0");
+      const matches = student.turns.filter((turn) => turn.number === number);
+      if (matches.length === 0) {
+        promptMeta.textContent = `Avance: ${point.y}%. No hay un prompt registrado para este turno.`;
+        promptContent.replaceChildren();
+        return;
+      }
+
+      const prompts = [...new Set(matches.map((turn) => turn.student?.html ?? ""))].filter(Boolean);
+      promptMeta.textContent =
+        `Avance: ${point.y}%${matches.length > 1 ? ` · ${matches.length} registros del turno` : ""}`;
+      promptContent.replaceChildren();
+      for (const html of prompts) {
+        const prompt = document.createElement("div");
+        prompt.innerHTML = html;
+        promptContent.append(prompt);
+      }
+    }
+
+    async function loadProgressChart() {
+      if (typeof Chart === "undefined") {
+        throw new Error("No se pudo cargar Chart.js. Revisá la conexión y volvé a intentar.");
+      }
+
+      const csvResponse = await fetch("avances.csv");
+      if (!csvResponse.ok) throw new Error("No se pudo cargar avances.csv.");
+      const csv = (await csvResponse.text()).replace(/^\uFEFF/, "").trim();
+      const [headerLine, ...lines] = csv.split(/\r?\n/);
+      const headers = parseCsvLine(headerLine);
+      const rows = lines.filter((line) => line.trim()).map((line) => parseCsvLine(line));
+      const turnColumns = headers
+        .map((header, index) => ({ index, match: /^turno_(\d+)$/.exec(header) }))
+        .filter((column) => column.match);
+      if (turnColumns.length === 0) throw new Error("avances.csv no contiene columnas de turnos.");
+
+      const records = rows.map((row) => {
+        const id = row[headers.indexOf("numero_estudiante")];
+        if (!/^\d+$/.test(id ?? "")) throw new Error("avances.csv contiene un identificador de estudiante inválido.");
+        const studentId = Number(id);
+        const data = turnColumns.flatMap(({ index, match }) => {
+          const value = row[index]?.trim();
+          if (value === undefined || value === "") return [];
+          const percentage = Number(value);
+          if (!Number.isFinite(percentage) || percentage < 0 || percentage > 100) {
+            throw new Error(`Porcentaje inválido para Estudiante ${studentId}, turno ${match[1]}.`);
+          }
+          return [{ x: Number(match[1]), y: percentage }];
+        });
+        return { studentId, data };
+      });
+
+      const students = await Promise.all(records.map(async ({ studentId, data }) => {
+        const response = await fetch(`estudiante-${studentId}/chat.json`);
+        if (!response.ok) throw new Error(`No se pudo cargar el chat de Estudiante ${studentId}.`);
+        return { studentId, data, turns: (await response.json()).turns };
+      }));
+      const maxTurn = Math.max(...turnColumns.map(({ match }) => Number(match[1])));
+      const datasets = students.map((student, index) => ({
+        label: `Estudiante ${student.studentId}`,
+        data: student.data,
+        borderColor: seriesColors[index % seriesColors.length],
+        backgroundColor: seriesColors[index % seriesColors.length],
+        borderWidth: 3,
+        stepped: "after",
+        pointRadius: (context) =>
+          selectedPoint?.datasetIndex === context.datasetIndex &&
+          selectedPoint?.pointIndex === context.dataIndex ? 7 : 3.5,
+        pointHoverRadius: 7,
+        pointHitRadius: 8,
+        spanGaps: false
+      }));
+
+      const canvas = document.querySelector("#progress-chart");
+      progressChart = new Chart(canvas, {
+        type: "line",
+        data: { datasets },
+        options: {
+          animation: false,
+          responsive: true,
+          maintainAspectRatio: false,
+          onResize(chart, size) {
+            chart.options.plugins.legend.position = size.width < 560 ? "bottom" : "right";
+          },
+          interaction: { mode: "nearest", intersect: true },
+          onClick(event, elements, chart) {
+            const nearest = elements.reduce((closest, element) => {
+              const point = chart.getDatasetMeta(element.datasetIndex).data[element.index].getProps(["x", "y"], true);
+              const distance = Math.hypot(point.x - event.x, point.y - event.y);
+              return !closest || distance < closest.distance
+                ? { datasetIndex: element.datasetIndex, index: element.index, distance }
+                : closest;
+            }, null);
+            if (nearest) showPrompt(nearest.datasetIndex, nearest.index);
+          },
+          onHover(event, elements, chart) {
+            chart.canvas.style.cursor = elements.length > 0 ? "pointer" : "default";
+          },
+          plugins: {
+            legend: { position: "right" },
+            tooltip: {
+              callbacks: {
+                title(items) { return `Turno ${items[0].parsed.x}`; },
+                label(item) { return `${item.dataset.label}: ${item.parsed.y}%`; }
+              }
+            }
+          },
+          scales: {
+            x: {
+              type: "linear",
+              min: 0,
+              max: maxTurn,
+              title: { display: true, text: "Turno" },
+              ticks: { stepSize: 2 },
+              grid: { color: "#eeeeee" }
+            },
+            y: {
+              min: 0,
+              max: 100,
+              title: { display: true, text: "Completitud" },
+              ticks: { stepSize: 20, callback: (value) => `${value}%` },
+              grid: { color: "#d8d8d8" }
+            }
+          }
+        }
+      });
+      progressChart.studentData = students;
+      chartStatus.textContent = "";
+    }
+
+    loadProgressChart().catch((error) => {
+      chartStatus.textContent = error.message || "No se pudo cargar el gráfico.";
+      console.error("Error al cargar el gráfico de avances:", error);
+    });
+
     for (const link of document.querySelectorAll(".student-link[data-file]")) {
       fetch(link.dataset.file)
         .then((response) => {

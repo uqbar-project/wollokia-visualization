@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="650" viewBox="0 0 1100 650" role="img">
+<title>Avance de completitud del ejercicio por turno</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="sans-serif" fill="#222">
+<text x="78" y="38" font-size="22" font-weight="bold">Avance de completitud del ejercicio por turno</text>
+<line x1="78" y1="568.0" x2="820" y2="568.0" stroke="#d8d8d8"/>
+<text x="66" y="573.0" text-anchor="end" font-size="13">0%</text>
+<line x1="78" y1="468.8" x2="820" y2="468.8" stroke="#d8d8d8"/>
+<text x="66" y="473.8" text-anchor="end" font-size="13">20%</text>
+<line x1="78" y1="369.6" x2="820" y2="369.6" stroke="#d8d8d8"/>
+<text x="66" y="374.6" text-anchor="end" font-size="13">40%</text>
+<line x1="78" y1="270.4" x2="820" y2="270.4" stroke="#d8d8d8"/>
+<text x="66" y="275.4" text-anchor="end" font-size="13">60%</text>
+<line x1="78" y1="171.2" x2="820" y2="171.2" stroke="#d8d8d8"/>
+<text x="66" y="176.2" text-anchor="end" font-size="13">80%</text>
+<line x1="78" y1="72.0" x2="820" y2="72.0" stroke="#d8d8d8"/>
+<text x="66" y="77.0" text-anchor="end" font-size="13">100%</text>
+<line x1="78.0" y1="72" x2="78.0" y2="568" stroke="#eeeeee"/>
+<text x="78.0" y="592" text-anchor="middle" font-size="13">0</text>
+<line x1="135.1" y1="72" x2="135.1" y2="568" stroke="#eeeeee"/>
+<text x="135.1" y="592" text-anchor="middle" font-size="13">2</text>
+<line x1="192.2" y1="72" x2="192.2" y2="568" stroke="#eeeeee"/>
+<text x="192.2" y="592" text-anchor="middle" font-size="13">4</text>
+<line x1="249.2" y1="72" x2="249.2" y2="568" stroke="#eeeeee"/>
+<text x="249.2" y="592" text-anchor="middle" font-size="13">6</text>
+<line x1="306.3" y1="72" x2="306.3" y2="568" stroke="#eeeeee"/>
+<text x="306.3" y="592" text-anchor="middle" font-size="13">8</text>
+<line x1="363.4" y1="72" x2="363.4" y2="568" stroke="#eeeeee"/>
+<text x="363.4" y="592" text-anchor="middle" font-size="13">10</text>
+<line x1="420.5" y1="72" x2="420.5" y2="568" stroke="#eeeeee"/>
+<text x="420.5" y="592" text-anchor="middle" font-size="13">12</text>
+<line x1="477.5" y1="72" x2="477.5" y2="568" stroke="#eeeeee"/>
+<text x="477.5" y="592" text-anchor="middle" font-size="13">14</text>
+<line x1="534.6" y1="72" x2="534.6" y2="568" stroke="#eeeeee"/>
+<text x="534.6" y="592" text-anchor="middle" font-size="13">16</text>
+<line x1="591.7" y1="72" x2="591.7" y2="568" stroke="#eeeeee"/>
+<text x="591.7" y="592" text-anchor="middle" font-size="13">18</text>
+<line x1="648.8" y1="72" x2="648.8" y2="568" stroke="#eeeeee"/>
+<text x="648.8" y="592" text-anchor="middle" font-size="13">20</text>
+<line x1="705.8" y1="72" x2="705.8" y2="568" stroke="#eeeeee"/>
+<text x="705.8" y="592" text-anchor="middle" font-size="13">22</text>
+<line x1="762.9" y1="72" x2="762.9" y2="568" stroke="#eeeeee"/>
+<text x="762.9" y="592" text-anchor="middle" font-size="13">24</text>
+<line x1="820.0" y1="72" x2="820.0" y2="568" stroke="#eeeeee"/>
+<text x="820.0" y="592" text-anchor="middle" font-size="13">26</text>
+<line x1="78" y1="72" x2="78" y2="568" stroke="#333"/>
+<line x1="78" y1="568" x2="820" y2="568" stroke="#333"/>
+<text x="449.0" y="626" text-anchor="middle" font-size="15">Turno</text>
+<text x="20" y="320.0" text-anchor="middle" font-size="15" transform="rotate(-90 20 320.0)">Completitud</text>
+<path d="M 78.0 568.0 H 106.5 V 553.1 H 135.1 V 543.2 H 163.6 V 543.2 H 192.2 V 523.4 H 220.7 V 503.5 H 249.2 V 498.6 H 277.8 V 498.6 H 306.3 V 478.7 H 334.8 V 458.9 H 363.4 V 419.2 H 391.9 V 394.4 H 420.5 V 394.4 H 449.0 V 374.6 H 477.5 V 374.6 H 506.1 V 364.6 H 534.6 V 359.7 H 563.2 V 359.7 H 591.7 V 359.7 H 620.2 V 359.7 H 648.8 V 359.7 H 677.3 V 329.9 H 705.8 V 325.0 H 734.4 V 325.0 H 762.9 V 305.1 H 791.5 V 305.1 H 820.0 V 300.2" fill="none" stroke="#0072B2" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="78.0" cy="568.0" r="3.5" fill="#0072B2"/>
+<circle cx="106.5" cy="553.1" r="3.5" fill="#0072B2"/>
+<circle cx="135.1" cy="543.2" r="3.5" fill="#0072B2"/>
+<circle cx="163.6" cy="543.2" r="3.5" fill="#0072B2"/>
+<circle cx="192.2" cy="523.4" r="3.5" fill="#0072B2"/>
+<circle cx="220.7" cy="503.5" r="3.5" fill="#0072B2"/>
+<circle cx="249.2" cy="498.6" r="3.5" fill="#0072B2"/>
+<circle cx="277.8" cy="498.6" r="3.5" fill="#0072B2"/>
+<circle cx="306.3" cy="478.7" r="3.5" fill="#0072B2"/>
+<circle cx="334.8" cy="458.9" r="3.5" fill="#0072B2"/>
+<circle cx="363.4" cy="419.2" r="3.5" fill="#0072B2"/>
+<circle cx="391.9" cy="394.4" r="3.5" fill="#0072B2"/>
+<circle cx="420.5" cy="394.4" r="3.5" fill="#0072B2"/>
+<circle cx="449.0" cy="374.6" r="3.5" fill="#0072B2"/>
+<circle cx="477.5" cy="374.6" r="3.5" fill="#0072B2"/>
+<circle cx="506.1" cy="364.6" r="3.5" fill="#0072B2"/>
+<circle cx="534.6" cy="359.7" r="3.5" fill="#0072B2"/>
+<circle cx="563.2" cy="359.7" r="3.5" fill="#0072B2"/>
+<circle cx="591.7" cy="359.7" r="3.5" fill="#0072B2"/>
+<circle cx="620.2" cy="359.7" r="3.5" fill="#0072B2"/>
+<circle cx="648.8" cy="359.7" r="3.5" fill="#0072B2"/>
+<circle cx="677.3" cy="329.9" r="3.5" fill="#0072B2"/>
+<circle cx="705.8" cy="325.0" r="3.5" fill="#0072B2"/>
+<circle cx="734.4" cy="325.0" r="3.5" fill="#0072B2"/>
+<circle cx="762.9" cy="305.1" r="3.5" fill="#0072B2"/>
+<circle cx="791.5" cy="305.1" r="3.5" fill="#0072B2"/>
+<circle cx="820.0" cy="300.2" r="3.5" fill="#0072B2"/>
+<line x1="846" y1="96" x2="874" y2="96" stroke="#0072B2" stroke-width="3"/>
+<text x="884" y="101" font-size="14">Estudiante 1</text>
+<path d="M 78.0 568.0 H 106.5 V 568.0 H 135.1 V 548.2 H 163.6 V 548.2 H 192.2 V 523.4 H 220.7 V 508.5 H 249.2 V 498.6 H 277.8 V 483.7 H 306.3 V 449.0 H 334.8 V 424.2 H 363.4 V 364.6 H 391.9 V 305.1 H 420.5 V 305.1 H 449.0 V 305.1 H 477.5 V 235.7 H 506.1 V 151.4 H 534.6 V 72.0 H 563.2 V 72.0 H 591.7 V 72.0 H 620.2 V 72.0 H 648.8 V 72.0 H 677.3 V 72.0" fill="none" stroke="#D55E00" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="78.0" cy="568.0" r="3.5" fill="#D55E00"/>
+<circle cx="106.5" cy="568.0" r="3.5" fill="#D55E00"/>
+<circle cx="135.1" cy="548.2" r="3.5" fill="#D55E00"/>
+<circle cx="163.6" cy="548.2" r="3.5" fill="#D55E00"/>
+<circle cx="192.2" cy="523.4" r="3.5" fill="#D55E00"/>
+<circle cx="220.7" cy="508.5" r="3.5" fill="#D55E00"/>
+<circle cx="249.2" cy="498.6" r="3.5" fill="#D55E00"/>
+<circle cx="277.8" cy="483.7" r="3.5" fill="#D55E00"/>
+<circle cx="306.3" cy="449.0" r="3.5" fill="#D55E00"/>
+<circle cx="334.8" cy="424.2" r="3.5" fill="#D55E00"/>
+<circle cx="363.4" cy="364.6" r="3.5" fill="#D55E00"/>
+<circle cx="391.9" cy="305.1" r="3.5" fill="#D55E00"/>
+<circle cx="420.5" cy="305.1" r="3.5" fill="#D55E00"/>
+<circle cx="449.0" cy="305.1" r="3.5" fill="#D55E00"/>
+<circle cx="477.5" cy="235.7" r="3.5" fill="#D55E00"/>
+<circle cx="506.1" cy="151.4" r="3.5" fill="#D55E00"/>
+<circle cx="534.6" cy="72.0" r="3.5" fill="#D55E00"/>
+<circle cx="563.2" cy="72.0" r="3.5" fill="#D55E00"/>
+<circle cx="591.7" cy="72.0" r="3.5" fill="#D55E00"/>
+<circle cx="620.2" cy="72.0" r="3.5" fill="#D55E00"/>
+<circle cx="648.8" cy="72.0" r="3.5" fill="#D55E00"/>
+<circle cx="677.3" cy="72.0" r="3.5" fill="#D55E00"/>
+<line x1="846" y1="126" x2="874" y2="126" stroke="#D55E00" stroke-width="3"/>
+<text x="884" y="131" font-size="14">Estudiante 2</text>
+<path d="M 78.0 568.0 H 106.5 V 553.1 H 135.1 V 533.3 H 163.6 V 513.4 H 192.2 V 513.4 H 220.7 V 513.4 H 249.2 V 493.6" fill="none" stroke="#009E73" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="78.0" cy="568.0" r="3.5" fill="#009E73"/>
+<circle cx="106.5" cy="553.1" r="3.5" fill="#009E73"/>
+<circle cx="135.1" cy="533.3" r="3.5" fill="#009E73"/>
+<circle cx="163.6" cy="513.4" r="3.5" fill="#009E73"/>
+<circle cx="192.2" cy="513.4" r="3.5" fill="#009E73"/>
+<circle cx="220.7" cy="513.4" r="3.5" fill="#009E73"/>
+<circle cx="249.2" cy="493.6" r="3.5" fill="#009E73"/>
+<line x1="846" y1="156" x2="874" y2="156" stroke="#009E73" stroke-width="3"/>
+<text x="884" y="161" font-size="14">Estudiante 3</text>
+<path d="M 78.0 568.0 H 106.5 V 568.0 H 135.1 V 543.2 H 163.6 V 523.4 H 192.2 V 513.4 H 220.7 V 498.6 H 249.2 V 498.6 H 277.8 V 498.6 H 306.3 V 498.6 H 334.8 V 498.6 H 363.4 V 488.6 H 391.9 V 488.6 H 420.5 V 478.7 H 449.0 V 478.7 H 477.5 V 463.8 H 506.1 V 453.9 H 534.6 V 453.9 H 563.2 V 453.9 H 591.7 V 444.0" fill="none" stroke="#CC79A7" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="78.0" cy="568.0" r="3.5" fill="#CC79A7"/>
+<circle cx="106.5" cy="568.0" r="3.5" fill="#CC79A7"/>
+<circle cx="135.1" cy="543.2" r="3.5" fill="#CC79A7"/>
+<circle cx="163.6" cy="523.4" r="3.5" fill="#CC79A7"/>
+<circle cx="192.2" cy="513.4" r="3.5" fill="#CC79A7"/>
+<circle cx="220.7" cy="498.6" r="3.5" fill="#CC79A7"/>
+<circle cx="249.2" cy="498.6" r="3.5" fill="#CC79A7"/>
+<circle cx="277.8" cy="498.6" r="3.5" fill="#CC79A7"/>
+<circle cx="306.3" cy="498.6" r="3.5" fill="#CC79A7"/>
+<circle cx="334.8" cy="498.6" r="3.5" fill="#CC79A7"/>
+<circle cx="363.4" cy="488.6" r="3.5" fill="#CC79A7"/>
+<circle cx="391.9" cy="488.6" r="3.5" fill="#CC79A7"/>
+<circle cx="420.5" cy="478.7" r="3.5" fill="#CC79A7"/>
+<circle cx="449.0" cy="478.7" r="3.5" fill="#CC79A7"/>
+<circle cx="477.5" cy="463.8" r="3.5" fill="#CC79A7"/>
+<circle cx="506.1" cy="453.9" r="3.5" fill="#CC79A7"/>
+<circle cx="534.6" cy="453.9" r="3.5" fill="#CC79A7"/>
+<circle cx="563.2" cy="453.9" r="3.5" fill="#CC79A7"/>
+<circle cx="591.7" cy="444.0" r="3.5" fill="#CC79A7"/>
+<line x1="846" y1="186" x2="874" y2="186" stroke="#CC79A7" stroke-width="3"/>
+<text x="884" y="191" font-size="14">Estudiante 4</text>
+<path d="M 78.0 568.0 H 106.5 V 528.3 H 135.1 V 468.8 H 163.6 V 429.1 H 192.2 V 329.9 H 220.7 V 230.7 H 249.2 V 131.5 H 277.8 V 116.6 H 306.3 V 116.6 H 334.8 V 72.0 H 363.4 V 72.0 H 391.9 V 72.0 H 420.5 V 72.0 H 449.0 V 72.0 H 477.5 V 72.0 H 506.1 V 72.0 H 534.6 V 72.0 H 563.2 V 72.0" fill="none" stroke="#E69F00" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="78.0" cy="568.0" r="3.5" fill="#E69F00"/>
+<circle cx="106.5" cy="528.3" r="3.5" fill="#E69F00"/>
+<circle cx="135.1" cy="468.8" r="3.5" fill="#E69F00"/>
+<circle cx="163.6" cy="429.1" r="3.5" fill="#E69F00"/>
+<circle cx="192.2" cy="329.9" r="3.5" fill="#E69F00"/>
+<circle cx="220.7" cy="230.7" r="3.5" fill="#E69F00"/>
+<circle cx="249.2" cy="131.5" r="3.5" fill="#E69F00"/>
+<circle cx="277.8" cy="116.6" r="3.5" fill="#E69F00"/>
+<circle cx="306.3" cy="116.6" r="3.5" fill="#E69F00"/>
+<circle cx="334.8" cy="72.0" r="3.5" fill="#E69F00"/>
+<circle cx="363.4" cy="72.0" r="3.5" fill="#E69F00"/>
+<circle cx="391.9" cy="72.0" r="3.5" fill="#E69F00"/>
+<circle cx="420.5" cy="72.0" r="3.5" fill="#E69F00"/>
+<circle cx="449.0" cy="72.0" r="3.5" fill="#E69F00"/>
+<circle cx="477.5" cy="72.0" r="3.5" fill="#E69F00"/>
+<circle cx="506.1" cy="72.0" r="3.5" fill="#E69F00"/>
+<circle cx="534.6" cy="72.0" r="3.5" fill="#E69F00"/>
+<circle cx="563.2" cy="72.0" r="3.5" fill="#E69F00"/>
+<line x1="846" y1="216" x2="874" y2="216" stroke="#E69F00" stroke-width="3"/>
+<text x="884" y="221" font-size="14">Estudiante 5</text>
+</g>
+</svg>
